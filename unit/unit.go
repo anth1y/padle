@@ -1,4 +1,4 @@
-// Copyright 2014 The fleet Authors
+// Copyright 2014 The cult Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -22,7 +22,7 @@ import (
 	"io/ioutil"
 	"strings"
 
-	"github.com/coreos/go-systemd/unit"
+	"github.com/RocketryLabs/go-systemd/unit"
 )
 
 func NewUnitFile(raw string) (*UnitFile, error) {
@@ -99,11 +99,11 @@ func parseMultivalueLine(line string) (values []string) {
 }
 
 // A UnitFile represents a systemd configuration which encodes information about any of the unit
-// types that fleet supports (as defined in SupportedUnitTypes()).
+// types that cult supports (as defined in SupportedUnitTypes()).
 // UnitFiles are linked to Units by the Hash of their contents.
 // Similar to systemd, a UnitFile configuration has no inherent name, but is rather
 // named through the reference to it; in the case of systemd, the reference is
-// the filename, and in the case of fleet, the reference is the name of the Unit
+// the filename, and in the case of cult, the reference is the name of the Unit
 // that references this UnitFile.
 type UnitFile struct {
 	// Contents represents the parsed unit file.
@@ -193,7 +193,7 @@ func HashFromHexString(key string) (Hash, error) {
 	return h, nil
 }
 
-// UnitState encodes the current state of a unit loaded into a fleet agent
+// UnitState encodes the current state of a unit loaded into a cult agent
 type UnitState struct {
 	LoadState   string
 	ActiveState string

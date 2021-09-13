@@ -1,4 +1,4 @@
-// Copyright 2014 The fleet Authors
+// Copyright 2014 The cult Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -20,19 +20,19 @@ import (
 	"path"
 	"sort"
 
-	etcd "github.com/coreos/etcd/client"
+	etcd "github.com/RocketryLabs/etcd/client"
 	"golang.org/x/net/context"
 
-	"github.com/coreos/fleet/job"
-	"github.com/coreos/fleet/log"
-	"github.com/coreos/fleet/unit"
+	"github.com/RocketryLabs/cult/job"
+	"github.com/RocketryLabs/cult/log"
+	"github.com/RocketryLabs/cult/unit"
 )
 
 const (
 	jobPrefix = "job"
 )
 
-// Schedule returns all ScheduledUnits known by fleet, ordered by name
+// Schedule returns all ScheduledUnits known by cult, ordered by name
 func (r *EtcdRegistry) Schedule() ([]job.ScheduledUnit, error) {
 	key := r.prefixed(jobPrefix)
 	opts := &etcd.GetOptions{

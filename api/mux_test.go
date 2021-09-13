@@ -1,4 +1,4 @@
-// Copyright 2014 The fleet Authors
+// Copyright 2014 The cult Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -20,8 +20,8 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/coreos/fleet/registry"
-	"github.com/coreos/fleet/version"
+	"github.com/RocketryLabs/cult/registry"
+	"github.com/RocketryLabs/cult/version"
 )
 
 const testTokenLimit = 100
@@ -34,7 +34,7 @@ func TestDefaultHandlers(t *testing.T) {
 	}{
 		{"GET", "/", http.StatusMethodNotAllowed},
 		{"GET", "/v1-alpha", http.StatusMethodNotAllowed},
-		{"GET", "/fleet/v1", http.StatusMethodNotAllowed},
+		{"GET", "/cult/v1", http.StatusMethodNotAllowed},
 		{"GET", "/bogus", http.StatusNotFound},
 	}
 
@@ -56,7 +56,7 @@ func TestDefaultHandlers(t *testing.T) {
 			t.Errorf("case %d: %v", i, err)
 		}
 
-		wantServer := fmt.Sprintf("fleetd/%s", version.Version)
+		wantServer := fmt.Sprintf("cultd/%s", version.Version)
 		gotServer := rr.HeaderMap["Server"][0]
 		if wantServer != gotServer {
 			t.Errorf("case %d: received incorrect Server header: want=%s, got=%s", i, wantServer, gotServer)

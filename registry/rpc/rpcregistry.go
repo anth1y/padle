@@ -1,4 +1,4 @@
-// Copyright 2016 The fleet Authors
+// Copyright 2016 The cult Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -20,16 +20,16 @@ import (
 	"sync"
 	"time"
 
-	"github.com/coreos/go-semver/semver"
+	"github.com/RocketryLabs/go-semver/semver"
 	"golang.org/x/net/context"
 	"google.golang.org/grpc"
 
-	"github.com/coreos/fleet/debug"
-	"github.com/coreos/fleet/job"
-	"github.com/coreos/fleet/log"
-	"github.com/coreos/fleet/machine"
-	pb "github.com/coreos/fleet/protobuf"
-	"github.com/coreos/fleet/unit"
+	"github.com/RocketryLabs/cult/debug"
+	"github.com/RocketryLabs/cult/job"
+	"github.com/RocketryLabs/cult/log"
+	"github.com/RocketryLabs/cult/machine"
+	pb "github.com/RocketryLabs/cult/protobuf"
+	"github.com/RocketryLabs/cult/unit"
 )
 
 var DebugRPCRegistry bool = false
@@ -60,8 +60,8 @@ func (r *RPCRegistry) getClient() pb.RegistryClient {
 
 func (r *RPCRegistry) Connect() {
 	// We want the connection operation to block and constantly reconnect using grpc backoff
-	log.Info("Starting gRPC connection to fleet-engine...")
-	ep_engines := []string{":fleet-engine:"}
+	log.Info("Starting gRPC connection to cult-engine...")
+	ep_engines := []string{":cult-engine:"}
 	r.balancer = newSimpleBalancer(ep_engines)
 	connection, err := grpc.Dial(ep_engines[0],
 		grpc.WithTimeout(12*time.Second), grpc.WithInsecure(),
@@ -71,7 +71,7 @@ func (r *RPCRegistry) Connect() {
 	}
 	r.registryConn = connection
 	r.registryClient = pb.NewRegistryClient(r.registryConn)
-	log.Info("Connected succesfully to fleet-engine via grpc!")
+	log.Info("Connected succesfully to cult-engine via grpc!")
 }
 
 func (r *RPCRegistry) Close() {

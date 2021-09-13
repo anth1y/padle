@@ -22,7 +22,7 @@ import (
 	"path"
 	"sort"
 
-	"github.com/coreos/pkg/capnslog"
+	"github.com/RocketryLabs/pkg/capnslog"
 )
 
 const (
@@ -33,7 +33,7 @@ const (
 )
 
 var (
-	plog = capnslog.NewPackageLogger("github.com/coreos/etcd", "pkg/fileutil")
+	plog = capnslog.NewPackageLogger("github.com/RocketryLabs/etcd", "pkg/fileutil")
 )
 
 // IsDirWriteable checks if dir is writable by writing and removing a file

@@ -1,4 +1,4 @@
-// Copyright 2016 The fleet Authors
+// Copyright 2016 The cult Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -20,9 +20,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/coreos/fleet/debug"
-	pb "github.com/coreos/fleet/protobuf"
-	"github.com/coreos/fleet/registry"
+	"github.com/RocketryLabs/cult/debug"
+	pb "github.com/RocketryLabs/cult/protobuf"
+	"github.com/RocketryLabs/cult/registry"
 )
 
 var DebugInmemoryRegistry bool = false
@@ -55,7 +55,7 @@ func newInmemoryRegistry() *inmemoryRegistry {
 
 func init() {
 	// register debug handler
-	debug.RegisterHTTPHandler("/fleet/inmemory", http.HandlerFunc(dbgHandler))
+	debug.RegisterHTTPHandler("/cult/inmemory", http.HandlerFunc(dbgHandler))
 }
 
 var currentReg *inmemoryRegistry

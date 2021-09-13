@@ -1,4 +1,4 @@
-// Copyright 2016 The fleet Authors
+// Copyright 2016 The cult Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -21,15 +21,15 @@ import (
 	"sync"
 	"time"
 
-	"github.com/coreos/go-semver/semver"
+	"github.com/RocketryLabs/go-semver/semver"
 
-	"github.com/coreos/fleet/engine"
-	"github.com/coreos/fleet/job"
-	"github.com/coreos/fleet/log"
-	"github.com/coreos/fleet/machine"
-	"github.com/coreos/fleet/pkg/lease"
-	"github.com/coreos/fleet/registry"
-	"github.com/coreos/fleet/unit"
+	"github.com/RocketryLabs/cult/engine"
+	"github.com/RocketryLabs/cult/job"
+	"github.com/RocketryLabs/cult/log"
+	"github.com/RocketryLabs/cult/machine"
+	"github.com/RocketryLabs/cult/pkg/lease"
+	"github.com/RocketryLabs/cult/registry"
+	"github.com/RocketryLabs/cult/unit"
 )
 
 type RegistryMux struct {
@@ -59,8 +59,8 @@ func NewRegistryMux(etcdRegistry *registry.EtcdRegistry, localMachine machine.Ma
 	}
 }
 
-// ConnectToRegistry allows to disable_engine fleet agents to adapt its Registry
-// to fleet leader changes regardless of whether is etcd or gRPC based.
+// ConnectToRegistry allows to disable_engine cult agents to adapt its Registry
+// to cult leader changes regardless of whether is etcd or gRPC based.
 func (r *RegistryMux) ConnectToRegistry(e *engine.Engine) {
 	for {
 		// We have to check if the leader has changed to etcd otherwise keep grpc connection

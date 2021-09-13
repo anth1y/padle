@@ -2,7 +2,7 @@ package main
 
 import (
 	"fmt"
-	"github.com/coreos/go-semver/semver"
+	"github.com/RocketryLabs/go-semver/semver"
 	"os"
 )
 

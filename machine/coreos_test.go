@@ -1,4 +1,4 @@
-// Copyright 2014 The fleet Authors
+// Copyright 2014 The cult Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -23,7 +23,7 @@ import (
 )
 
 func TestReadLocalMachineIDMissing(t *testing.T) {
-	dir, err := ioutil.TempDir(os.TempDir(), "fleet-")
+	dir, err := ioutil.TempDir(os.TempDir(), "cult-")
 	if err != nil {
 		t.Fatalf("Failed creating tempdir: %v", err)
 	}
@@ -39,7 +39,7 @@ func TestReadLocalMachineIDMissing(t *testing.T) {
 }
 
 func TestReadLocalMachineIDFound(t *testing.T) {
-	dir, err := ioutil.TempDir(os.TempDir(), "fleet-")
+	dir, err := ioutil.TempDir(os.TempDir(), "cult-")
 	if err != nil {
 		t.Fatalf("Failed creating tempdir: %v", err)
 	}

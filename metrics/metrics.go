@@ -1,4 +1,4 @@
-// Copyright 2014 The fleet Authors
+// Copyright 2014 The cult Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -27,7 +27,7 @@ type (
 )
 
 const (
-	Namespace = "fleet"
+	Namespace = "cult"
 
 	MachineAway     engineFailure = "machine_away"
 	RunFailure      engineFailure = "run"

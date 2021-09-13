@@ -1,4 +1,4 @@
-// Copyright 2016 The fleet Authors
+// Copyright 2016 The cult Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -22,22 +22,22 @@ package schema
 const DiscoveryJSON = `{
   "kind": "discovery#restDescription",
   "discoveryVersion": "v1",
-  "id": "fleet:v1",
+  "id": "cult:v1",
   "name": "schema",
   "version": "v1",
-  "title": "fleet API",
+  "title": "cult API",
   "description": "",
-  "documentationLink": "http://github.com/coreos/fleet",
+  "documentationLink": "http://github.com/RocketryLabs/cult",
   "protocol": "rest",
   "icons": {
     "x16": "",
     "x32": ""
   },
   "labels": [],
-  "baseUrl": "$ENDPOINT/fleet/v1/",
-  "basePath": "/fleet/v1/",
+  "baseUrl": "$ENDPOINT/cult/v1/",
+  "basePath": "/cult/v1/",
   "rootUrl": "$ENDPOINT/",
-  "servicePath": "fleet/v1/",
+  "servicePath": "cult/v1/",
   "batchPath": "batch",
   "parameters": {},
   "auth": {},
@@ -185,7 +185,7 @@ const DiscoveryJSON = `{
     "Machines": {
       "methods": {
         "List": {
-          "id": "fleet.Machine.List",
+          "id": "cult.Machine.List",
           "description": "Retrieve a page of Machine objects.",
           "httpMethod": "GET",
           "path": "machines",
@@ -204,7 +204,7 @@ const DiscoveryJSON = `{
     "Units": {
       "methods": {
         "List": {
-          "id": "fleet.Unit.List",
+          "id": "cult.Unit.List",
           "description": "Retrieve a page of Unit objects.",
           "httpMethod": "GET",
           "path": "units",
@@ -219,7 +219,7 @@ const DiscoveryJSON = `{
           }
         },
         "Get": {
-          "id": "fleet.Unit.Get",
+          "id": "cult.Unit.Get",
           "description": "Retrieve a single Unit object.",
           "httpMethod": "GET",
           "path": "units/{unitName}",
@@ -238,7 +238,7 @@ const DiscoveryJSON = `{
           }
         },
         "Delete": {
-          "id": "fleet.Unit.Delete",
+          "id": "cult.Unit.Delete",
           "description": "Delete the referenced Unit object.",
           "httpMethod": "DELETE",
           "path": "units/{unitName}",
@@ -254,7 +254,7 @@ const DiscoveryJSON = `{
           ]
         },
         "Set": {
-          "id": "fleet.Unit.Set",
+          "id": "cult.Unit.Set",
           "description": "Create or update a Unit.",
           "httpMethod": "PUT",
           "path": "units/{unitName}",
@@ -277,7 +277,7 @@ const DiscoveryJSON = `{
     "UnitState": {
       "methods": {
         "Get": {
-          "id": "fleet.UnitState.Get",
+          "id": "cult.UnitState.Get",
           "description": "Retrieve a page of a single UnitState object.",
           "httpMethod": "GET",
           "path": "state/{unitName}",
@@ -296,7 +296,7 @@ const DiscoveryJSON = `{
           }
         },
         "List": {
-          "id": "fleet.UnitState.List",
+          "id": "cult.UnitState.List",
           "description": "Retrieve a page of UnitState objects.",
           "httpMethod": "GET",
           "path": "state",

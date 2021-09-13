@@ -1,4 +1,4 @@
-// Copyright 2014 The fleet Authors
+// Copyright 2014 The cult Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -23,13 +23,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/coreos/fleet/job"
-	"github.com/coreos/fleet/systemd"
-	"github.com/coreos/fleet/unit"
+	"github.com/RocketryLabs/cult/job"
+	"github.com/RocketryLabs/cult/systemd"
+	"github.com/RocketryLabs/cult/unit"
 )
 
 func TestSystemdUnitFlow(t *testing.T) {
-	uDir, err := ioutil.TempDir("", "fleet-")
+	uDir, err := ioutil.TempDir("", "cult-")
 	if err != nil {
 		t.Fatalf("Failed creating tempdir: %v", err)
 	}
@@ -52,7 +52,7 @@ func TestSystemdUnitFlow(t *testing.T) {
 	contents := `[Service]
 ExecStart=/usr/bin/sleep 3000
 `
-	name := fmt.Sprintf("fleet-unit-%d.service", rand.Int63())
+	name := fmt.Sprintf("cult-unit-%d.service", rand.Int63())
 	uf, err := unit.NewUnitFile(contents)
 	if err != nil {
 		t.Fatalf("Invalid unit file: %v", err)

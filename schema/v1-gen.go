@@ -1,4 +1,4 @@
-// Copyright 2016 The fleet Authors
+// Copyright 2016 The cult Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -12,9 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-// Package schema provides access to the fleet API.
+// Package schema provides access to the cult API.
 //
-// See http://github.com/coreos/fleet
+// See http://github.com/RocketryLabs/cult
 //
 // Usage example:
 //
@@ -55,10 +55,10 @@ var _ = strings.Replace
 var _ = context.Canceled
 var _ = ctxhttp.Do
 
-const apiId = "fleet:v1"
+const apiId = "cult:v1"
 const apiName = "schema"
 const apiVersion = "v1"
-const basePath = "/$ENDPOINT/fleet/v1/"
+const basePath = "/$ENDPOINT/cult/v1/"
 
 func New(client *http.Client) (*Service, error) {
 	if client == nil {
@@ -359,7 +359,7 @@ func (s *UnitStatePage) MarshalJSON() ([]byte, error) {
 	return gensupport.MarshalJSON(raw, s.ForceSendFields, s.NullFields)
 }
 
-// method id "fleet.Machine.List":
+// method id "cult.Machine.List":
 
 type MachinesListCall struct {
 	s            *Service
@@ -434,7 +434,7 @@ func (c *MachinesListCall) doRequest(alt string) (*http.Response, error) {
 	return gensupport.SendRequest(c.ctx_, c.s.client, req)
 }
 
-// Do executes the "fleet.Machine.List" call.
+// Do executes the "cult.Machine.List" call.
 // Exactly one of *MachinePage or error will be non-nil. Any non-2xx
 // status code is an error. Response headers are in either
 // *MachinePage.ServerResponse.Header or (if a response was returned at
@@ -474,7 +474,7 @@ func (c *MachinesListCall) Do(opts ...googleapi.CallOption) (*MachinePage, error
 	// {
 	//   "description": "Retrieve a page of Machine objects.",
 	//   "httpMethod": "GET",
-	//   "id": "fleet.Machine.List",
+	//   "id": "cult.Machine.List",
 	//   "parameters": {
 	//     "nextPageToken": {
 	//       "location": "query",
@@ -489,7 +489,7 @@ func (c *MachinesListCall) Do(opts ...googleapi.CallOption) (*MachinePage, error
 
 }
 
-// method id "fleet.UnitState.Get":
+// method id "cult.UnitState.Get":
 
 type UnitStateGetCall struct {
 	s            *Service
@@ -563,7 +563,7 @@ func (c *UnitStateGetCall) doRequest(alt string) (*http.Response, error) {
 	return gensupport.SendRequest(c.ctx_, c.s.client, req)
 }
 
-// Do executes the "fleet.UnitState.Get" call.
+// Do executes the "cult.UnitState.Get" call.
 // Exactly one of *UnitState or error will be non-nil. Any non-2xx
 // status code is an error. Response headers are in either
 // *UnitState.ServerResponse.Header or (if a response was returned at
@@ -603,7 +603,7 @@ func (c *UnitStateGetCall) Do(opts ...googleapi.CallOption) (*UnitState, error) 
 	// {
 	//   "description": "Retrieve a page of a single UnitState object.",
 	//   "httpMethod": "GET",
-	//   "id": "fleet.UnitState.Get",
+	//   "id": "cult.UnitState.Get",
 	//   "parameterOrder": [
 	//     "unitName"
 	//   ],
@@ -622,7 +622,7 @@ func (c *UnitStateGetCall) Do(opts ...googleapi.CallOption) (*UnitState, error) 
 
 }
 
-// method id "fleet.UnitState.List":
+// method id "cult.UnitState.List":
 
 type UnitStateListCall struct {
 	s            *Service
@@ -709,7 +709,7 @@ func (c *UnitStateListCall) doRequest(alt string) (*http.Response, error) {
 	return gensupport.SendRequest(c.ctx_, c.s.client, req)
 }
 
-// Do executes the "fleet.UnitState.List" call.
+// Do executes the "cult.UnitState.List" call.
 // Exactly one of *UnitStatePage or error will be non-nil. Any non-2xx
 // status code is an error. Response headers are in either
 // *UnitStatePage.ServerResponse.Header or (if a response was returned
@@ -749,7 +749,7 @@ func (c *UnitStateListCall) Do(opts ...googleapi.CallOption) (*UnitStatePage, er
 	// {
 	//   "description": "Retrieve a page of UnitState objects.",
 	//   "httpMethod": "GET",
-	//   "id": "fleet.UnitState.List",
+	//   "id": "cult.UnitState.List",
 	//   "parameters": {
 	//     "machineID": {
 	//       "location": "query",
@@ -772,7 +772,7 @@ func (c *UnitStateListCall) Do(opts ...googleapi.CallOption) (*UnitStatePage, er
 
 }
 
-// method id "fleet.Unit.Delete":
+// method id "cult.Unit.Delete":
 
 type UnitsDeleteCall struct {
 	s          *Service
@@ -832,7 +832,7 @@ func (c *UnitsDeleteCall) doRequest(alt string) (*http.Response, error) {
 	return gensupport.SendRequest(c.ctx_, c.s.client, req)
 }
 
-// Do executes the "fleet.Unit.Delete" call.
+// Do executes the "cult.Unit.Delete" call.
 func (c *UnitsDeleteCall) Do(opts ...googleapi.CallOption) error {
 	gensupport.SetOptions(c.urlParams_, opts...)
 	res, err := c.doRequest("json")
@@ -847,7 +847,7 @@ func (c *UnitsDeleteCall) Do(opts ...googleapi.CallOption) error {
 	// {
 	//   "description": "Delete the referenced Unit object.",
 	//   "httpMethod": "DELETE",
-	//   "id": "fleet.Unit.Delete",
+	//   "id": "cult.Unit.Delete",
 	//   "parameterOrder": [
 	//     "unitName"
 	//   ],
@@ -863,7 +863,7 @@ func (c *UnitsDeleteCall) Do(opts ...googleapi.CallOption) error {
 
 }
 
-// method id "fleet.Unit.Get":
+// method id "cult.Unit.Get":
 
 type UnitsGetCall struct {
 	s            *Service
@@ -937,7 +937,7 @@ func (c *UnitsGetCall) doRequest(alt string) (*http.Response, error) {
 	return gensupport.SendRequest(c.ctx_, c.s.client, req)
 }
 
-// Do executes the "fleet.Unit.Get" call.
+// Do executes the "cult.Unit.Get" call.
 // Exactly one of *Unit or error will be non-nil. Any non-2xx status
 // code is an error. Response headers are in either
 // *Unit.ServerResponse.Header or (if a response was returned at all) in
@@ -977,7 +977,7 @@ func (c *UnitsGetCall) Do(opts ...googleapi.CallOption) (*Unit, error) {
 	// {
 	//   "description": "Retrieve a single Unit object.",
 	//   "httpMethod": "GET",
-	//   "id": "fleet.Unit.Get",
+	//   "id": "cult.Unit.Get",
 	//   "parameterOrder": [
 	//     "unitName"
 	//   ],
@@ -996,7 +996,7 @@ func (c *UnitsGetCall) Do(opts ...googleapi.CallOption) (*Unit, error) {
 
 }
 
-// method id "fleet.Unit.List":
+// method id "cult.Unit.List":
 
 type UnitsListCall struct {
 	s            *Service
@@ -1071,7 +1071,7 @@ func (c *UnitsListCall) doRequest(alt string) (*http.Response, error) {
 	return gensupport.SendRequest(c.ctx_, c.s.client, req)
 }
 
-// Do executes the "fleet.Unit.List" call.
+// Do executes the "cult.Unit.List" call.
 // Exactly one of *UnitPage or error will be non-nil. Any non-2xx status
 // code is an error. Response headers are in either
 // *UnitPage.ServerResponse.Header or (if a response was returned at
@@ -1111,7 +1111,7 @@ func (c *UnitsListCall) Do(opts ...googleapi.CallOption) (*UnitPage, error) {
 	// {
 	//   "description": "Retrieve a page of Unit objects.",
 	//   "httpMethod": "GET",
-	//   "id": "fleet.Unit.List",
+	//   "id": "cult.Unit.List",
 	//   "parameters": {
 	//     "nextPageToken": {
 	//       "location": "query",
@@ -1126,7 +1126,7 @@ func (c *UnitsListCall) Do(opts ...googleapi.CallOption) (*UnitPage, error) {
 
 }
 
-// method id "fleet.Unit.Set":
+// method id "cult.Unit.Set":
 
 type UnitsSetCall struct {
 	s          *Service
@@ -1193,7 +1193,7 @@ func (c *UnitsSetCall) doRequest(alt string) (*http.Response, error) {
 	return gensupport.SendRequest(c.ctx_, c.s.client, req)
 }
 
-// Do executes the "fleet.Unit.Set" call.
+// Do executes the "cult.Unit.Set" call.
 func (c *UnitsSetCall) Do(opts ...googleapi.CallOption) error {
 	gensupport.SetOptions(c.urlParams_, opts...)
 	res, err := c.doRequest("json")
@@ -1208,7 +1208,7 @@ func (c *UnitsSetCall) Do(opts ...googleapi.CallOption) error {
 	// {
 	//   "description": "Create or update a Unit.",
 	//   "httpMethod": "PUT",
-	//   "id": "fleet.Unit.Set",
+	//   "id": "cult.Unit.Set",
 	//   "parameterOrder": [
 	//     "unitName"
 	//   ],

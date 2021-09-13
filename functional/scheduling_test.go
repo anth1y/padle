@@ -1,4 +1,4 @@
-// Copyright 2014 The fleet Authors
+// Copyright 2014 The cult Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -23,8 +23,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/coreos/fleet/functional/platform"
-	"github.com/coreos/fleet/functional/util"
+	"github.com/RocketryLabs/cult/functional/platform"
+	"github.com/RocketryLabs/cult/functional/util"
 )
 
 // Start three pairs of services, asserting each pair land on the same
@@ -47,10 +47,10 @@ func TestScheduleMachineOf(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	// Ensure we can SSH into each machine using fleetctl
+	// Ensure we can SSH into each machine using cultctl
 	for _, machine := range machines {
 		if stdout, stderr, err := cluster.Fleetctl(m0, "--strict-host-key-checking=false", "ssh", machine, "uptime"); err != nil {
-			t.Errorf("Unable to SSH into fleet machine: \nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
+			t.Errorf("Unable to SSH into cult machine: \nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 		}
 	}
 
@@ -113,8 +113,8 @@ func TestScheduleMachineOf(t *testing.T) {
 
 	// Ensure a pair of units migrate together when their host goes down
 	mach := states["ping.1.service"].Machine
-	if stdout, stderr, err = cluster.Fleetctl(m0, "--strict-host-key-checking=false", "ssh", mach, "sudo", "systemctl", "stop", "fleet"); err != nil {
-		t.Fatalf("Failed to stop fleet service:\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
+	if stdout, stderr, err = cluster.Fleetctl(m0, "--strict-host-key-checking=false", "ssh", mach, "sudo", "systemctl", "stop", "cult"); err != nil {
+		t.Fatalf("Failed to stop cult service:\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
 
 	var mN platform.Member
@@ -167,10 +167,10 @@ func TestScheduleConflicts(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	// Ensure we can SSH into each machine using fleetctl
+	// Ensure we can SSH into each machine using cultctl
 	for _, machine := range machines {
 		if stdout, stderr, err := cluster.Fleetctl(m0, "--strict-host-key-checking=false", "ssh", machine, "uptime"); err != nil {
-			t.Errorf("Unable to SSH into fleet machine: \nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
+			t.Errorf("Unable to SSH into cult machine: \nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 		}
 	}
 
@@ -352,10 +352,10 @@ func TestScheduleMultipleConflicts(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	// Ensure we can SSH into each machine using fleetctl
+	// Ensure we can SSH into each machine using cultctl
 	for _, machine := range machines {
 		if stdout, stderr, err := cluster.Fleetctl(m0, "--strict-host-key-checking=false", "ssh", machine, "uptime"); err != nil {
-			t.Errorf("Unable to SSH into fleet machine: \nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
+			t.Errorf("Unable to SSH into cult machine: \nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 		}
 	}
 
@@ -546,11 +546,11 @@ func TestScheduleCircularReplace(t *testing.T) {
 	err = util.GenNewFleetService(uName0tmp, uNames[1],
 		"Replaces=replace-kick0.service", "Replaces=replace.0.service")
 	if err != nil {
-		t.Fatalf("Failed to generate a temp fleet service: %v", err)
+		t.Fatalf("Failed to generate a temp cult service: %v", err)
 	}
 
 	// Start replace.0 unit that replaces replace-kick0.service,
-	// then fleetctl list-unit-files should show only return 1 launched unit.
+	// then cultctl list-unit-files should show only return 1 launched unit.
 	stdout, stderr, err := cluster.Fleetctl(m0, "start", "--no-block", uName0tmp)
 	if err != nil {
 		t.Fatalf("Failed starting unit %s: \nstdout: %s\nstderr: %s\nerr: %v",

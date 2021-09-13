@@ -1,4 +1,4 @@
-// Copyright 2016 The fleet Authors
+// Copyright 2016 The cult Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -21,7 +21,7 @@ import (
 
 	"google.golang.org/grpc"
 
-	pb "github.com/coreos/fleet/protobuf"
+	pb "github.com/RocketryLabs/cult/protobuf"
 )
 
 func TestRPCRegistryClientCreation(t *testing.T) {

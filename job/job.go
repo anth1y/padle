@@ -1,4 +1,4 @@
-// Copyright 2014 The fleet Authors
+// Copyright 2014 The cult Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -18,8 +18,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/coreos/fleet/pkg"
-	"github.com/coreos/fleet/unit"
+	"github.com/RocketryLabs/cult/pkg"
+	"github.com/RocketryLabs/cult/unit"
 )
 
 type JobState string
@@ -35,24 +35,24 @@ const (
 	JobActionReschedule = JobAction("job_action_reschedule")
 )
 
-// fleet-specific unit file requirement keys.
+// cult-specific unit file requirement keys.
 // For certain values, the (optional, deprecated) "X-" or "X-Condition"
 // prefixes appear in unit files but are dropped in code before the value is used.
 const (
 	// Require the unit be scheduled to a specific machine identified by given ID.
-	fleetMachineID = "MachineID"
-	// Legacy form of fleetMachineID.
-	fleetMachineBootID = "MachineBootID"
+	cultMachineID = "MachineID"
+	// Legacy form of cultMachineID.
+	cultMachineBootID = "MachineBootID"
 	// Limit eligible machines to the one that hosts a specific unit.
-	fleetMachineOf = "MachineOf"
+	cultMachineOf = "MachineOf"
 	// Prevent a unit from being collocated with other units using glob-matching on the other unit names.
-	fleetConflicts = "Conflicts"
+	cultConflicts = "Conflicts"
 	// Reschedule a unit to another machine
-	fleetReplaces = "Replaces"
+	cultReplaces = "Replaces"
 	// Machine metadata key in the unit file
-	fleetMachineMetadata = "MachineMetadata"
+	cultMachineMetadata = "MachineMetadata"
 	// Require that the unit be scheduled on every machine in the cluster
-	fleetGlobal = "Global"
+	cultGlobal = "Global"
 
 	deprecatedXPrefix          = "X-"
 	deprecatedXConditionPrefix = "X-Condition"
@@ -60,17 +60,17 @@ const (
 
 // validRequirements encapsulates all current and deprecated unit file requirement keys
 var validRequirements = pkg.NewUnsafeSet(
-	fleetMachineID,
-	deprecatedXConditionPrefix+fleetMachineID,
-	deprecatedXConditionPrefix+fleetMachineBootID,
-	deprecatedXConditionPrefix+fleetMachineOf,
-	fleetMachineOf,
-	deprecatedXPrefix+fleetConflicts,
-	fleetConflicts,
-	deprecatedXConditionPrefix+fleetMachineMetadata,
-	fleetMachineMetadata,
-	fleetGlobal,
-	fleetReplaces,
+	cultMachineID,
+	deprecatedXConditionPrefix+cultMachineID,
+	deprecatedXConditionPrefix+cultMachineBootID,
+	deprecatedXConditionPrefix+cultMachineOf,
+	cultMachineOf,
+	deprecatedXPrefix+cultConflicts,
+	cultConflicts,
+	deprecatedXConditionPrefix+cultMachineMetadata,
+	cultMachineMetadata,
+	cultGlobal,
+	cultReplaces,
 )
 
 func ParseJobState(s string) (JobState, error) {
@@ -85,7 +85,7 @@ func ParseJobState(s string) (JobState, error) {
 	return js, err
 }
 
-// Job is a legacy construct encapsulating a scheduled unit in fleet
+// Job is a legacy construct encapsulating a scheduled unit in cult
 type Job struct {
 	Name            string
 	State           *JobState
@@ -94,14 +94,14 @@ type Job struct {
 	Unit            unit.UnitFile
 }
 
-// ScheduledUnit represents a Unit known by fleet and encapsulates its current scheduling state. This does not include Global units.
+// ScheduledUnit represents a Unit known by cult and encapsulates its current scheduling state. This does not include Global units.
 type ScheduledUnit struct {
 	Name            string
 	State           *JobState
 	TargetMachineID string
 }
 
-// Unit represents a Unit that has been submitted to fleet
+// Unit represents a Unit that has been submitted to cult
 // (list-unit-files)
 type Unit struct {
 	Name        string
@@ -115,7 +115,7 @@ func (u *Unit) IsGlobal() bool {
 		Name: u.Name,
 		Unit: u.Unit,
 	}
-	values := j.requirements()[fleetGlobal]
+	values := j.requirements()[cultGlobal]
 	if len(values) == 0 {
 		return false
 	}
@@ -221,10 +221,10 @@ func (j *Job) ValidateRequirements() error {
 func (j *Job) Conflicts() []string {
 	conflicts := make([]string, 0)
 
-	ldConflicts := splitCombine(j.requirements()[deprecatedXPrefix+fleetConflicts])
+	ldConflicts := splitCombine(j.requirements()[deprecatedXPrefix+cultConflicts])
 	conflicts = append(conflicts, ldConflicts...)
 
-	dConflicts := splitCombine(j.requirements()[fleetConflicts])
+	dConflicts := splitCombine(j.requirements()[cultConflicts])
 	conflicts = append(conflicts, dConflicts...)
 
 	return conflicts
@@ -234,7 +234,7 @@ func (j *Job) Conflicts() []string {
 // machine as this Job.
 func (j *Job) Replaces() []string {
 	replaces := make([]string, 0)
-	replaces = append(replaces, j.requirements()[fleetReplaces]...)
+	replaces = append(replaces, j.requirements()[cultReplaces]...)
 	return replaces
 }
 
@@ -242,8 +242,8 @@ func (j *Job) Replaces() []string {
 // machine as this Job.
 func (j *Job) Peers() []string {
 	peers := make([]string, 0)
-	peers = append(peers, j.requirements()[deprecatedXConditionPrefix+fleetMachineOf]...)
-	peers = append(peers, j.requirements()[fleetMachineOf]...)
+	peers = append(peers, j.requirements()[deprecatedXConditionPrefix+cultMachineOf]...)
+	peers = append(peers, j.requirements()[cultMachineOf]...)
 	return peers
 }
 
@@ -258,13 +258,13 @@ func (j *Job) RequiredTarget() (string, bool) {
 	var machIDs []string
 	var ok bool
 	// Best case: look for modern declaration
-	machIDs, ok = requirements[fleetMachineID]
+	machIDs, ok = requirements[cultMachineID]
 	if ok && len(machIDs) != 0 {
 		return machIDs[0], true
 	}
 
 	// First fall back to the deprecated syntax
-	machIDs, ok = requirements[deprecatedXConditionPrefix+fleetMachineID]
+	machIDs, ok = requirements[deprecatedXConditionPrefix+cultMachineID]
 	if ok && len(machIDs) != 0 {
 		return machIDs[0], true
 	}
@@ -273,7 +273,7 @@ func (j *Job) RequiredTarget() (string, bool) {
 	// unlikely to actually work as the user intends, but it's better to
 	// prevent a job from starting that has a legacy requirement than to
 	// ignore the requirement and let it start.
-	bootIDs, ok := requirements[deprecatedXConditionPrefix+fleetMachineBootID]
+	bootIDs, ok := requirements[deprecatedXConditionPrefix+cultMachineBootID]
 	if ok && len(bootIDs) != 0 {
 		return bootIDs[0], true
 	}
@@ -288,8 +288,8 @@ func (j *Job) RequiredTargetMetadata() map[string]pkg.Set {
 	metadata := make(map[string]pkg.Set)
 
 	for _, key := range []string{
-		deprecatedXConditionPrefix + fleetMachineMetadata,
-		fleetMachineMetadata,
+		deprecatedXConditionPrefix + cultMachineMetadata,
+		cultMachineMetadata,
 	} {
 		for _, valuePair := range j.requirements()[key] {
 			s := strings.Split(valuePair, "=")

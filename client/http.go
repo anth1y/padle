@@ -1,4 +1,4 @@
-// Copyright 2014 The fleet Authors
+// Copyright 2014 The cult Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -21,8 +21,8 @@ import (
 
 	"google.golang.org/api/googleapi"
 
-	"github.com/coreos/fleet/machine"
-	"github.com/coreos/fleet/schema"
+	"github.com/RocketryLabs/cult/machine"
+	"github.com/RocketryLabs/cult/schema"
 )
 
 func NewHTTPClient(c *http.Client, ep url.URL) (API, error) {
@@ -32,7 +32,7 @@ func NewHTTPClient(c *http.Client, ep url.URL) (API, error) {
 	}
 
 	// append a slash so the schema.Service knows this is the root path
-	ep.Path = path.Join(ep.Path, "fleet", "v1") + "/"
+	ep.Path = path.Join(ep.Path, "cult", "v1") + "/"
 	svc.BasePath = ep.String()
 
 	return &HTTPClient{svc: svc}, nil

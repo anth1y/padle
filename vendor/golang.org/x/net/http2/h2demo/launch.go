@@ -61,7 +61,7 @@ var config = &oauth2.Config{
 }
 
 const baseConfig = `#cloud-config
-coreos:
+RocketryLabs:
   units:
     - name: h2demo.service
       command: start
@@ -233,7 +233,7 @@ OpLoop:
 }
 
 func instanceDisk(svc *compute.Service) *compute.AttachedDisk {
-	const imageURL = "https://www.googleapis.com/compute/v1/projects/coreos-cloud/global/images/coreos-stable-444-5-0-v20141016"
+	const imageURL = "https://www.googleapis.com/compute/v1/projects/RocketryLabs-cloud/global/images/RocketryLabs-stable-444-5-0-v20141016"
 	diskName := *instName + "-disk"
 
 	return &compute.AttachedDisk{

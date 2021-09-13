@@ -1,4 +1,4 @@
-// Copyright 2014 The fleet Authors
+// Copyright 2014 The cult Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -24,8 +24,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/coreos/fleet/functional/platform"
-	"github.com/coreos/fleet/functional/util"
+	"github.com/RocketryLabs/cult/functional/platform"
+	"github.com/RocketryLabs/cult/functional/util"
 )
 
 const (
@@ -60,7 +60,7 @@ func TestUnitRunnable(t *testing.T) {
 	}
 
 	if stdout, stderr, err := cluster.Fleetctl(m0, "start", "fixtures/units/hello.service"); err != nil {
-		t.Fatalf("Unable to start fleet unit: \nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
+		t.Fatalf("Unable to start cult unit: \nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
 
 	units, err := cluster.WaitForNActiveUnits(m0, 1)
@@ -142,7 +142,7 @@ func TestUnitStart(t *testing.T) {
 	}
 }
 
-// TestUnitSubmitReplace() tests whether a command "fleetctl submit --replace
+// TestUnitSubmitReplace() tests whether a command "cultctl submit --replace
 // hello.service" works or not.
 func TestUnitSubmitReplace(t *testing.T) {
 	if err := replaceUnitCommon(t, "submit", 9); err != nil {
@@ -150,7 +150,7 @@ func TestUnitSubmitReplace(t *testing.T) {
 	}
 }
 
-// TestUnitLoadReplace() tests whether a command "fleetctl load --replace
+// TestUnitLoadReplace() tests whether a command "cultctl load --replace
 // hello.service" works or not.
 func TestUnitLoadReplace(t *testing.T) {
 	if err := replaceUnitCommon(t, "load", 6); err != nil {
@@ -158,7 +158,7 @@ func TestUnitLoadReplace(t *testing.T) {
 	}
 }
 
-// TestUnitStartReplace() tests whether a command "fleetctl start --replace
+// TestUnitStartReplace() tests whether a command "cultctl start --replace
 // hello.service" works or not.
 func TestUnitStartReplace(t *testing.T) {
 	if err := replaceUnitCommon(t, "start", 3); err != nil {
@@ -218,7 +218,7 @@ func TestUnitSSHActions(t *testing.T) {
 	}
 
 	if stdout, stderr, err := cluster.Fleetctl(m, "start", "--no-block", "fixtures/units/hello.service"); err != nil {
-		t.Fatalf("Unable to start fleet unit: \nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
+		t.Fatalf("Unable to start cult unit: \nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
 
 	units, err := cluster.WaitForNActiveUnits(m, 1)
@@ -233,7 +233,7 @@ func TestUnitSSHActions(t *testing.T) {
 
 	stdout, stderr, err := cluster.Fleetctl(m, "--strict-host-key-checking=false", "ssh", "hello.service", "echo", "foo")
 	if err != nil {
-		t.Errorf("Failure occurred while calling fleetctl ssh: %v\nstdout: %v\nstderr: %v", err, stdout, stderr)
+		t.Errorf("Failure occurred while calling cultctl ssh: %v\nstdout: %v\nstderr: %v", err, stdout, stderr)
 	}
 
 	if !strings.Contains(stdout, "foo") {
@@ -242,7 +242,7 @@ func TestUnitSSHActions(t *testing.T) {
 
 	stdout, stderr, err = cluster.Fleetctl(m, "--strict-host-key-checking=false", "status", "hello.service")
 	if err != nil {
-		t.Errorf("Failure occurred while calling fleetctl status: %v\nstdout: %v\nstderr: %v", err, stdout, stderr)
+		t.Errorf("Failure occurred while calling cultctl status: %v\nstdout: %v\nstderr: %v", err, stdout, stderr)
 	}
 
 	if !strings.Contains(stdout, "Active: active") {
@@ -251,7 +251,7 @@ func TestUnitSSHActions(t *testing.T) {
 
 	stdout, stderr, err = cluster.Fleetctl(m, "--strict-host-key-checking=false", "journal", "--sudo", "hello.service")
 	if err != nil {
-		t.Errorf("Failure occurred while calling fleetctl journal: %v\nstdout: %v\nstderr: %v", err, stdout, stderr)
+		t.Errorf("Failure occurred while calling cultctl journal: %v\nstdout: %v\nstderr: %v", err, stdout, stderr)
 	}
 
 	if !strings.Contains(stdout, "Hello, World!") {
@@ -260,7 +260,7 @@ func TestUnitSSHActions(t *testing.T) {
 }
 
 // TestUnitCat simply compares body of a unit file with that of a unit fetched
-// from the remote cluster using "fleetctl cat".
+// from the remote cluster using "cultctl cat".
 func TestUnitCat(t *testing.T) {
 	cluster, err := platform.NewNspawnCluster("smoke")
 	if err != nil {
@@ -288,7 +288,7 @@ func TestUnitCat(t *testing.T) {
 	// submit a unit and assert it shows up
 	stdout, stderr, err := cluster.Fleetctl(m, "submit", unitFile)
 	if err != nil {
-		t.Fatalf("Unable to submit fleet unit:\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
+		t.Fatalf("Unable to submit cult unit:\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
 	// wait until the unit gets submitted up to 15 seconds
 	_, err = cluster.WaitForNUnitFiles(m, 1)
@@ -299,16 +299,16 @@ func TestUnitCat(t *testing.T) {
 	// cat the unit file and compare it with the original unit body
 	stdout, stderr, err = cluster.Fleetctl(m, "cat", path.Base(unitFile))
 	if err != nil {
-		t.Fatalf("Unable to submit fleet unit:\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
+		t.Fatalf("Unable to submit cult unit:\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
 	catBody := strings.TrimSpace(stdout)
 
 	if strings.Compare(catBody, fileBody) != 0 {
-		t.Fatalf("unit body changed across fleetctl cat: \noriginal:%s\nnew:%s", fileBody, catBody)
+		t.Fatalf("unit body changed across cultctl cat: \noriginal:%s\nnew:%s", fileBody, catBody)
 	}
 }
 
-// TestUnitStatus simply checks "fleetctl status hello.service" actually works.
+// TestUnitStatus simply checks "cultctl status hello.service" actually works.
 func TestUnitStatus(t *testing.T) {
 	cluster, err := platform.NewNspawnCluster("smoke")
 	if err != nil {
@@ -328,10 +328,10 @@ func TestUnitStatus(t *testing.T) {
 	unitFile := "fixtures/units/hello.service"
 
 	// Load a unit and print out status.
-	// Without loading a unit, it's impossible to run fleetctl status
+	// Without loading a unit, it's impossible to run cultctl status
 	stdout, stderr, err := cluster.Fleetctl(m, "load", unitFile)
 	if err != nil {
-		t.Fatalf("Unable to load a fleet unit:\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
+		t.Fatalf("Unable to load a cult unit:\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
 
 	// wait until the unit gets loaded up to 15 seconds
@@ -348,7 +348,7 @@ func TestUnitStatus(t *testing.T) {
 	}
 }
 
-// TestListUnitFilesOrder simply checks if "fleetctl list-unit-files" returns
+// TestListUnitFilesOrder simply checks if "cultctl list-unit-files" returns
 // an ordered list of units
 func TestListUnitFilesOrder(t *testing.T) {
 	cluster, err := platform.NewNspawnCluster("smoke")
@@ -446,7 +446,7 @@ func unitStartCommon(cluster platform.Cluster, m platform.Member, cmd string, nu
 	return nil
 }
 
-// replaceUnitCommon() tests whether a command "fleetctl {submit,load,start}
+// replaceUnitCommon() tests whether a command "cultctl {submit,load,start}
 // --replace hello.service" works or not.
 func replaceUnitCommon(t *testing.T, cmd string, numRUnits int) error {
 	// check if cmd is one of the supported commands.
@@ -485,7 +485,7 @@ func replaceUnitCommon(t *testing.T, cmd string, numRUnits int) error {
 			tmpHelloFixture := fmt.Sprintf("/tmp/fixtures/hello@%d.service", i)
 			err = util.CopyFile(tmpHelloFixture, fxtHelloService)
 			if err != nil {
-				return nil, fmt.Errorf("Failed to copy a temp fleet service: %v", err)
+				return nil, fmt.Errorf("Failed to copy a temp cult service: %v", err)
 			}
 
 			// retrieve content of hello.service, and append to bodiesOrig[]
@@ -499,7 +499,7 @@ func replaceUnitCommon(t *testing.T, cmd string, numRUnits int) error {
 			curHelloService := path.Join("/tmp", helloFilename)
 			err = util.GenNewFleetService(curHelloService, fxtHelloService, "sleep 2", "sleep 1")
 			if err != nil {
-				return nil, fmt.Errorf("Failed to generate a temp fleet service: %v", err)
+				return nil, fmt.Errorf("Failed to generate a temp cult service: %v", err)
 			}
 		}
 		return bodiesOrig, nil
@@ -511,7 +511,7 @@ func replaceUnitCommon(t *testing.T, cmd string, numRUnits int) error {
 
 			// replace the unit and assert it shows up
 			if stdout, stderr, err := cluster.Fleetctl(m, cmd, "--replace", curHelloService); err != nil {
-				return fmt.Errorf("Unable to replace fleet unit: %v\nstdout: %s\nstderr: %s", err, stdout, stderr)
+				return fmt.Errorf("Unable to replace cult unit: %v\nstdout: %s\nstderr: %s", err, stdout, stderr)
 			}
 			if err := waitForNUnitsCmd(cluster, m, cmd, numUnits); err != nil {
 				return fmt.Errorf("Did not find %d units in cluster", numUnits)
@@ -550,7 +550,7 @@ func replaceUnitCommon(t *testing.T, cmd string, numRUnits int) error {
 	}
 
 	// Replace each unit with a new one, and compare its body with the original
-	// unit body, to make sure that "fleetctl <cmd> --replace" actually worked.
+	// unit body, to make sure that "cultctl <cmd> --replace" actually worked.
 	if err := compareReplaceUnits(cmd, unitFiles, bodiesOrig, numRUnits); err != nil {
 		return err
 	}
@@ -696,7 +696,7 @@ func waitForNUnitsCmd(cl platform.Cluster, m platform.Member, cmd string, nu int
 // This test is to make sure that two versions of the same unit will not
 // conflict with each other, that the directives are always serialized,
 // and it tries its best to avoid the following scenarios:
-// https://github.com/coreos/fleet/issues/1000
+// https://github.com/RocketryLabs/cult/issues/1000
 // https://github.com/systemd/systemd/issues/518
 // Now we can't guarantee that that behaviour will not be triggered by
 // another external operation, but at least from the Unit replace

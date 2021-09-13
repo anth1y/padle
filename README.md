@@ -1,12 +1,4 @@
-## <img src="Documentation/achtung.png" alt="WARNING" width="30" height="30"><img src="Documentation/achtung.png" alt="WARNING" width="30" height="30"><img src="Documentation/achtung.png" alt="WARNING" width="30" height="30"> Deprecation warning <img src="Documentation/achtung.png" alt="WARNING" width="30" height="30"><img src="Documentation/achtung.png" alt="WARNING" width="30" height="30"><img src="Documentation/achtung.png" alt="WARNING" width="30" height="30"><a name="deprecation-warning"></a>
-fleet is no longer developed or maintained by CoreOS. After February 1, 2018, a fleet container image will continue to be available from the CoreOS Quay registry, but will not be shipped as part of Container Linux. CoreOS instead [recommends Kubernetes for all clustering needs](https://coreos.com/blog/migrating-from-fleet-to-kubernetes.html).
-
-The project exists here for historical reference. If you are interested in the future of the project and taking over stewardship, please contact fleet@coreos.com
-
-# fleet - a distributed init system
-
-[![Build Status](https://travis-ci.org/coreos/fleet.png?branch=master)](https://travis-ci.org/coreos/fleet)
-[![Build Status](https://semaphoreci.com/api/v1/coreos/fleet/branches/master/badge.svg)](https://semaphoreci.com/coreos/fleet)
+## Cult - a distributed init system
 
 fleet ties together [systemd][coreos-systemd] and [etcd][etcd] into a simple distributed init system. Think of it as an extension of systemd that operates at the cluster level instead of the machine level.
 
@@ -101,3 +93,6 @@ Specific components of fleet use code derivative from software distributed under
 [releases]: https://github.com/coreos/fleet/releases
 [unit-files]: Documentation/unit-files-and-scheduling.md#fleet-specific-options
 [using-the-client.md]: Documentation/using-the-client.md
+
+
+

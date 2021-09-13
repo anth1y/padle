@@ -31,10 +31,10 @@ if [ ! -x "${BUILD_ACI}" ]; then
 fi
 
 pushd ${FLEET_ROOT} >/dev/null
-	echo Building fleet binaries...
+	echo Building cult binaries...
 	./scripts/build-binary ${VERSION}
 	echo Building aci image...
-	BINARYDIR=release/fleet-${VERSION}-linux-amd64 BUILDDIR=release ${BUILD_ACI} ${VERSION}
+	BINARYDIR=release/cult-${VERSION}-linux-amd64 BUILDDIR=release ${BUILD_ACI} ${VERSION}
 	echo Building docker image...
-	BINARYDIR=release/fleet-${VERSION}-linux-amd64 BUILDDIR=release ./scripts/build-docker ${VERSION}
+	BINARYDIR=release/cult-${VERSION}-linux-amd64 BUILDDIR=release ./scripts/build-docker ${VERSION}
 popd >/dev/null

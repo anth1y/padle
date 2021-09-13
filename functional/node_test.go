@@ -1,4 +1,4 @@
-// Copyright 2014 The fleet Authors
+// Copyright 2014 The cult Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -19,11 +19,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/coreos/fleet/functional/platform"
-	"github.com/coreos/fleet/functional/util"
+	"github.com/RocketryLabs/cult/functional/platform"
+	"github.com/RocketryLabs/cult/functional/util"
 )
 
-// Simulate the shutdown of a single fleet node
+// Simulate the shutdown of a single cult node
 func TestNodeShutdown(t *testing.T) {
 	cluster, err := platform.NewNspawnCluster("smoke")
 	if err != nil {
@@ -61,9 +61,9 @@ func TestNodeShutdown(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	// Stop the fleet process on the first member
-	if stdout, stderr, err = cluster.MemberCommand(m0, "sudo", "systemctl", "stop", "fleet"); err != nil {
-		t.Fatalf("Failed stopping fleet service:\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
+	// Stop the cult process on the first member
+	if stdout, stderr, err = cluster.MemberCommand(m0, "sudo", "systemctl", "stop", "cult"); err != nil {
+		t.Fatalf("Failed stopping cult service:\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
 
 	// The first member should quickly remove itself from the published
@@ -115,20 +115,20 @@ func TestDetectMachineId(t *testing.T) {
 
 	machineIdFile := "/etc/machine-id"
 
-	// Restart fleet service, and check if its systemd status is still active.
+	// Restart cult service, and check if its systemd status is still active.
 	restartFleetService := func(m platform.Member) error {
-		stdout, stderr, err := cluster.MemberCommand(m, "sudo", "systemctl", "restart", "fleet.service")
+		stdout, stderr, err := cluster.MemberCommand(m, "sudo", "systemctl", "restart", "cult.service")
 		if err != nil {
-			return fmt.Errorf("Failed to restart fleet service\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
+			return fmt.Errorf("Failed to restart cult service\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 		}
 
-		stdout, stderr, err = cluster.MemberCommand(m, "systemctl", "show", "--property=ActiveState", "fleet")
+		stdout, stderr, err = cluster.MemberCommand(m, "systemctl", "show", "--property=ActiveState", "cult")
 		if strings.TrimSpace(stdout) != "ActiveState=active" {
 			return fmt.Errorf("Fleet unit not reported as active:\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 		}
-		stdout, stderr, err = cluster.MemberCommand(m, "systemctl", "show", "--property=Result", "fleet")
+		stdout, stderr, err = cluster.MemberCommand(m, "systemctl", "show", "--property=Result", "cult")
 		if strings.TrimSpace(stdout) != "Result=success" {
-			return fmt.Errorf("Result for fleet unit not reported as success:\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
+			return fmt.Errorf("Result for cult unit not reported as success:\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 		}
 		return nil
 	}
@@ -152,13 +152,13 @@ func TestDetectMachineId(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	// fleetd should actually be running, but failing to list machines.
-	// So we should expect a specific error after running fleetctl list-machines,
-	// like "googlapi: Error 503: fleet server unable to communicate with etcd".
+	// cultd should actually be running, but failing to list machines.
+	// So we should expect a specific error after running cultctl list-machines,
+	// like "googlapi: Error 503: cult server unable to communicate with etcd".
 	stdout, stderr, err = cluster.Fleetctl(m1, "list-machines", "--no-legend")
 	if err != nil {
 		if !strings.Contains(err.Error(), "exit status 1") ||
-			!strings.Contains(stderr, "fleet server unable to communicate with etcd") {
+			!strings.Contains(stderr, "cult server unable to communicate with etcd") {
 			t.Fatalf("m1: Failed to get list of machines. err: %v\nstdout: %s\nstderr: %s", err, stdout, stderr)
 		}
 		// If both conditions are satisfied, "exit status 1" and
@@ -169,14 +169,14 @@ func TestDetectMachineId(t *testing.T) {
 
 	// Trigger another test case of m0's ID getting different from m1's.
 	// Then it's expected that m0 and m1 would be working properly with distinct
-	// machine IDs, after having restarted fleet.service both on m0 and m1.
+	// machine IDs, after having restarted cult.service both on m0 and m1.
 	stdout, stderr, err = cluster.MemberCommand(m0,
 		"echo", util.NewMachineID(), "|", "sudo", "tee", machineIdFile)
 	if err != nil {
 		t.Fatalf("m0: Failed to replace machine-id\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
 
-	// Restart fleet service on m0, and see that it's still working.
+	// Restart cult service on m0, and see that it's still working.
 	if err := restartFleetService(m0); err != nil {
 		t.Fatal(err)
 	}

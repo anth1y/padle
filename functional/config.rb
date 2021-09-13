@@ -1,7 +1,7 @@
 # Size of the CoreOS cluster created by Vagrant
 $num_instances=1
 
-# coreos-vagrant is configured through a series of configuration
+# RocketryLabs-vagrant is configured through a series of configuration
 # options (global ruby variables) which are detailed below. To modify
 # these options, first copy this file to "config.rb". Then simply
 # uncomment the necessary lines, leaving the $, and replace everything
@@ -52,7 +52,7 @@ $vm_cpus = 1
 # $shared_folders = Hash[*['/home/foo/app1', '/home/foo/app2'].map{|d| [d, d]}.flatten]
 #$shared_folders = {}
 
-$shared_folders = {'../' => '/home/core/fleet'}
+$shared_folders = {'../' => '/home/core/cult'}
 
 # Enable port forwarding from guest(s) to host machine, syntax is: { 80 => 8080 }, auto correction is enabled by default.
 #$forwarded_ports = {}

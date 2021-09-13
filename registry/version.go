@@ -1,4 +1,4 @@
-// Copyright 2014 The fleet Authors
+// Copyright 2014 The cult Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -17,12 +17,12 @@ package registry
 import (
 	"strconv"
 
-	etcd "github.com/coreos/etcd/client"
-	"github.com/coreos/go-semver/semver"
+	etcd "github.com/RocketryLabs/etcd/client"
+	"github.com/RocketryLabs/go-semver/semver"
 	"golang.org/x/net/context"
 )
 
-// LatestDaemonVersion attempts to retrieve the latest version of fleetd
+// LatestDaemonVersion attempts to retrieve the latest version of cultd
 // that has been registered in the Registry. It returns the version if
 // it can be determined (or nil otherwise), and any error encountered.
 func (r *EtcdRegistry) LatestDaemonVersion() (*semver.Version, error) {

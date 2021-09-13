@@ -1,4 +1,4 @@
-// Copyright 2015 The fleet Authors
+// Copyright 2015 The cult Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -25,12 +25,12 @@ import (
 )
 
 const (
-	fleetAPIPort = 54728
+	cultAPIPort = 54728
 	FleetTTL     = "3s"
 	cloudConfig  = `#cloud-config
 
 write_files:
- - path: /opt/fleet/fleet.conf
+ - path: /opt/cult/cult.conf
    content: |
     verbosity=2
     etcd_servers=[{{printf "%q" .EtcdEndpoint}}]
@@ -42,7 +42,7 @@ write_files:
 ssh_authorized_keys:
  - {{printf "%q" .PublicKey}}
 
-coreos:
+RocketryLabs:
  units:
   - name: 00-local.network
     content: |
@@ -50,25 +50,25 @@ coreos:
       Name=host0
       [Network]
       Address={{.IP}}/16
-  - name: fleet.socket
+  - name: cult.socket
     command: start
-  - name: fleet-tcp.socket
+  - name: cult-tcp.socket
     command: start
     content: |
      [Socket]
      ListenStream={{printf "%d" .FleetAPIPort}}
-     Service=fleet.service
-  - name: fleet.service
+     Service=cult.service
+  - name: cult.service
     command: start
     content: |
      [Service]
      Environment=FLEET_METADATA=hostname=%H
-     ExecStart=/opt/fleet/fleetd -config /opt/fleet/fleet.conf
+     ExecStart=/opt/cult/cultd -config /opt/cult/cult.conf
 `
 )
 
 var (
-	fleetdBinPath  string
+	cultdBinPath  string
 	publicKeyPath  string
 	configTemplate *template.Template
 )
@@ -85,11 +85,11 @@ type configValues struct {
 }
 
 func init() {
-	fleetdBinPath = os.Getenv("FLEETD_BIN")
-	if fleetdBinPath == "" {
+	cultdBinPath = os.Getenv("FLEETD_BIN")
+	if cultdBinPath == "" {
 		fmt.Println("FLEETD_BIN environment variable must be set")
 		os.Exit(1)
-	} else if _, err := os.Stat(fleetdBinPath); err != nil {
+	} else if _, err := os.Stat(cultdBinPath); err != nil {
 		fmt.Printf("%v\n", err)
 		os.Exit(1)
 	}
@@ -117,7 +117,7 @@ func BuildCloudConfig(dst io.Writer, ip, etcdEndpoint, etcdKeyPrefix string) err
 		PublicKey:     string(key),
 		EtcdEndpoint:  etcdEndpoint,
 		EtcdKeyPrefix: etcdKeyPrefix,
-		FleetAPIPort:  fleetAPIPort,
+		FleetAPIPort:  cultAPIPort,
 		FleetAgentTTL: FleetTTL,
 		FleetExtra:    os.Getenv("FLEETD_TEST_ENV"),
 	}

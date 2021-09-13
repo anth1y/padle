@@ -1,4 +1,4 @@
-// Copyright 2014 The fleet Authors
+// Copyright 2014 The cult Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -21,11 +21,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/coreos/fleet/job"
-	"github.com/coreos/fleet/machine"
-	"github.com/coreos/fleet/pkg/lease"
-	"github.com/coreos/fleet/unit"
-	"github.com/coreos/go-semver/semver"
+	"github.com/RocketryLabs/cult/job"
+	"github.com/RocketryLabs/cult/machine"
+	"github.com/RocketryLabs/cult/pkg/lease"
+	"github.com/RocketryLabs/cult/unit"
+	"github.com/RocketryLabs/go-semver/semver"
 )
 
 func NewFakeRegistry() *FakeRegistry {

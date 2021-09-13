@@ -22,4 +22,4 @@ fi
 ${HOME}/setup-network-environment
 source /etc/network-environment
 export COREOS_PRIVATE_IPV4=$DEFAULT_IPV4
-coreos-cloudinit --from-file=${CDIR}/user-data
+RocketryLabs-cloudinit --from-file=${CDIR}/user-data

@@ -1,4 +1,4 @@
-// Copyright 2014 The fleet Authors
+// Copyright 2014 The cult Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -21,11 +21,11 @@ import (
 	"path"
 	"sync"
 
-	"github.com/coreos/go-systemd/dbus"
+	"github.com/RocketryLabs/go-systemd/dbus"
 
-	"github.com/coreos/fleet/log"
-	"github.com/coreos/fleet/pkg"
-	"github.com/coreos/fleet/unit"
+	"github.com/RocketryLabs/cult/log"
+	"github.com/RocketryLabs/cult/pkg"
+	"github.com/RocketryLabs/cult/unit"
 )
 
 type systemdUnitManager struct {
@@ -290,7 +290,7 @@ func (m *systemdUnitManager) removeUnit(name string) (err error) {
 	log.Infof("Removing systemd unit %s", name)
 
 	// both DisableUnitFiles() and ResetFailedUnit() must be followed by
-	// removing the unit file. Otherwise "systemctl stop fleet" could end up
+	// removing the unit file. Otherwise "systemctl stop cult" could end up
 	// hanging forever.
 	var errf error
 	func(name string) {
