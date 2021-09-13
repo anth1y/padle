@@ -1,6 +1,6 @@
-# fleet release guide
+# cult release guide
 
-The guide talks about how to release a new version of fleet.
+The guide talks about how to release a new version of cult.
 
 The procedure includes some manual steps for sanity checking but it can probably be further scripted. Please keep this document up-to-date if you want to make changes to the release process.
 
@@ -33,12 +33,12 @@ All releases version numbers follow the format of [semantic versioning 2.0.0](ht
 ## Tag Version
 
 - Ensure all tests on CI system are passed.
-- Manually check fleet is buildable in Linux, Darwin.
-- Manually check upgrade fleet cluster of previous minor version works well.
+- Manually check cult is buildable in Linux, Darwin.
+- Manually check upgrade cult cluster of previous minor version works well.
 - Manually check new features work well.
-- Add a signed tag through `GIT_COMMITTER_NAME="CoreOS Application Signing Key" GIT_COMMITTER_EMAIL="security@coreos.com" git tag -s ${VERSION} -u $SUBKEYID`. (note that you may need `git config gpg.program=gpg2`)
+- Add a signed tag through `GIT_COMMITTER_NAME="CoreOS Application Signing Key" GIT_COMMITTER_EMAIL="security@RocketryLabs.com" git tag -s ${VERSION} -u $SUBKEYID`. (note that you may need `git config gpg.program=gpg2`)
 - Sanity check tag correctness through `git show tags/$VERSION`.
-- Push the tag to GitHub through `git push origin tags/$VERSION`. This assumes `origin` corresponds to "https://github.com/coreos/fleet".
+- Push the tag to GitHub through `git push origin tags/$VERSION`. This assumes `origin` corresponds to "https://github.com/RocketryLabs/cult".
 
 ## Build Release Binaries and Images
 
@@ -59,8 +59,8 @@ The following commands are used for public release sign. Note that `SUBKEYID` sh
 
 ```
 cd release
-gpg2 --sign -u $SUBKEYID --detach-sig fleet-${VERSION}.tar.gz
-gpg2 -u $SUBKEYID -a --output fleetd-${VERSION}-linux-amd64.aci.asc --detach-sig fleetd-${VERSION}-linux-amd64.aci
+gpg2 --sign -u $SUBKEYID --detach-sig cult-${VERSION}.tar.gz
+gpg2 -u $SUBKEYID -a --output cultd-${VERSION}-linux-amd64.aci.asc --detach-sig cultd-${VERSION}-linux-amd64.aci
 ```
 
 ## Publish Release Page in GitHub
@@ -76,7 +76,7 @@ gpg2 -u $SUBKEYID -a --output fleetd-${VERSION}-linux-amd64.aci.asc --detach-sig
 
 ```
 docker login quay.io
-docker push quay.io/coreos/fleet:${VERSION}
+docker push quay.io/RocketryLabs/cult:${VERSION}
 ```
 
-- Add `latest` tag to the new image on [quay.io](https://quay.io/repository/coreos/fleet?tag=latest&tab=tags) if this is a stable release.
+- Add `latest` tag to the new image on [quay.io](https://quay.io/repository/RocketryLabs/cult?tag=latest&tab=tags) if this is a stable release.

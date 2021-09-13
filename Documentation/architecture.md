@@ -1,10 +1,9 @@
 # Architecture
 
-**[fleet is no longer actively developed or maintained by CoreOS](https://coreos.com/blog/migrating-from-fleet-to-kubernetes.html). CoreOS instead recommends [Kubernetes](https://coreos.com/kubernetes/docs/latest/) for cluster orchestration.**
 
-## fleetd
+## cultd
 
-Every system in the fleet cluster runs a single `fleetd` daemon. Each daemon encapsulates two roles: the *engine* and the *agent*. An engine primarily makes scheduling decisions while an agent executes units. Both the engine and agent use the _reconciliation model_, periodically generating a snapshot of "current state" and "desired state" and doing the necessary work to mutate the former towards the latter.
+Every system in the cult cluster runs a single `cultd` daemon. Each daemon encapsulates two roles: the *engine* and the *agent*. An engine primarily makes scheduling decisions while an agent executes units. Both the engine and agent use the _reconciliation model_, periodically generating a snapshot of "current state" and "desired state" and doing the necessary work to mutate the former towards the latter.
 
 ### Engine
 
@@ -14,7 +13,7 @@ Every system in the fleet cluster runs a single `fleetd` daemon. Each daemon enc
 - The engine uses a simplistic "least-loaded" scheduling algorithm: when considering where to schedule a given unit, preference is given to agents running the smallest number of units.
 
 The reconciliation loop of the engine can be disabled with the `disable_engine` config flag. This means that
-this `fleetd` daemon will *never* become a cluster leader. If all running daemons have this setting,
+this `cultd` daemon will *never* become a cluster leader. If all running daemons have this setting,
 your cluster is dead; i.e. no jobs will be scheduled. Use with care.
 
 ### Agent
@@ -25,9 +24,9 @@ your cluster is dead; i.e. no jobs will be scheduled. Use with care.
 
 ## etcd
 
-etcd is the sole datastore in a fleet cluster. All persistent and ephemeral data is stored in etcd: unit files, cluster presence, unit state, etc.
+etcd is the sole datastore in a cult cluster. All persistent and ephemeral data is stored in etcd: unit files, cluster presence, unit state, etc.
 
-etcd is also used for all internal communication between fleet engines and agents.
+etcd is also used for all internal communication between cult engines and agents.
 
 ## Object Model
 
@@ -39,41 +38,41 @@ A Unit represents a single systemd unit file. Once a Unit is pushed to the clust
 
 The Unit may define a set of requirements that must be fulfilled by a given host in order for that host to run the Unit. These requirements can include resources, host metadata, locality relative to other Units, etc.
 
-All Units are treated as services rather than batch processes: if a machine on which a Unit is running goes away, fleet will reschedule the Unit elsewhere.
+All Units are treated as services rather than batch processes: if a machine on which a Unit is running goes away, cult will reschedule the Unit elsewhere.
 
 #### State
 
 Both Units and Machines have dynamic state which is published both for the user and cluster to consume.
 
-A UnitState object represents the state of a Unit in the fleet engine. A UnitState object represents the state of a payload as reported by systemd on a given Machine. For more information on states, see the [states documentation].
+A UnitState object represents the state of a Unit in the cult engine. A UnitState object represents the state of a payload as reported by systemd on a given Machine. For more information on states, see the [states documentation].
 
 
 # Security
 
 ## Preview Release
 
-Current releases of fleet don't currently perform any authentication or authorization for submitted units. This means that any client that can access your etcd cluster can potentially run arbitrary code on many of your machines very easily, thus it is strongly recommended to enable [TLS authentication][etcd-security] on the etcd side, set proper file permissions to the keypair on the host and [configure fleet][fleet-tls] to use keypair.
+Current releases of cult don't currently perform any authentication or authorization for submitted units. This means that any client that can access your etcd cluster can potentially run arbitrary code on many of your machines very easily, thus it is strongly recommended to enable [TLS authentication][etcd-security] on the etcd side, set proper file permissions to the keypair on the host and [configure cult][cult-tls] to use keypair.
 
 ## Securing etcd
 
-You should avoid public access to etcd and instead run fleet [from your local laptop][using-the-client] with the `--tunnel` flag to run commands over an SSH tunnel. You can alias this flag for easier usage: `alias fleetctl=fleetctl --tunnel 10.10.10.10` - or use the environment variable `FLEETCTL_TUNNEL`.
+You should avoid public access to etcd and instead run cult [from your local laptop][using-the-client] with the `--tunnel` flag to run commands over an SSH tunnel. You can alias this flag for easier usage: `alias cultctl=cultctl --tunnel 10.10.10.10` - or use the environment variable `FLEETCTL_TUNNEL`.
 
-## Securing fleetd
+## Securing cultd
 
-systemd version 216 or later supports [`polkit(8)`][polkit] rules to control access for unprivileged users. It is recommended to run fleetd under its own `fleet` user and group, and to set the permissions of the fleetd API socket to mode `0660`, allowing only that user and group to write to the socket. This configuration will require a login user to be in the `fleet` group to perform actions with fleetd. The polkit rule below grants the the fleetd process running as the unprivileged `fleet` user to communicate with systemd over [D-Bus][d-bus]:
+systemd version 216 or later supports [`polkit(8)`][polkit] rules to control access for unprivileged users. It is recommended to run cultd under its own `cult` user and group, and to set the permissions of the cultd API socket to mode `0660`, allowing only that user and group to write to the socket. This configuration will require a login user to be in the `cult` group to perform actions with cultd. The polkit rule below grants the the cultd process running as the unprivileged `cult` user to communicate with systemd over [D-Bus][d-bus]:
 
 ```js
 polkit.addRule(function(action, subject) {
   if (action.id.indexOf("org.freedesktop.systemd1.") == 0 &&
-      subject.user == "fleet") {
+      subject.user == "cult") {
         return polkit.Result.YES;
   }
 });
 ```
 
-[etcd-security]: https://github.com/coreos/etcd/blob/master/Documentation/v2/security.md
+[etcd-security]: https://github.com/RocketryLabs/etcd/blob/master/Documentation/v2/security.md
 [d-bus]: https://www.freedesktop.org/wiki/Software/dbus/
-[fleet-tls]: deployment-and-configuration.md#tls-authentication
+[cult-tls]: deployment-and-configuration.md#tls-authentication
 [polkit]: https://www.freedesktop.org/software/polkit/docs/latest/polkit.8.html
 [states documentation]: states.md
 [using-the-client]: using-the-client.md#get-up-and-running

@@ -1,12 +1,10 @@
-# fleet API v1
+# cult API v1
 
-**[fleet is no longer actively developed or maintained by CoreOS](https://coreos.com/blog/migrating-from-fleet-to-kubernetes.html). CoreOS instead recommends [Kubernetes](https://coreos.com/kubernetes/docs/latest/) for cluster orchestration.**
-
-The fleet API allows you to manage the state of the cluster using JSON over HTTP.
+The cult API allows you to manage the state of the cluster using JSON over HTTP.
 
 ## Managing Units
 
-Create and modify Unit entities to communicate to fleet the desired state of the cluster.
+Create and modify Unit entities to communicate to cult the desired state of the cluster.
 This simply declares what *should* be happening; the backend system still has to react to the changes in this desired state.
 The actual state of the system is communicated with UnitState entities.
 
@@ -34,7 +32,7 @@ The options and desiredState fields are required, and all other Unit fields will
 The base request looks like this:
 
 ```
-PUT /fleet/v1/units/<name> HTTP/1.1
+PUT /cult/v1/units/<name> HTTP/1.1
 
 {"desiredState": <state>, "options": [<option>, ...]}
 ```
@@ -42,7 +40,7 @@ PUT /fleet/v1/units/<name> HTTP/1.1
 For example, creating and launching a new unit "foo.service" could be done like so:
 
 ```
-PUT /fleet/v1/units/foo.service HTTP/1.1
+PUT /cult/v1/units/foo.service HTTP/1.1
 
 {
   "desiredState": "launched",
@@ -70,7 +68,7 @@ Modify the desired state of an existing Unit by providing a partial entity.
 The only required field is desiredState:
 
 ```
-PUT /fleet/v1/units/<name> HTTP/1.1
+PUT /cult/v1/units/<name> HTTP/1.1
 
 {"desiredState": <state>}
 ```
@@ -78,7 +76,7 @@ PUT /fleet/v1/units/<name> HTTP/1.1
 For example, unloading an existing Unit called "bar.service" could look like this:
 
 ```
-PUT /fleet/v1/units/bar.service HTTP/1.1
+PUT /cult/v1/units/bar.service HTTP/1.1
 
 {
   "desiredState": "inactive"
@@ -100,7 +98,7 @@ Explore a paginated collection of Unit entities.
 #### Request
 
 ```
-GET /fleet/v1/units HTTP/1.1
+GET /cult/v1/units HTTP/1.1
 ```
 
 The request must not have a body.
@@ -116,7 +114,7 @@ View a particular Unit entity.
 #### Request
 
 ```
-GET /fleet/v1/units/<name> HTTP/1.1
+GET /cult/v1/units/<name> HTTP/1.1
 ```
 
 The request must not have a body.
@@ -129,12 +127,12 @@ If the requested Unit does not exist, a `404 Not Found` will be returned.
 
 ### Destroy a Unit
 
-Completely remove a Unit from fleet.
+Completely remove a Unit from cult.
 
 #### Request
 
 ```
-DELETE /fleet/v1/units/<name> HTTP/1.1
+DELETE /cult/v1/units/<name> HTTP/1.1
 ```
 
 #### Response
@@ -145,7 +143,7 @@ If the indicated Unit does not exist, a `404 Not Found` will be returned.
 
 ## Current Unit State
 
-Whereas Unit entities represent the desired state of units known by fleet, UnitStates represent the current states of units actually running in the cluster.
+Whereas Unit entities represent the desired state of units known by cult, UnitStates represent the current states of units actually running in the cluster.
 The information reported by UnitStates will not always align perfectly with the Units, as there is a delay between the declaration of desired state and the backend system making all of the necessary changes.
 
 ### UnitState Entity
@@ -164,7 +162,7 @@ Explore a paginated collection of UnitState entities.
 #### Request
 
 ```
-GET /fleet/v1/state HTTP/1.1
+GET /cult/v1/state HTTP/1.1
 ```
 
 The request must not have a body.
@@ -195,7 +193,7 @@ Explore a paginated collection of Machine entities.
 #### Request
 
 ```
-GET /fleet/v1/machines HTTP/1.1
+GET /cult/v1/machines HTTP/1.1
 ```
 
 The request must not have a body.
@@ -211,7 +209,7 @@ Add, change, or remove metadata from one or more machines.
 #### Request
 
 ```
-PATCH /fleet/v1/machines HTTP/1.1
+PATCH /cult/v1/machines HTTP/1.1
 
 [
   { "op": "add", "path": "/<machine_id>/metadata/<name>", "value": <new value> },
@@ -230,8 +228,8 @@ Invalid operations, missing values, or improperly formatted paths will result in
 
 ## Capability Discovery
 
-The v1 fleet API is described by a [discovery document][disco]. Users should generate their client bindings from this document using the appropriate language generator.
-This document is available in the [fleet source][schema] and served directly from the API itself, at the `/discovery` endpoint.
+The v1 cult API is described by a [discovery document][disco]. Users should generate their client bindings from this document using the appropriate language generator.
+This document is available in the [cult source][schema] and served directly from the API itself, at the `/discovery` endpoint.
 Note that this discovery document intentionally ships with an unusable `rootUrl`; clients *must* initialize this as appropriate.
 
 An extremely simplified example client can be found [here][example].
@@ -252,7 +250,7 @@ If a paginated response does not contain a `nextPageToken` field, a client may s
 The following series of HTTP request/response pairs demonstrates how pagination works against a fictional resource:
 
 ```
-GET /fleet/v1/cats HTTP/1.1
+GET /cult/v1/cats HTTP/1.1
 
 
 HTTP/1.1 200 OK
@@ -261,7 +259,7 @@ HTTP/1.1 200 OK
 ```
 
 ```
-GET /fleet/v1/cats?nextPageToken=8fefec2c HTTP/1.1
+GET /cult/v1/cats?nextPageToken=8fefec2c HTTP/1.1
 
 
 HTTP/1.1 200 OK
@@ -270,7 +268,7 @@ HTTP/1.1 200 OK
 ```
 
 ```
-GET /fleet/v1/cats?nextPageToken=cbb06916 HTTP/1.1
+GET /cult/v1/cats?nextPageToken=cbb06916 HTTP/1.1
 
 
 HTTP/1.1 200 OK
