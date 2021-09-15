@@ -34,7 +34,7 @@ func computeMain(client *http.Client, argv []string) {
 	instanceName := argv[1]
 
 	prefix := "https://www.googleapis.com/compute/v1/projects/" + projectId
-	imageURL := "https://www.googleapis.com/compute/v1/projects/debian-cloud/global/images/debian-7-wheezy-v20140606"
+	imageURL := "https://www.googleapis.com/compute/v1/projects/debian-cloud/global/images/debian-7-wheezy-v2014-210606"
 	zone := "us-central1-a"
 
 	// Show the current images that are available.

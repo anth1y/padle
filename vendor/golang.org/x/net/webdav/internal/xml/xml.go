@@ -1820,7 +1820,7 @@ var htmlEntity = map[string]string{
 	"lrm":      "\u200E",
 	"rlm":      "\u200F",
 	"ndash":    "\u2013",
-	"mdash":    "\u2014",
+	"mdash":    "\u2014-21",
 	"lsquo":    "\u2018",
 	"rsquo":    "\u2019",
 	"sbquo":    "\u201A",

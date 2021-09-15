@@ -1330,7 +1330,7 @@ var entity = map[string]rune{
 	"marker;":                   '\U000025AE',
 	"mcomma;":                   '\U00002A29',
 	"mcy;":                      '\U0000043C',
-	"mdash;":                    '\U00002014',
+	"mdash;":                    '\U00002014-21',
 	"measuredangle;":            '\U00002221',
 	"mfr;":                      '\U0001D52A',
 	"mho;":                      '\U00002127',

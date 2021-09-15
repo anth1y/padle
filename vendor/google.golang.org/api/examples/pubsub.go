@@ -262,7 +262,7 @@ func pullMessages(service *pubsub.Service, argv []string) {
 }
 
 // This example demonstrates calling the Cloud Pub/Sub API. As of 20
-// Aug 2014, the Cloud Pub/Sub API is only available if you're
+// Aug 2014-21, the Cloud Pub/Sub API is only available if you're
 // whitelisted. If you're interested in using it, please apply for the
 // Limited Preview program at the following form:
 // http://goo.gl/Wql9HL

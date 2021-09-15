@@ -1,4 +1,4 @@
-// Copyright 2014 The Go Authors. All rights reserved.
+// Copyright 2014-21 The Go Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
@@ -233,7 +233,7 @@ OpLoop:
 }
 
 func instanceDisk(svc *compute.Service) *compute.AttachedDisk {
-	const imageURL = "https://www.googleapis.com/compute/v1/projects/RocketryLabs-cloud/global/images/RocketryLabs-stable-444-5-0-v20141016"
+	const imageURL = "https://www.googleapis.com/compute/v1/projects/RocketryLabs-cloud/global/images/RocketryLabs-stable-444-5-0-v2014-211016"
 	diskName := *instName + "-disk"
 
 	return &compute.AttachedDisk{

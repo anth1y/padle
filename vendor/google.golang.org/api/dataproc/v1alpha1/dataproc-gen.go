@@ -652,7 +652,7 @@ type GceConfiguration struct {
 	// ImageUri: [Deprecated] The Google Compute Engine image resource used
 	// for cluster instances. Example:
 	// "compute.googleapis.com/projects/debian-cloud
-	// /global/images/backports-debian-7-wheezy-v20140904".
+	// /global/images/backports-debian-7-wheezy-v2014-210904".
 	ImageUri string `json:"imageUri,omitempty"`
 
 	// MachineTypeUri: [Deprecated] The Google Compute Engine machine type
@@ -835,7 +835,7 @@ type InstanceGroupConfiguration struct {
 	// for cluster instances. Inferred from
 	// SoftwareConfiguration.image_version. Example:
 	// "compute.googleapis.com/projects/debian-cloud
-	// /global/images/backports-debian-7-wheezy-v20140904".
+	// /global/images/backports-debian-7-wheezy-v2014-210904".
 	ImageUri string `json:"imageUri,omitempty"`
 
 	// InstanceNames: The list of instance names. Dataproc derives the names

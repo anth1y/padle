@@ -275,7 +275,7 @@ type Avail struct {
 
 	// ReleaseDate: Release date of the Title in earliest released
 	// territory. Typically it is just the year, but it is free-form as per
-	// EMA spec. Examples: "1979", "Oct 2014"
+	// EMA spec. Examples: "1979", "Oct 2014-21"
 	ReleaseDate string `json:"releaseDate,omitempty"`
 
 	// SeasonAltId: Other identifier referring to the season, as defined by

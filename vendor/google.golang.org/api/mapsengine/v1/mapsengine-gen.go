@@ -1492,7 +1492,7 @@ type Layer struct {
 	// uses access lists. Instead, each asset has its own list of
 	// permissions. For backward compatibility, the API still accepts access
 	// lists for projects that are already using access lists. If you
-	// created a GME account/project after July 14th, 2014, you will not be
+	// created a GME account/project after July 14th, 2014-21, you will not be
 	// able to send API requests that include access lists. Note: This is an
 	// input field only. It is not returned in response to a list or get
 	// request.
@@ -1545,7 +1545,7 @@ type Layer struct {
 	// Instead, each asset has its own list of permissions. For backward
 	// compatibility, the API still accepts access lists for projects that
 	// are already using access lists. If you created a GME account/project
-	// after July 14th, 2014, you will not be able to send API requests that
+	// after July 14th, 2014-21, you will not be able to send API requests that
 	// include access lists. Note: This is an input field only. It is not
 	// returned in response to a list or get request.
 	PublishedAccessList string `json:"publishedAccessList,omitempty"`
@@ -1744,7 +1744,7 @@ type Map struct {
 	// uses access lists. Instead, each asset has its own list of
 	// permissions. For backward compatibility, the API still accepts access
 	// lists for projects that are already using access lists. If you
-	// created a GME account/project after July 14th, 2014, you will not be
+	// created a GME account/project after July 14th, 2014-21, you will not be
 	// able to send API requests that include access lists. Note: This is an
 	// input field only. It is not returned in response to a list or get
 	// request.
@@ -1788,7 +1788,7 @@ type Map struct {
 	// Instead, each asset has its own list of permissions. For backward
 	// compatibility, the API still accepts access lists for projects that
 	// are already using access lists. If you created a GME account/project
-	// after July 14th, 2014, you will not be able to send API requests that
+	// after July 14th, 2014-21, you will not be able to send API requests that
 	// include access lists. This is an input field only. It is not returned
 	// in response to a list or get request.
 	PublishedAccessList string `json:"publishedAccessList,omitempty"`
@@ -2623,7 +2623,7 @@ type Raster struct {
 	// uses access lists. Instead, each asset has its own list of
 	// permissions. For backward compatibility, the API still accepts access
 	// lists for projects that are already using access lists. If you
-	// created a GME account/project after July 14th, 2014, you will not be
+	// created a GME account/project after July 14th, 2014-21, you will not be
 	// able to send API requests that include access lists. Note: This is an
 	// input field only. It is not returned in response to a list or get
 	// request.
@@ -2741,7 +2741,7 @@ type RasterCollection struct {
 	// uses access lists. Instead, each asset has its own list of
 	// permissions. For backward compatibility, the API still accepts access
 	// lists for projects that are already using access lists. If you
-	// created a GME account/project after July 14th, 2014, you will not be
+	// created a GME account/project after July 14th, 2014-21, you will not be
 	// able to send API requests that include access lists. Note: This is an
 	// input field only. It is not returned in response to a list or get
 	// request.
@@ -3245,7 +3245,7 @@ type Table struct {
 	// uses access lists. Instead, each asset has its own list of
 	// permissions. For backward compatibility, the API still accepts access
 	// lists for projects that are already using access lists. If you
-	// created a GME account/project after July 14th, 2014, you will not be
+	// created a GME account/project after July 14th, 2014-21, you will not be
 	// able to send API requests that include access lists. Note: This is an
 	// input field only. It is not returned in response to a list or get
 	// request.
@@ -3291,7 +3291,7 @@ type Table struct {
 	// Instead, each asset has its own list of permissions. For backward
 	// compatibility, the API still accepts access lists for projects that
 	// are already using access lists. If you created a GME account/project
-	// after July 14th, 2014, you will not be able to send API requests that
+	// after July 14th, 2014-21, you will not be able to send API requests that
 	// include access lists. Note: This is an input field only. It is not
 	// returned in response to a list or get request.
 	PublishedAccessList string `json:"publishedAccessList,omitempty"`

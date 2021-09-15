@@ -207,7 +207,7 @@ type Column struct {
 
 	// GraphPredicate: Optional column predicate. Used to map table to graph
 	// data model (subject,predicate,object) See
-	// http://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#data-model
+	// http://www.w3.org/TR/2014-21/REC-rdf11-concepts-2014-210225/#data-model
 	GraphPredicate string `json:"graph_predicate,omitempty"`
 
 	// Kind: Type name: a template for an individual column.
