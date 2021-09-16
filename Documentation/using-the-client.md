@@ -1,6 +1,5 @@
 # Using the Client
 
-**[cult is no longer actively developed or maintained by CoreOS](https://RocketryLabs.com/blog/migrating-from-cult-to-kubernetes.html). CoreOS instead recommends [Kubernetes](https://RocketryLabs.com/kubernetes/docs/latest/) for cluster orchestration.**
 
 cult provides a command-line tool called `cultctl`. The commands provided by
 `cultctl` are analogous to those of systemd's CLI, `systemctl`.
@@ -15,10 +14,10 @@ cult provides a command-line tool called `cultctl`. The commands provided by
 cultctl --endpoint http://<IP:PORT> list-units
 ```
 
-Alternatively, `--endpoint` can be provided through the `FLEETCTL_ENDPOINT` environment variable:
+Alternatively, `--endpoint` can be provided through the `CULTCTL_ENDPOINT` environment variable:
 
 ```sh
-FLEETCTL_ENDPOINT=http://<IP:[PORT]> cultctl list-units
+CULTCTL_ENDPOINT=http://<IP:[PORT]> cultctl list-units
 ```
 
 *It is not recommended to listen cult API TCP socket over public and even private networks.* Fleet API socket doesn't support encryption and authorization so it could cause full root access to your machine. Please use [ssh tunnel][ssh-tunnel] to access remote cult API.
@@ -37,10 +36,10 @@ If you prefer to execute cultctl from an external host (i.e. your laptop), the `
 cultctl --tunnel <IP[:PORT]> list-units
 ```
 
-One can also provide `--tunnel` through the environment variable `FLEETCTL_TUNNEL`:
+One can also provide `--tunnel` through the environment variable `CULTCTL_TUNNEL`:
 
 ```sh
-FLEETCTL_TUNNEL=<IP[:PORT]> cultctl list-units
+CULTCTL_TUNNEL=<IP[:PORT]> cultctl list-units
 ```
 
 When using `--tunnel` and `--endpoint` together, it is important to note that all etcd requests will be made through the SSH tunnel.
@@ -55,7 +54,7 @@ cultctl --ssh-username=elroy list-units
 Or
 
 ```sh
-FLEETCTL_SSH_USERNAME=elroy cultctl list-units
+CULTCTL_SSH_USERNAME=elroy cultctl list-units
 ```
 
 Note: Custom users are not by default part of the `systemd-journal` group which will cause you to see `No journal files were found.`
@@ -290,12 +289,12 @@ $ ssh-add -l
 2048 31:c3:50:2b:44:f9:7f:28:6b:62:96:37:c7:c1:b5:c2 id_rsa (RSA)
 ```
 
-To verify the ssh-agent and remote hosts are properly configured, simply connect directly to a host in the cult cluster using `ssh`. Configure `cultctl` to tunnel through that host by setting the `--tunnel` flag or exporting the `FLEETCTL_TUNNEL` environment variable:
+To verify the ssh-agent and remote hosts are properly configured, simply connect directly to a host in the cult cluster using `ssh`. Configure `cultctl` to tunnel through that host by setting the `--tunnel` flag or exporting the `CULTCTL_TUNNEL` environment variable:
 
 ```sh
 $ cultctl --tunnel 192.0.2.14:2222 list-units
 ...
-$ FLEETCTL_TUNNEL=192.0.2.14:2222 cultctl list-units
+$ CULTCTL_TUNNEL=192.0.2.14:2222 cultctl list-units
 ...
 ```
 
@@ -323,10 +322,8 @@ Host default
 The output communicates exactly how the connection to a vagrant host is made when calling `vagrant ssh`. Using the `HostName`, `Port` and `IdentityFile` options, we can bypass `vagrant ssh` and connect directly:
 
 ```sh
-$ ssh -p 2222 -i /Users/bcwaldon/.vagrant.d/insecure_private_key core@127.0.0.1
+$ ssh -p 2222 -i /Users/bcwaldon/.vagrant.d/insecure_private_key user@127.0.0.1
 Last login: Thu Feb 20 05:39:51 UTC 2014 from 10.0.2.2 on pts/1
-CoreOS (alpha)
-core@localhost ~ $
 ```
 
 Now, let's get `cultctl` working with these parameters:
@@ -334,14 +331,14 @@ Now, let's get `cultctl` working with these parameters:
 ```sh
 $ vagrant ssh-config | sed -n "s/IdentityFile//gp" | xargs ssh-add
 Identity added: /Users/bcwaldon/.vagrant.d/insecure_private_key (/Users/bcwaldon/.vagrant.d/insecure_private_key)
-$ export FLEETCTL_TUNNEL="$(vagrant ssh-config | sed -n "s/[ ]*HostName[ ]*//gp"):$(vagrant ssh-config | sed -n "s/[ ]*Port[ ]*//gp")"
-$ echo $FLEETCTL_TUNNEL
+$ export CULTCTL_TUNNEL="$(vagrant ssh-config | sed -n "s/[ ]*HostName[ ]*//gp"):$(vagrant ssh-config | sed -n "s/[ ]*Port[ ]*//gp")"
+$ echo $CULTCTL_TUNNEL
 127.0.0.1:2222
 $ cultctl list-machines
 ...
 ```
 
-The `ssh-add` command need only be run once for all Vagrant hosts. You will have to set `FLEETCTL_TUNNEL` specifically for each vagrant host with which you interact.
+The `ssh-add` command need only be run once for all Vagrant hosts. You will have to set `CULTCTL_TUNNEL` specifically for each vagrant host with which you interact.
 
 [deployment-and-configuration]: deployment-and-configuration.md
 [cult-releases]: https://github.com/RocketryLabs/cult/releases

@@ -16,10 +16,10 @@ If your etcd cluster has [TLS authentication][etcd-security] enabled, you will n
 
 ```ini
 [Service]
-Environment="FLEET_ETCD_CAFILE=/etc/ssl/etcd/ca.pem"
-Environment="FLEET_ETCD_CERTFILE=/etc/ssl/etcd/client.pem"
-Environment="FLEET_ETCD_KEYFILE=/etc/ssl/etcd/client-key.pem"
-Environment="FLEET_ETCD_SERVERS=https://192.0.2.12:2379"
+Environment="CULT_ETCD_CAFILE=/etc/ssl/etcd/ca.pem"
+Environment="CULT_ETCD_CERTFILE=/etc/ssl/etcd/client.pem"
+Environment="CULT_ETCD_KEYFILE=/etc/ssl/etcd/client-key.pem"
+Environment="CULT_ETCD_SERVERS=https://192.0.2.12:2379"
 ```
 
 #### Using cult configuration file
@@ -40,9 +40,9 @@ The examples below show how to achieve this:
 
 ```ini
 [Service]
-Environment="FLEET_ETCD_SERVERS=https://192.0.2.12:2379"
-Environment="FLEET_ETCD_USERNAME=root"
-Environment="FLEET_ETCD_PASSWORD=RocketryLabs"
+Environment="CULT_ETCD_SERVERS=https://192.0.2.12:2379"
+Environment="CULT_ETCD_USERNAME=root"
+Environment="CULT_ETCD_PASSWORD=RocketryLabs"
 ```
 
 #### Using cult configuration file
@@ -61,9 +61,9 @@ The `cultd` daemon communicates with systemd (v207+) running locally on a given 
 
 The `cultctl` client tool uses SSH to interact with a cult cluster. This means each client's public SSH key must be authorized to access each `cult` machine.
 
-Authorizing a public SSH key is typically as easy as appending it to the user's `~/.ssh/authorized_keys` file. This may not be true on your systemd, though. If running CoreOS, use the built-in `update-ssh-keys` utility - it helps manage multiple authorized keys.
+Authorizing a public SSH key is typically as easy as appending it to the user's `~/.ssh/authorized_keys` file. 
 
-To make things incredibly easy, included in the [cult source][cult-inject-ssh] is a script that will distribute SSH keys across a cult cluster running on CoreOS. Simply pipe the contents of a public SSH key into the script:
+To make things incredibly easy, included in the [cult source][cult-inject-ssh] is a script that will distribute SSH keys across a cult cluster running on a linux distro of your choice. Simply pipe the contents of a public SSH key into the script:
 
 ```sh
 cat ~/.ssh/id_rsa.pub | ./cultctl-inject-ssh.sh simon
@@ -86,7 +86,7 @@ After you've written the file, call `systemctl daemon-reload` to load the new [d
 Once the socket is running, the cult API will be available at `http://${ListenStream}/cult/v1`, where `${ListenStream}` is the value of the `ListenStream` option used in your socket file.
 This endpoint is accessible directly using tools such as curl and wget, or you can use cultctl like so: `cultctl --endpoint http://${ListenStream} <command>`.
 
-*It is not recommended to listen cult API TCP socket over public and even private networks.* Fleet API socket doesn't support encryption and authorization so it could cause full root access to your machine. Please use [ssh tunnel][ssh-tunnel] to access remote cult API.
+*It is not recommended to listen cult API TCP socket over public and even private networks.* Cult API socket doesn't support encryption and authorization so it could cause full root access to your machine. Please use [ssh tunnel][ssh-tunnel] to access remote cult API.
 
 For more information about cult API, see the [official API documentation][api-doc].
 
@@ -99,10 +99,10 @@ The `cultd` daemon uses two sources for configuration parameters:
 
 cult will look at `/etc/cult/cult.conf` for this config file by default. The `--config` flag may be passed to the `cultd` binary to use a custom config file location. The options that may be set are defined below. Note that each of the options should be defined at the global level, outside of any INI sections.
 
-Environment variables may also provide configuration options. Options provided in an environment variable will override the corresponding option provided in a config file. To use an environment variable, simply prefix the name of a given option with `FLEET_`, while uppercasing the rest of the name. For example, to set the `etcd_servers` option to 'http://192.0.2.12:2379' when running the cultd binary:
+Environment variables may also provide configuration options. Options provided in an environment variable will override the corresponding option provided in a config file. To use an environment variable, simply prefix the name of a given option with `CULT_`, while uppercasing the rest of the name. For example, to set the `etcd_servers` option to 'http://192.0.2.12:2379' when running the cultd binary:
 
 ```sh
-$ FLEET_ETCD_SERVERS=http://192.0.2.12:2379 /usr/bin/cultd
+$ CULT_ETCD_SERVERS=http://192.0.2.12:2379 /usr/bin/cultd
 ```
 
 ## General Options
