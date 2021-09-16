@@ -1,4 +1,4 @@
-// Copyright 2016 The fleet Authors
+// Copyright 2016 The cult Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -23,7 +23,7 @@ import (
 )
 
 // simpleBalancer implements grpc.Balancer interface, being as simple as possible.
-// to be used only for fleet.
+// to be used only for cult.
 //
 // In principle grpc.Balancer is meant to be handling load balancer across
 // multiple connections via addresses for RPCs.
@@ -36,8 +36,8 @@ import (
 //    addresses gRPC needs to connect.
 //  * Close() shuts down the balancer.
 //
-// However, as fleet needs to care only about a single connection, simpleBalancer
-// in fleet should be kept as simple as possible. Most crucially simpleBalancer
+// However, as cult needs to care only about a single connection, simpleBalancer
+// in cult should be kept as simple as possible. Most crucially simpleBalancer
 // provides a simple channel, readyc, to notify the rpcRegistry of the connection
 // being available. readyc gets closed in Up(), which will cause, for example,
 // IsRegistryReady() to recognize that the connection is available. We don't need

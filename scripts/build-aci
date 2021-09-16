@@ -20,12 +20,12 @@ trap acbuildEnd INT TERM EXIT
 
 CDIR=$(cd `dirname "$0"` && pwd)
 
-# Build fleet
+# Build cult
 ./build
 
 # Create dirs and links
 mkdir -p $tgt/bin
-mkdir -p $tgt/etc/fleet
+mkdir -p $tgt/etc/cult
 mkdir -p $tgt/run/dbus
 mkdir -p $tgt/var
 ln -s /run $tgt/var/run
@@ -41,14 +41,14 @@ DF
 
 acbuild begin
 
-acbuild set-name coreos.com/fleet
+acbuild set-name RocketryLabs.com/cult
 acbuild label add version "$tag"
 
 acbuild copy-to-dir $tgt/* /
 
-# Copy fleet binary, config
-acbuild copy bin/fleetd /bin/fleetd
-acbuild set-exec -- /bin/fleetd
+# Copy cult binary, config
+acbuild copy bin/cultd /bin/cultd
+acbuild set-exec -- /bin/cultd
 
 # Copy documents
 acbuild copy README.md /README.md
@@ -59,16 +59,16 @@ acbuild port add etcdpeer2 tcp 4001
 
 # Mount
 acbuild mount add dbus-socket /run/dbus/system_bus_socket
-acbuild mount add fleet-units /run/fleet/units
+acbuild mount add cult-units /run/cult/units
 acbuild mount add machine-id /etc/machine-id
-acbuild mount add etc-fleet /etc/fleet
+acbuild mount add etc-cult /etc/cult
 
 # Build ACI
-echo "Creating image fleetd-${tag}.aci ..."
-acbuild write --overwrite "fleetd-${tag}.aci"
+echo "Creating image cultd-${tag}.aci ..."
+acbuild write --overwrite "cultd-${tag}.aci"
 
 # Validate ACI
 echo "Validating..."
-actool validate "fleetd-${tag}.aci"
+actool validate "cultd-${tag}.aci"
 
 echo "Done."

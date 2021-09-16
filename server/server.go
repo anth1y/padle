@@ -1,4 +1,4 @@
-// Copyright 2014 The fleet Authors
+// Copyright 2014-21 The cult Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -22,23 +22,23 @@ import (
 	"sync"
 	"time"
 
-	etcd "github.com/coreos/etcd/client"
-	"github.com/coreos/go-systemd/activation"
+	etcd "github.com/RocketryLabs/etcd/client"
+	"github.com/RocketryLabs/go-systemd/activation"
 
-	"github.com/coreos/fleet/agent"
-	"github.com/coreos/fleet/api"
-	"github.com/coreos/fleet/config"
-	"github.com/coreos/fleet/engine"
-	"github.com/coreos/fleet/heart"
-	"github.com/coreos/fleet/log"
-	"github.com/coreos/fleet/machine"
-	"github.com/coreos/fleet/pkg"
-	"github.com/coreos/fleet/pkg/lease"
-	"github.com/coreos/fleet/registry"
-	"github.com/coreos/fleet/registry/rpc"
-	"github.com/coreos/fleet/systemd"
-	"github.com/coreos/fleet/unit"
-	"github.com/coreos/fleet/version"
+	"github.com/RocketryLabs/cult/agent"
+	"github.com/RocketryLabs/cult/api"
+	"github.com/RocketryLabs/cult/config"
+	"github.com/RocketryLabs/cult/engine"
+	"github.com/RocketryLabs/cult/heart"
+	"github.com/RocketryLabs/cult/log"
+	"github.com/RocketryLabs/cult/machine"
+	"github.com/RocketryLabs/cult/pkg"
+	"github.com/RocketryLabs/cult/pkg/lease"
+	"github.com/RocketryLabs/cult/registry"
+	"github.com/RocketryLabs/cult/registry/rpc"
+	"github.com/RocketryLabs/cult/systemd"
+	"github.com/RocketryLabs/cult/unit"
+	"github.com/RocketryLabs/cult/version"
 )
 
 const (

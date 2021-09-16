@@ -1,4 +1,4 @@
-// Copyright 2014 The fleet Authors
+// Copyright 2014-21 The cult Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -17,10 +17,10 @@ package api
 import (
 	"net/http"
 
-	"github.com/coreos/fleet/client"
-	"github.com/coreos/fleet/log"
-	"github.com/coreos/fleet/registry"
-	"github.com/coreos/fleet/version"
+	"github.com/RocketryLabs/cult/client"
+	"github.com/RocketryLabs/cult/log"
+	"github.com/RocketryLabs/cult/registry"
+	"github.com/RocketryLabs/cult/version"
 
 	"github.com/prometheus/client_golang/prometheus"
 )
@@ -29,7 +29,7 @@ func NewServeMux(reg registry.Registry, tokenLimit int) http.Handler {
 	sm := http.NewServeMux()
 	cAPI := &client.RegistryClient{Registry: reg}
 
-	for _, prefix := range []string{"/v1-alpha", "/fleet/v1"} {
+	for _, prefix := range []string{"/v1-alpha", "/cult/v1"} {
 		wireUpDiscoveryResource(sm, prefix)
 
 		wireUpMachinesResource(sm, prefix, tokenLimit, cAPI)
@@ -62,7 +62,7 @@ type serverInfoMiddleware struct {
 }
 
 func (si *serverInfoMiddleware) ServeHTTP(rw http.ResponseWriter, req *http.Request) {
-	rw.Header().Set("Server", "fleetd/"+version.Version)
+	rw.Header().Set("Server", "cultd/"+version.Version)
 	si.next.ServeHTTP(rw, req)
 }
 

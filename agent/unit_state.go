@@ -1,4 +1,4 @@
-// Copyright 2014 The fleet Authors
+// Copyright 2014-21 The cult Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -22,10 +22,10 @@ import (
 
 	"github.com/jonboulle/clockwork"
 
-	"github.com/coreos/fleet/log"
-	"github.com/coreos/fleet/machine"
-	"github.com/coreos/fleet/registry"
-	"github.com/coreos/fleet/unit"
+	"github.com/RocketryLabs/cult/log"
+	"github.com/RocketryLabs/cult/machine"
+	"github.com/RocketryLabs/cult/registry"
+	"github.com/RocketryLabs/cult/unit"
 )
 
 const numPublishers = 5

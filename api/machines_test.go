@@ -1,4 +1,4 @@
-// Copyright 2014 The fleet Authors
+// Copyright 2014-21 The cult Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -22,9 +22,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/coreos/fleet/client"
-	"github.com/coreos/fleet/machine"
-	"github.com/coreos/fleet/registry"
+	"github.com/RocketryLabs/cult/client"
+	"github.com/RocketryLabs/cult/machine"
+	"github.com/RocketryLabs/cult/registry"
 )
 
 func fakeMachinesSetup() (*machinesResource, *httptest.ResponseRecorder) {

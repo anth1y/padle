@@ -1,6 +1,6 @@
-## fleet functional tests
+## cult functional tests
 
-This functional test suite deploys a fleet cluster using nspawn containers, and asserts fleet is functioning properly.
+This functional test suite deploys a cult cluster using nspawn containers, and asserts cult is functioning properly.
 
 It shares an instance of etcd deployed on the host machine with each of the nspawn containers which use `172.18.0.1/16` network, so please make sure this network does not intersect with others.
 
@@ -12,16 +12,16 @@ If the tests are aborted partway through, it's currently possible for them to le
 
 ### Using go flags in functional tests
 
-`fleet/functional` scripts forwards all arguments directly to the `go` binary. This allows you to pass `-run regexp` argument to the `./test` script and run specific test functions. The example below shows how to run only `TestSchedule*` test functions:
+`cult/functional` scripts forwards all arguments directly to the `go` binary. This allows you to pass `-run regexp` argument to the `./test` script and run specific test functions. The example below shows how to run only `TestSchedule*` test functions:
 
 ```sh
-$ sudo fleet/functional/test -run TestSchedule*
+$ sudo cult/functional/test -run TestSchedule*
 ```
 
 The test functions list could be printed using `grep` command:
 
 ```sh
-$ cd fleet/functional
+$ cd cult/functional
 $ grep -r 'func Test' .
 ```
 
@@ -33,8 +33,8 @@ The recommended way to run the tests is to use the provided Vagrantfile, which w
 To do so, simply run the following commands on a system with Vagrant installed (see [Vagrant configuration][configure-vagrant] section of this doc)
 
 ```sh
-$ git clone https://github.com/coreos/fleet
-$ cd fleet/functional
+$ git clone https://github.com/RocketryLabs/cult
+$ cd cult/functional
 $ ./run-in-vagrant
 ```
 
@@ -45,8 +45,8 @@ Vagrant's provision step includes go binaries download using `functional/provisi
 If you don't want to use Vagrant or VirtualBox, you can run tests inside official CoreOS QEMU image. You have to make sure QEMU is installed on your system.
 
 ```sh
-$ git clone https://github.com/coreos/fleet
-$ cd fleet/functional
+$ git clone https://github.com/RocketryLabs/cult
+$ cd cult/functional
 $ ./run-in-qemu
 ```
 
@@ -57,13 +57,13 @@ If you get `Could not access KVM kernel module: Permission denied` error message
 It's also possible to run the tests on CoreOS on other platforms. The following commands should be run *inside* the CoreOS instance.
 
 ```sh
-$ git clone https://github.com/coreos/fleet
+$ git clone https://github.com/RocketryLabs/cult
 ```
 
 If you didn't configure etcd2 daemon yet, just run this script:
 
 ```sh
-$ sudo fleet/functional/start_etcd
+$ sudo cult/functional/start_etcd
 ```
 
 It will configure and start a one-member etcd cluster.
@@ -71,10 +71,10 @@ It will configure and start a one-member etcd cluster.
 Then run the functional tests (script will download and unpack golang into home directory):
 
 ```sh
-$ sudo fleet/functional/test
+$ sudo cult/functional/test
 ```
 
-When `fleet/functional/test` can not find go binaries, it will download them automatically using `functional/provision/install_go.sh` script.
+When `cult/functional/test` can not find go binaries, it will download them automatically using `functional/provision/install_go.sh` script.
 
 ## Configure host environment to run Vagrant
 
@@ -125,7 +125,7 @@ sudo yum install -y VirtualBox-5.0
 #sudo yum install -y VirtualBox-4.3
 ```
 
-[cloud-config]: https://github.com/coreos/coreos-cloudinit/blob/master/Documentation/cloud-config.md
+[cloud-config]: https://github.com/RocketryLabs/RocketryLabs-cloudinit/blob/master/Documentation/cloud-config.md
 [configure-vagrant]: #configure-host-environment-to-run-vagrant
 [golang-test-flags]: https://golang.org/cmd/go/#hdr-Description_of_testing_flags
 [systemd-nspawn]: https://www.freedesktop.org/software/systemd/man/systemd-nspawn.html

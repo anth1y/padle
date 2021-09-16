@@ -5,18 +5,18 @@ imports:
   version: 4c0e84591b9aa9e6dcfdf3e020114cd81f89d5f9
   subpackages:
   - quantile
-- name: github.com/coreos/etcd
+- name: github.com/RocketryLabs/etcd
   version: c31b1ab8d18ff7990a43bd258ca54f80c5a3c952
   subpackages:
   - client
   - error
   - pkg/pathutil
   - pkg/types
-- name: github.com/coreos/go-semver
+- name: github.com/RocketryLabs/go-semver
   version: 8ab6407b697782a06568d4b7f1db25550ec2e4c6
   subpackages:
   - semver
-- name: github.com/coreos/go-systemd
+- name: github.com/RocketryLabs/go-systemd
   version: efa0506b99d3d9cfade280f5c7a1c1980d8c6c48
   subpackages:
   - activation

@@ -1,4 +1,4 @@
-// Copyright 2014 The fleet Authors
+// Copyright 2014-21 The cult Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -27,14 +27,14 @@ import (
 	"github.com/pborman/uuid"
 )
 
-var fleetctlBinPath string
+var cultctlBinPath string
 
 func init() {
-	fleetctlBinPath = os.Getenv("FLEETCTL_BIN")
-	if fleetctlBinPath == "" {
+	cultctlBinPath = os.Getenv("FLEETCTL_BIN")
+	if cultctlBinPath == "" {
 		fmt.Println("FLEETCTL_BIN environment variable must be set")
 		os.Exit(1)
-	} else if _, err := os.Stat(fleetctlBinPath); err != nil {
+	} else if _, err := os.Stat(cultctlBinPath); err != nil {
 		fmt.Printf("%v\n", err)
 		os.Exit(1)
 	}
@@ -45,12 +45,12 @@ func init() {
 	}
 }
 
-type fleetfunc func(args ...string) (string, string, error)
+type cultfunc func(args ...string) (string, string, error)
 
 func RunFleetctl(args ...string) (string, string, error) {
-	log.Printf("%s %s", fleetctlBinPath, strings.Join(args, " "))
+	log.Printf("%s %s", cultctlBinPath, strings.Join(args, " "))
 	var stdoutBytes, stderrBytes bytes.Buffer
-	cmd := exec.Command(fleetctlBinPath, args...)
+	cmd := exec.Command(cultctlBinPath, args...)
 	cmd.Stdout = &stdoutBytes
 	cmd.Stderr = &stderrBytes
 	err := cmd.Run()
@@ -58,9 +58,9 @@ func RunFleetctl(args ...string) (string, string, error) {
 }
 
 func RunFleetctlWithInput(input string, args ...string) (string, string, error) {
-	log.Printf("%s %s", fleetctlBinPath, strings.Join(args, " "))
+	log.Printf("%s %s", cultctlBinPath, strings.Join(args, " "))
 	var stdoutBytes, stderrBytes bytes.Buffer
-	cmd := exec.Command(fleetctlBinPath, args...)
+	cmd := exec.Command(cultctlBinPath, args...)
 	cmd.Stdout = &stdoutBytes
 	cmd.Stderr = &stderrBytes
 	stdin, err := cmd.StdinPipe()
@@ -138,7 +138,7 @@ func FilterActiveUnits(states []UnitState) (filtered []UnitState) {
 // tempUnit creates a local unit file with the given contents, returning
 // the name of the file
 func TempUnit(contents string) (string, error) {
-	tmp, err := ioutil.TempFile(os.TempDir(), "fleet-test-unit-")
+	tmp, err := ioutil.TempFile(os.TempDir(), "cult-test-unit-")
 	if err != nil {
 		return "", err
 	}
@@ -191,7 +191,7 @@ func CopyFile(newFile, oldFile string) error {
 	return nil
 }
 
-// GenNewFleetService() is a helper for generating a temporary fleet service
+// GenNewFleetService() is a helper for generating a temporary cult service
 // that reads from oldFile, replaces oldVal with newVal, and stores the result
 // to newFile.
 func GenNewFleetService(newFile, oldFile, newVal, oldVal string) error {

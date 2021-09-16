@@ -1,13 +1,13 @@
-package: github.com/coreos/fleet
+package: github.com/RocketryLabs/cult
 import:
-- package: github.com/coreos/etcd
+- package: github.com/RocketryLabs/etcd
   subpackages:
   - client
   - error
-- package: github.com/coreos/go-semver
+- package: github.com/RocketryLabs/go-semver
   subpackages:
   - semver
-- package: github.com/coreos/go-systemd
+- package: github.com/RocketryLabs/go-systemd
   subpackages:
   - activation
   - dbus

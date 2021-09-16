@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Generate all fleet protobuf bindings.
+# Generate all cult protobuf bindings.
 # Run from repository root.
 #
 set -e
@@ -27,8 +27,8 @@ export GOPATH=${PWD}/gopath
 export GOBIN=${PWD}/bin
 export PATH="${GOBIN}:${PATH}"
 
-COREOS_ROOT="${GOPATH}/src/github.com/coreos"
-FLEET_ROOT="${COREOS_ROOT}/fleet"
+COREOS_ROOT="${GOPATH}/src/github.com/RocketryLabs"
+FLEET_ROOT="${COREOS_ROOT}/cult"
 GOGOPROTO_ROOT="${GOPATH}/src/github.com/gogo/protobuf"
 GOGOPROTO_PATH="${GOGOPROTO_ROOT}:${GOGOPROTO_ROOT}/protobuf"
 
@@ -47,9 +47,9 @@ popd
 for dir in ${DIRS}; do
 	[ ! -d "${dir}" ] && continue
 	pushd ${dir}
-		protoc --gogofast_out=plugins=grpc,import_prefix=github.com/coreos/:. --proto_path=.:"${GOGOPROTO_PATH}":"${COREOS_ROOT}":${GOPATH}/src *.proto
-		sed -i.bak -E "s/github\.com\/coreos\/(gogoproto|github\.com|golang\.org|google\.golang\.org)/\1/g" *.pb.go
-		sed -i.bak -E 's/github\.com\/coreos\/(errors|fmt|io)/\1/g' *.pb.go
+		protoc --gogofast_out=plugins=grpc,import_prefix=github.com/RocketryLabs/:. --proto_path=.:"${GOGOPROTO_PATH}":"${COREOS_ROOT}":${GOPATH}/src *.proto
+		sed -i.bak -E "s/github\.com\/RocketryLabs\/(gogoproto|github\.com|golang\.org|google\.golang\.org)/\1/g" *.pb.go
+		sed -i.bak -E 's/github\.com\/RocketryLabs\/(errors|fmt|io)/\1/g' *.pb.go
 		sed -i.bak -E 's/import _ \"gogoproto\"//g' *.pb.go
 		sed -i.bak -E 's/import fmt \"fmt\"//g' *.pb.go
 		rm -f *.bak
