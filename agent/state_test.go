@@ -1,4 +1,4 @@
-// Copyright 2014 The fleet Authors
+// Copyright 2014-21 The cult Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -18,12 +18,12 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/coreos/fleet/job"
-	"github.com/coreos/fleet/machine"
-	"github.com/coreos/fleet/unit"
+	"github.com/RocketryLabs/cult/job"
+	"github.com/RocketryLabs/cult/machine"
+	"github.com/RocketryLabs/cult/unit"
 )
 
-func fleetUnit(t *testing.T, opts ...string) unit.UnitFile {
+func cultUnit(t *testing.T, opts ...string) unit.UnitFile {
 	contents := "[X-Fleet]"
 	for _, v := range opts {
 		contents = fmt.Sprintf("%s\n%s", contents, v)
@@ -47,7 +47,7 @@ func TestHasConflicts(t *testing.T) {
 		// empty current state causes no conflicts
 		{
 			cState: NewAgentState(&machine.MachineState{ID: "XXX"}),
-			job:    &job.Job{Name: "foo.service", Unit: fleetUnit(t, "Conflicts=bar.service")},
+			job:    &job.Job{Name: "foo.service", Unit: cultUnit(t, "Conflicts=bar.service")},
 			want:   false,
 		},
 
@@ -58,7 +58,7 @@ func TestHasConflicts(t *testing.T) {
 				Units: map[string]*job.Unit{
 					"bar.service": &job.Unit{
 						Name: "bar.service",
-						Unit: fleetUnit(t, "Conflicts=foo.service"),
+						Unit: cultUnit(t, "Conflicts=foo.service"),
 					},
 				},
 			},
@@ -78,7 +78,7 @@ func TestHasConflicts(t *testing.T) {
 					},
 				},
 			},
-			job:      &job.Job{Name: "foo.service", Unit: fleetUnit(t, "Conflicts=bar.service")},
+			job:      &job.Job{Name: "foo.service", Unit: cultUnit(t, "Conflicts=bar.service")},
 			want:     true,
 			conflict: "bar.service",
 		},
@@ -91,7 +91,7 @@ func TestHasConflicts(t *testing.T) {
 				Units: map[string]*job.Unit{
 					"bar.service": &job.Unit{
 						Name: "bar.service",
-						Unit: fleetUnit(t, "Conflicts=foo.service bar.service"),
+						Unit: cultUnit(t, "Conflicts=foo.service bar.service"),
 					},
 				},
 			},
@@ -111,7 +111,7 @@ func TestHasConflicts(t *testing.T) {
 				Units: map[string]*job.Unit{
 					"bar.service": &job.Unit{
 						Name: "bar.service",
-						Unit: fleetUnit(t, "Conflicts=foo.service\nConflicts=bar.service"),
+						Unit: cultUnit(t, "Conflicts=foo.service\nConflicts=bar.service"),
 					},
 				},
 			},
@@ -137,7 +137,7 @@ func TestHasConflicts(t *testing.T) {
 			},
 			job: &job.Job{
 				Name: "foo.service",
-				Unit: fleetUnit(t, "Conflicts=foo.service bar.service"),
+				Unit: cultUnit(t, "Conflicts=foo.service bar.service"),
 			},
 			want:     true,
 			conflict: "bar.service",
@@ -157,7 +157,7 @@ func TestHasConflicts(t *testing.T) {
 			},
 			job: &job.Job{
 				Name: "foo.service",
-				Unit: fleetUnit(t, "Conflicts=foo.service\nConflicts=bar.service"),
+				Unit: cultUnit(t, "Conflicts=foo.service\nConflicts=bar.service"),
 			},
 			want:     true,
 			conflict: "bar.service",
@@ -188,7 +188,7 @@ func TestHasReplaces(t *testing.T) {
 		// empty current state causes no replaces
 		{
 			cState: NewAgentState(&machine.MachineState{ID: "XXX"}),
-			job:    &job.Job{Name: "foo.service", Unit: fleetUnit(t, "Replaces=bar.service")},
+			job:    &job.Job{Name: "foo.service", Unit: cultUnit(t, "Replaces=bar.service")},
 			want:   false,
 		},
 
@@ -199,7 +199,7 @@ func TestHasReplaces(t *testing.T) {
 				Units: map[string]*job.Unit{
 					"bar.service": &job.Unit{
 						Name: "bar.service",
-						Unit: fleetUnit(t, "Replaces=foo.service"),
+						Unit: cultUnit(t, "Replaces=foo.service"),
 					},
 				},
 			},
@@ -219,7 +219,7 @@ func TestHasReplaces(t *testing.T) {
 					},
 				},
 			},
-			job:     &job.Job{Name: "foo.service", Unit: fleetUnit(t, "Replaces=bar.service")},
+			job:     &job.Job{Name: "foo.service", Unit: cultUnit(t, "Replaces=bar.service")},
 			want:    true,
 			replace: "bar.service",
 		},
@@ -231,11 +231,11 @@ func TestHasReplaces(t *testing.T) {
 				Units: map[string]*job.Unit{
 					"bar.service": &job.Unit{
 						Name: "bar.service",
-						Unit: fleetUnit(t, "Replaces=foo.service"),
+						Unit: cultUnit(t, "Replaces=foo.service"),
 					},
 				},
 			},
-			job:     &job.Job{Name: "foo.service", Unit: fleetUnit(t, "Replaces=bar.service")},
+			job:     &job.Job{Name: "foo.service", Unit: cultUnit(t, "Replaces=bar.service")},
 			want:    false,
 			replace: "bar.service",
 		},

@@ -8,7 +8,7 @@ Options:
                 channel name (stable/beta/alpha)               [default: stable]
     -i|--base-image BASE_IMAGE
                 path to base image
-                      [default: ~/.qemu/coreos_stable_production_qemu_image.img]
+                      [default: ~/.qemu/RocketryLabs_stable_production_qemu_image.img]
     -p|--ssh-port PORT
                 The port on localhost to map to the VM's sshd. [default: 2244]
     -v|--verbose  Make verbose
@@ -68,14 +68,14 @@ cd "$CDIR"
 
 ARGS=`for i in "$@"; do printf '%q ' "$i"; done`
 
-CONFIG_DIR=$(mktemp -t -d coreos-configdrive.XXXXXXXXXX)
+CONFIG_DIR=$(mktemp -t -d RocketryLabs-configdrive.XXXXXXXXXX)
 mkdir -p "${CONFIG_DIR}/openstack/latest"
 QEMU_DIR=$HOME/.qemu
 mkdir -p $QEMU_DIR
 MAX_SSH_TRIES=60
 SSH_KEYS=$(cat fixtures/id_rsa.pub)
 PID_FILE=$(mktemp)
-NAME=fleet-tester
+NAME=cult-tester
 
 # The ssh port number is set to 2244, channel is stable by default respectively.
 # They can be overridden by environment variables, e.g.
@@ -92,16 +92,16 @@ if [ -n "$OPTVAL_CHANNEL" ]; then
   COREOS_CHANNEL=$OPTVAL_CHANNEL
 fi
 
-: ${BASE_IMAGE:=${QEMU_DIR}/coreos_${COREOS_CHANNEL}_production_qemu_image.img}
+: ${BASE_IMAGE:=${QEMU_DIR}/RocketryLabs_${COREOS_CHANNEL}_production_qemu_image.img}
 if [ -n "$OPTVAL_BASE_IMAGE" ]; then
   BASE_IMAGE=$OPTVAL_BASE_IMAGE
 fi
 
-IMAGE=$QEMU_DIR/coreos_${COREOS_CHANNEL}_fleet_test.qcow2
+IMAGE=$QEMU_DIR/RocketryLabs_${COREOS_CHANNEL}_cult_test.qcow2
 
-IMG_URL="https://${COREOS_CHANNEL}.release.core-os.net/amd64-usr/current/coreos_production_qemu_image.img.bz2"
-SIG_URL="https://${COREOS_CHANNEL}.release.core-os.net/amd64-usr/current/coreos_production_qemu_image.img.bz2.sig"
-GPG_PUB_KEY="https://coreos.com/security/image-signing-key/CoreOS_Image_Signing_Key.asc"
+IMG_URL="https://${COREOS_CHANNEL}.release.core-os.net/amd64-usr/current/RocketryLabs_production_qemu_image.img.bz2"
+SIG_URL="https://${COREOS_CHANNEL}.release.core-os.net/amd64-usr/current/RocketryLabs_production_qemu_image.img.bz2.sig"
+GPG_PUB_KEY="https://RocketryLabs.com/security/image-signing-key/CoreOS_Image_Signing_Key.asc"
 GPG_PUB_KEY_ID="48F9B96A2E16137F"
 
 set +e
@@ -144,9 +144,9 @@ qemu-system-x86_64 \
   -net user,vlan=0,hostfwd=tcp:127.0.0.1:$COREOS_SSH_PORT-:22,hostname=$NAME \
   -drive if=virtio,file=$IMAGE \
   -fsdev local,id=conf,security_model=none,readonly,path=$CONFIG_DIR \
-  -fsdev local,id=fleet,security_model=none,path=$CDIR/../ \
+  -fsdev local,id=cult,security_model=none,path=$CDIR/../ \
   -device virtio-9p-pci,fsdev=conf,mount_tag=config-2 \
-  -device virtio-9p-pci,fsdev=fleet,mount_tag=fleet \
+  -device virtio-9p-pci,fsdev=cult,mount_tag=cult \
   -machine accel=kvm \
   -cpu host \
   -smp 1 \
@@ -165,7 +165,7 @@ while true; do
   fi
   print_info "Trying to connect to qemu VM, #${TRY} of #${MAX_SSH_TRIES}..."
   set +e
-  RES=$(LANG=en_US ssh -l core -o ConnectTimeout=1 -o PasswordAuthentication=no -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p $COREOS_SSH_PORT -i fixtures/id_rsa 127.0.0.1 "ls ~/fleet/functional/test" 2>&1)
+  RES=$(LANG=en_US ssh -l core -o ConnectTimeout=1 -o PasswordAuthentication=no -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p $COREOS_SSH_PORT -i fixtures/id_rsa 127.0.0.1 "ls ~/cult/functional/test" 2>&1)
   RES_CODE=$?
   set -e
   if [ $RES_CODE -eq 0 ]; then
@@ -175,4 +175,4 @@ while true; do
   fi
 done
 
-ssh -l core -o PasswordAuthentication=no -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p $COREOS_SSH_PORT -i fixtures/id_rsa 127.0.0.1 "sudo ~/fleet/functional/test $ARGS"
+ssh -l core -o PasswordAuthentication=no -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p $COREOS_SSH_PORT -i fixtures/id_rsa 127.0.0.1 "sudo ~/cult/functional/test $ARGS"

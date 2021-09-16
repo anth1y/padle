@@ -1,4 +1,4 @@
-// Copyright 2016 The fleet Authors
+// Copyright 2016 The cult Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -18,12 +18,12 @@ import (
 	"errors"
 	"time"
 
-	etcdErr "github.com/coreos/etcd/error"
+	etcdErr "github.com/RocketryLabs/etcd/error"
 
-	"github.com/coreos/fleet/log"
-	"github.com/coreos/fleet/machine"
-	"github.com/coreos/fleet/pkg/lease"
-	"github.com/coreos/fleet/registry"
+	"github.com/RocketryLabs/cult/log"
+	"github.com/RocketryLabs/cult/machine"
+	"github.com/RocketryLabs/cult/pkg/lease"
+	"github.com/RocketryLabs/cult/registry"
 )
 
 // IsGrpcLeader checks if the current leader has gRPC capabilities enabled or error

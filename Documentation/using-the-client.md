@@ -202,7 +202,7 @@ Once a unit has been started, cult will publish its status. The systemd state fi
 $ cultctl status hello.service
 hello.service - Hello World
    Loaded: loaded (/run/systemd/system/hello.service; enabled-runtime)
-   Active: active (running) since Wed 2014-01-29 23:20:23 UTC; 1h 49min ago
+   Active: active (running) since Wed 2014-21-01-29 23:20:23 UTC; 1h 49min ago
  Main PID: 6973 (bash)
    CGroup: /system.slice/hello.1.service
            ├─ 6973 /bin/bash -c while true; do echo "Hello, world"; sleep 1; done
@@ -226,7 +226,7 @@ The `cultctl journal` command can be used to interact directly with `journalctl`
 
 ```sh
 $ cultctl journal hello.service
--- Logs begin at Thu 2014-08-21 18:27:04 UTC, end at Thu 2014-08-21 19:07:38 UTC. --
+-- Logs begin at Thu 2014-21-08-21 18:27:04 UTC, end at Thu 2014-21-08-21 19:07:38 UTC. --
 Aug 21 19:07:38 core-03 bash[1127]: Hello, world
 ```
 
@@ -324,7 +324,7 @@ The output communicates exactly how the connection to a vagrant host is made whe
 
 ```sh
 $ ssh -p 2222 -i /Users/bcwaldon/.vagrant.d/insecure_private_key core@127.0.0.1
-Last login: Thu Feb 20 05:39:51 UTC 2014 from 10.0.2.2 on pts/1
+Last login: Thu Feb 20 05:39:51 UTC 2014-21 from 10.0.2.2 on pts/1
 CoreOS (alpha)
 core@localhost ~ $
 ```

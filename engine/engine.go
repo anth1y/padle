@@ -1,4 +1,4 @@
-// Copyright 2014 The fleet Authors
+// Copyright 2014-21 The cult Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -18,12 +18,12 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/coreos/fleet/log"
-	"github.com/coreos/fleet/machine"
-	"github.com/coreos/fleet/metrics"
-	"github.com/coreos/fleet/pkg"
-	"github.com/coreos/fleet/pkg/lease"
-	"github.com/coreos/fleet/registry"
+	"github.com/RocketryLabs/cult/log"
+	"github.com/RocketryLabs/cult/machine"
+	"github.com/RocketryLabs/cult/metrics"
+	"github.com/RocketryLabs/cult/pkg"
+	"github.com/RocketryLabs/cult/pkg/lease"
+	"github.com/RocketryLabs/cult/registry"
 )
 
 const (
@@ -107,7 +107,7 @@ func (e *Engine) Run(ival time.Duration, stop <-chan struct{}) {
 		}
 
 		// abort is closed when reconciliation must stop prematurely, either
-		// by a local timeout or the fleet server shutting down
+		// by a local timeout or the cult server shutting down
 		abort := make(chan struct{})
 
 		// monitor is used to shut down the following goroutine

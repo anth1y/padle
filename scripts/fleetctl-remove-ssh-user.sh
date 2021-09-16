@@ -8,6 +8,6 @@ fi
 
 shift 1
 
-for machine in $(fleetctl $@ list-machines --no-legend --full | awk '{ print $1;}'); do
-	fleetctl $@ ssh $machine "update-ssh-keys -d $name -n"
+for machine in $(cultctl $@ list-machines --no-legend --full | awk '{ print $1;}'); do
+	cultctl $@ ssh $machine "update-ssh-keys -d $name -n"
 done

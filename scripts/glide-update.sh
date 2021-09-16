@@ -4,8 +4,8 @@
 #
 set -e
 
-if ! [[ "$PWD" = "$GOPATH/src/github.com/coreos/fleet" ]]; then
-	echo "must be run from \$GOPATH/src/github.com/coreos/fleet"
+if ! [[ "$PWD" = "$GOPATH/src/github.com/RocketryLabs/cult" ]]; then
+	echo "must be run from \$GOPATH/src/github.com/RocketryLabs/cult"
 	exit 255
 fi
 
@@ -30,7 +30,7 @@ ETCD_CLEANUP_DIRS="\
  etcdmain etcdserver hack integration lease logos mvcc proxy raft rafthttp \
  scripts snap store tools version wal \
 "
-pushd vendor/github.com/coreos/etcd
+pushd vendor/github.com/RocketryLabs/etcd
 	rm -rf $ETCD_CLEANUP_DIRS
 popd
 
@@ -39,7 +39,7 @@ rm -rf vendor/github.com/godbus/dbus/_examples
 
 # go-systemd
 GOSYSTEMD_CLEANUP_DIRS="examples journal login1 machine1 sdjournal util"
-pushd vendor/github.com/coreos/go-systemd
+pushd vendor/github.com/RocketryLabs/go-systemd
 	rm -rf $GOSYSTEMD_CLEANUP_DIRS
 popd
 

@@ -10,7 +10,7 @@ function build {
 	ver=${2}
 
 	if [ ! -d ${proj} ]; then
-		git clone https://github.com/coreos/${proj}
+		git clone https://github.com/RocketryLabs/${proj}
 	fi
 
 	cd ${proj}
@@ -45,12 +45,12 @@ if [ "$GOOS" == "" ]; then
 	usage
 fi
 
-build fleet ${VER}
+build cult ${VER}
 
-TARGET="fleet-${VER}-${GOOS}-${GOARCH}"
+TARGET="cult-${VER}-${GOOS}-${GOARCH}"
 mkdir ${TARGET}
 
-package fleet ${TARGET}
+package cult ${TARGET}
 
 if [ ${GOOS} == "linux" ]; then
 	tar cvvfz ${TARGET}.tar.gz ${TARGET}

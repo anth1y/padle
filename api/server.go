@@ -1,4 +1,4 @@
-// Copyright 2014 The fleet Authors
+// Copyright 2014-21 The cult Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -19,7 +19,7 @@ import (
 	"net"
 	"net/http"
 
-	"github.com/coreos/fleet/log"
+	"github.com/RocketryLabs/cult/log"
 )
 
 var unavailable = &unavailableHdlr{}
@@ -70,5 +70,5 @@ func (s *Server) Available(stop <-chan struct{}) {
 type unavailableHdlr struct{}
 
 func (uh *unavailableHdlr) ServeHTTP(rw http.ResponseWriter, req *http.Request) {
-	sendError(rw, http.StatusServiceUnavailable, errors.New("fleet server unable to communicate with etcd"))
+	sendError(rw, http.StatusServiceUnavailable, errors.New("cult server unable to communicate with etcd"))
 }

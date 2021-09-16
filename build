@@ -3,8 +3,8 @@
 CDIR=$(cd `dirname "$0"` && pwd)
 cd "$CDIR"
 
-ORG_PATH="github.com/coreos"
-REPO_PATH="${ORG_PATH}/fleet"
+ORG_PATH="github.com/RocketryLabs"
+REPO_PATH="${ORG_PATH}/cult"
 
 if [ ! $(command -v go 2>/dev/null) ]; then
   echo "build: failed to locate Go binaries."
@@ -19,11 +19,11 @@ if [ ! -h gopath/src/${REPO_PATH} ]; then
 fi
 
 if [ ${GOOS} = "linux" ]; then
-  echo "Building fleetd..."
-  CGO_ENABLED=0 go build -o bin/fleetd -a -installsuffix netgo -ldflags "${GLDFLAGS}" ${REPO_PATH}
+  echo "Building cultd..."
+  CGO_ENABLED=0 go build -o bin/cultd -a -installsuffix netgo -ldflags "${GLDFLAGS}" ${REPO_PATH}
 else
-  echo "Not on Linux - skipping fleetd build"
+  echo "Not on Linux - skipping cultd build"
 fi
 
-echo "Building fleetctl..."
-CGO_ENABLED=0 go build -o bin/fleetctl -a -installsuffix netgo -ldflags "${GLDFLAGS}" ${REPO_PATH}/fleetctl
+echo "Building cultctl..."
+CGO_ENABLED=0 go build -o bin/cultctl -a -installsuffix netgo -ldflags "${GLDFLAGS}" ${REPO_PATH}/cultctl

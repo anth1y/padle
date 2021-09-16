@@ -1,4 +1,4 @@
-// Copyright 2014 The fleet Authors
+// Copyright 2014-21 The cult Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -19,26 +19,26 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/coreos/fleet/functional/util"
-	"github.com/coreos/fleet/version"
+	"github.com/RocketryLabs/cult/functional/util"
+	"github.com/RocketryLabs/cult/version"
 )
 
 func TestClientVersionFlag(t *testing.T) {
 	stdout, stderr, err := util.RunFleetctl("version")
 	if err != nil {
-		t.Fatalf("Unexpected error while executing fleetctl:\nstdout: %s\nstderr: %s\nerr: %v",
+		t.Fatalf("Unexpected error while executing cultctl:\nstdout: %s\nstderr: %s\nerr: %v",
 			stdout, stderr, err)
 	}
 
-	if strings.TrimSpace(stdout) != fmt.Sprintf("fleetctl version %s", version.Version) {
-		t.Fatalf("Received unexpected output for `fleetctl --version`: '%s'", stdout)
+	if strings.TrimSpace(stdout) != fmt.Sprintf("cultctl version %s", version.Version) {
+		t.Fatalf("Received unexpected output for `cultctl --version`: '%s'", stdout)
 	}
 }
 
 func TestClientVersionHelpOutput(t *testing.T) {
 	stdout, stderr, err := util.RunFleetctl("help")
 	if err != nil {
-		t.Fatalf("Unexpected error while executing fleetctl:\nstdout: %s\nstderr: %s\nerr: %v",
+		t.Fatalf("Unexpected error while executing cultctl:\nstdout: %s\nstderr: %s\nerr: %v",
 			stdout, stderr, err)
 	}
 

@@ -1,4 +1,4 @@
-// Copyright 2014 The fleet Authors
+// Copyright 2014-21 The cult Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -18,8 +18,8 @@ import (
 	"errors"
 	"time"
 
-	"github.com/coreos/fleet/heart"
-	"github.com/coreos/fleet/log"
+	"github.com/RocketryLabs/cult/heart"
+	"github.com/RocketryLabs/cult/log"
 )
 
 func NewMonitor(ttl time.Duration) *Monitor {

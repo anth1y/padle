@@ -17,14 +17,14 @@ if [ -z "$VERSION" ]; then
 	fi
 fi
 
-BINARYDIR=${BINARYDIR:-release/fleet-${VERSION}-linux-amd64}
+BINARYDIR=${BINARYDIR:-release/cult-${VERSION}-linux-amd64}
 BUILDDIR=${BUILDDIR:-release}
 
 IMAGEDIR=${BUILDDIR}/image-docker
 
 mkdir -p ${IMAGEDIR} ${BINARYDIR}
-cp ${BINARYDIR}/fleetd ${BINARYDIR}/fleetctl ${IMAGEDIR}
+cp ${BINARYDIR}/cultd ${BINARYDIR}/cultctl ${IMAGEDIR}
 
 cp ./Dockerfile ${IMAGEDIR}/Dockerfile
 
-docker build -t quay.io/coreos/fleet:${VERSION} --build-arg FLEET_IMG_VER=${VERSION} ${IMAGEDIR}
+docker build -t quay.io/RocketryLabs/cult:${VERSION} --build-arg FLEET_IMG_VER=${VERSION} ${IMAGEDIR}

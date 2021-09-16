@@ -1,4 +1,4 @@
-// Copyright 2016 The fleet Authors
+// Copyright 2016 The cult Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -12,18 +12,18 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-// Package main is a simple wrapper of the real fleet entrypoint package
-// (located at github.com/coreos/fleet/fleetd) to ensure that fleet is still
-// "go getable"; e.g. `go get github.com/coreos/fleet` works as expected and
-// builds a binary in $GOBIN/fleetd
+// Package main is a simple wrapper of the real cult entrypoint package
+// (located at github.com/RocketryLabs/cult/cultd) to ensure that cult is still
+// "go getable"; e.g. `go get github.com/RocketryLabs/cult` works as expected and
+// builds a binary in $GOBIN/cultd
 //
 // This package should NOT be extended or modified in any way; to modify the
-// fleetd binary, work in the `github.com/coreos/fleet/fleetd` package.
+// cultd binary, work in the `github.com/RocketryLabs/cult/cultd` package.
 //
 package main
 
-import "github.com/coreos/fleet/fleetd"
+import "github.com/RocketryLabs/cult/cultd"
 
 func main() {
-	fleetd.Main()
+	cultd.Main()
 }

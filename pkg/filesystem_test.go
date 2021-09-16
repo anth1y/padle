@@ -1,4 +1,4 @@
-// Copyright 2014 The fleet Authors
+// Copyright 2014-21 The cult Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -23,7 +23,7 @@ import (
 )
 
 func TestListDirectory(t *testing.T) {
-	dir, err := ioutil.TempDir("", "fleet-testing-")
+	dir, err := ioutil.TempDir("", "cult-testing-")
 	if err != nil {
 		t.Fatal(err)
 	}

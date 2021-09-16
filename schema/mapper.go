@@ -1,4 +1,4 @@
-// Copyright 2016 The fleet Authors
+// Copyright 2016 The cult Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -15,11 +15,11 @@
 package schema
 
 import (
-	gsunit "github.com/coreos/go-systemd/unit"
+	gsunit "github.com/RocketryLabs/go-systemd/unit"
 
-	"github.com/coreos/fleet/job"
-	"github.com/coreos/fleet/machine"
-	"github.com/coreos/fleet/unit"
+	"github.com/RocketryLabs/cult/job"
+	"github.com/RocketryLabs/cult/machine"
+	"github.com/RocketryLabs/cult/unit"
 )
 
 func MapUnitFileToSchemaUnitOptions(uf *unit.UnitFile) []*UnitOption {
