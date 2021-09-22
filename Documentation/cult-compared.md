@@ -1,12 +1,13 @@
-# cult Compared to Kubernetes
 
+# cult Comparisons coming
+<!---
 This table briefly compares key features of `cult` to those in Kubernetes:
 
 |Feature|Description|cult|kubernetes|
 |------------|-----------|-----|----------|
 | Load balancer | Kubernetes has built-in *services* abstraction. cult doesn't provide this feature directly, but it can [deploy a stacked solution][service-discovery] built atop app containers and external load-balancer software. | - | x |
 | Systemd service management | Kubernetes runs only containers grouped in *pods*. cult can manage [several kinds][cult-unit-types] of [systemd units][systemd-units]. | x | - |
-| Runs rkt or Docker containers | Kubernetes uses the [Docker API][docker-api] to schedule Docker containers on cluster nodes, and uses the standard host-level [systemd-nspawn][systemd-nspawn] to execute rkt containers. cult uses [systemd units][systemd-units] to run containers or any other processes on cluster nodes. | x | x |
+| Runs podman or Docker containers | Kubernetes uses the [Docker API][docker-api] to schedule Docker containers on cluster nodes, and uses the standard host-level [systemd-nspawn][systemd-nspawn] to execute other containers. cult uses [systemd units][systemd-units] to run containers or any other processes on cluster nodes. | x | x |
 | DNS integration | Kubernetes includes a cluster-internal [DNS service][k8s-skydns] for container use. In cult, such a solution would be constructed from [sidekicks][sidekick] app containers and [service discovery][service-discovery]. | - | x |
 | Graphical user interface (GUI) | The Kubernetes [dashboard][k8s-dashboard] provides a minimal cluster mangement GUI, and commercial solutions like [Tectonic][tectonic] elaborate this graphical management. Cult also has an external [dashboard][cult-ui] project. | - | x |
 | Schedule jobs depending on system resources | Kubernetes uses the [compute resources][compute-resources] abstraction to decide how to distribute load across the cluster. cult simply schedules systemd units. | - | x |
@@ -31,3 +32,4 @@ This table briefly compares key features of `cult` to those in Kubernetes:
 [systemd-nspawn]: https://www.freedesktop.org/software/systemd/man/systemd-nspawn.html
 [systemd-units]: https://www.freedesktop.org/software/systemd/man/systemd.unit.html
 [tectonic]: https://tectonic.com
+<-------
