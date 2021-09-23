@@ -20,7 +20,7 @@ A UnitOption represents a single option in a systemd unit file.
 
 - **section**: name of section that contains the option (e.g. "Unit", "Service", "Socket")
 - **name**: name of option (e.g. "BindsTo", "After", "ExecStart")
-- **value**: value of option (e.g. "/usr/bin/docker run busybox /bin/sleep 1000")
+- **value**: value of option (e.g. "/usr/bin/podman run busybox /bin/sleep 1000")
 
 ### Create a Unit
 

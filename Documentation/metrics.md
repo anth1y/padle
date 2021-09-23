@@ -34,6 +34,6 @@ cultd exposes the following metrics:
 | registry_operation_failed_count_total   | The total number of failed registry operations   | Counter   |
 | registry_operation_duration_second      | The latency distribution of registry operations  | Histogram |
 
-[etcd-metrics]: https://github.com/RocketryLabs/etcd/blob/master/Documentation/metrics.md
+[etcd-metrics]: https://etcd.io/docs/v3.5/metrics/ 
 [prometheus]: http://prometheus.io/
 [tcp-api]: deployment-and-configuration.md#api

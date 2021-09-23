@@ -1,6 +1,5 @@
 # Unit Files
 
-**[cult is no longer actively developed or maintained by CoreOS](https://RocketryLabs.com/blog/migrating-from-cult-to-kubernetes.html). CoreOS instead recommends [Kubernetes](https://RocketryLabs.com/kubernetes/docs/latest/) for cluster orchestration.**
 
 Unit files are the primary means of interacting with cult. They define what you want to do, and how cult should do it.
 
@@ -39,7 +38,7 @@ In versions of cult <= 0.8.0, the following options are available. They are depr
 | `X-ConditionMachineMetadata` | _Deprecated in v0.8.0 in favor of `MachineMetadata`_ |
 | `X-Conflicts` | _Deprecated in v0.8.0 in favor of `Conflicts`_ |
 
-Take the following as an example of how your `[X-Fleet]` section could be written:
+Take the following as an example of how your `[X-Cult]` section could be written:
 
 ```
 [Unit]
@@ -48,7 +47,7 @@ Description=Some Monitoring Service
 [Service]
 ExecStart=/bin/monitorme
 
-[X-Fleet]
+[X-Cult]
 MachineMetadata=location=chicago
 Conflicts=monitor*
 ```
@@ -82,7 +81,7 @@ ExecStart=/bin/bash -c "while true; do echo my_discovery.service unit file; slee
 [Install]
 WantedBy=my.service
 
-[X-Fleet]
+[X-Cult]
 MachineOf=my.service
 ```
 
@@ -92,7 +91,7 @@ If systemd can not enable the unit which has `[Install]` section, cult will inte
 
 ## systemd specifiers
 
-When evaluating the `[X-Fleet]` section, cult supports a subset of systemd's [specifiers][systemd specifiers] to perform variable substitution. The following specifiers are currently supported:
+When evaluating the `[X-Cult]` section, cult supports a subset of systemd's [specifiers][systemd specifiers] to perform variable substitution. The following specifiers are currently supported:
 
 
 | Specifier   | Description              |
@@ -107,7 +106,7 @@ For more information, refer to the official [systemd documentation][systemd spec
 
 # Unit Scheduling
 
-When working with units, cult distinguishes between two types of units: _non-global_ (the default) and _global_. (A global unit is one with `Global=true` in its `X-Fleet` section, as mentioned above).
+When working with units, cult distinguishes between two types of units: _non-global_ (the default) and _global_. (A global unit is one with `Global=true` in its `X-Cult` section, as mentioned above).
 
 Non-global units are scheduled by the cult engine - the engine is responsible for deciding where they should be placed in the cluster. 
 
@@ -136,7 +135,7 @@ Read more about machine IDs in the [official systemd documentation][machine-id].
 The `MachineMetadata` option of a unit file allows you to set conditional metadata required for a machine to be elegible.
 
 ```ini
-[X-Fleet]
+[X-Cult]
 MachineMetadata="region=us-east-1" "diskType=SSD"
 ```
 
@@ -149,7 +148,7 @@ region=us-east-1 AND diskType=SSD
 A single key may also be defined multiple times, in which case only one of the conditions needs to be met:
 
 ```ini
-[X-Fleet]
+[X-Cult]
 MachineMetadata=region=us-east-1
 MachineMetadata=region=us-west-1
 ```
@@ -163,7 +162,7 @@ region=us-east-1 OR region=us-west-1
 If we combine two previous examples in one:
 
 ```ini
-[X-Fleet]
+[X-Cult]
 MachineMetadata="region=us-east-1" "diskType=SSD"
 MachineMetadata=region=us-west-1
 ```
@@ -177,7 +176,7 @@ diskType=SSD AND (region=us-east-1 OR region=us-west-1)
 Grouping metadata pairs onto separate lines has no affect on the matching logic:
 
 ```ini
-[X-Fleet]
+[X-Cult]
 MachineMetadata="region=us-east-1" "job=foo"
 MachineMetadata="region=us-west-1" "job=bar"
 ```
@@ -191,7 +190,7 @@ will be interpreted as:
 The previous example schedules at most one unit across your cluster, depending on the first satisfied requirement. If you add `Global=true`:
 
 ```ini
-[X-Fleet]
+[X-Cult]
 Global=true
 MachineMetadata="region=us-east-1" "diskType=SSD"
 MachineMetadata=region=us-west-1
@@ -239,7 +238,7 @@ cult supports several [systemd specifiers][systemd-specifiers] to allow requirem
 For example, a Unit by the name `foo.service`, whose unit contains the following snippet:
 
 ```ini
-[X-Fleet]
+[X-Cult]
 MachineOf=%p.socket
 ```
 
@@ -247,7 +246,7 @@ would result in an effective `MachineOf` of `foo.socket`. Using the same unit sn
 
 [config-option]: deployment-and-configuration.md#metadata
 [http-api]: api-v1.md#edit-machine-metadata
-[systemd-guide]: https://github.com/RocketryLabs/docs/blob/master/os/getting-started-with-systemd.md
+[systemd-guide]: https://docs.fedoraproject.org/en-US/quick-docs/understanding-and-administering-systemd/ 
 [systemd instances]: http://0pointer.de/blog/projects/instances.html
 [systemd specifiers]: http://www.freedesktop.org/software/systemd/man/systemd.unit.html#Specifiers
 [cult-architecture]: architecture.md
