@@ -1,0 +1,29 @@
+#!/bin/bash -e
+
+CDIR=$(cd `dirname "$0"` && pwd)
+cd "$CDIR"
+
+ORG_PATH="github.com/RocketryLabs"
+REPO_PATH="${ORG_PATH}/cult"
+
+if [ ! $(command -v go 2>/dev/null) ]; then
+  echo "build: failed to locate Go binaries."
+  exit 1
+fi
+
+source build-env
+
+if [ ! -h gopath/src/${REPO_PATH} ]; then
+  mkdir -p gopath/src/${ORG_PATH}
+  ln -s ../../../.. gopath/src/${REPO_PATH} || exit 255
+fi
+
+if [ ${GOOS} = "linux" ]; then
+  echo "Building cultd..."
+  CGO_ENABLED=0 go build -o bin/cultd -a -installsuffix netgo -ldflags "${GLDFLAGS}" ${REPO_PATH}
+else
+  echo "Not on Linux - skipping cultd build"
+fi
+
+echo "Building cultctl..."
+CGO_ENABLED=0 go build -o bin/cultctl -a -installsuffix netgo -ldflags "${GLDFLAGS}" ${REPO_PATH}/cultctl

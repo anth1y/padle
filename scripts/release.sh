@@ -11,30 +11,19 @@ if [ -z "${VERSION}" ]; then
 	exit 255
 fi
 
-if ! command -v acbuild >/dev/null; then
-    echo "cannot find acbuild"
+if ! command -v podman >/dev/null; then
+    echo "cannot find podman"
     exit 1
 fi
 
-if ! command -v docker >/dev/null; then
-    echo "cannot find docker"
-    exit 1
-fi
-
-FLEET_ROOT=$(dirname "${BASH_SOURCE}")/..
+CULT_ROOT=$(dirname "${BASH_SOURCE}")/..
 
 # build-aci is located in the top src directory until v0.13.0,
 # while it's under ./scripts/ since v1.0.0.
-BUILD_ACI="./scripts/build-aci"
-if [ ! -x "${BUILD_ACI}" ]; then
-	BUILD_ACI="./build-aci"
-fi
 
-pushd ${FLEET_ROOT} >/dev/null
+pushd ${CULT_ROOT} >/dev/null
 	echo Building cult binaries...
 	./scripts/build-binary ${VERSION}
-	echo Building aci image...
-	BINARYDIR=release/cult-${VERSION}-linux-amd64 BUILDDIR=release ${BUILD_ACI} ${VERSION}
-	echo Building docker image...
-	BINARYDIR=release/cult-${VERSION}-linux-amd64 BUILDDIR=release ./scripts/build-docker ${VERSION}
+	echo Building container image...
+	BINARYDIR=release/cult-${VERSION}-linux-amd64 BUILDDIR=release ./scripts/build-container ${VERSION}
 popd >/dev/null
