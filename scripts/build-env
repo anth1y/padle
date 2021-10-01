@@ -21,6 +21,6 @@ export VERSION=$(git describe --dirty)
 export GLDFLAGS="-X github.com/RocketryLabs/cult/version.Version=${VERSION}"
 eval $(go env)
 export PATH="${GOROOT}/bin:${PATH}"
-export FLEETD_BIN="${CDIR}/bin/cultd"
-export FLEETCTL_BIN="${CDIR}/bin/cultctl"
-export FLEETD_TEST_ENV="enable_grpc=false"
+export CULTD_BIN="${CDIR}/bin/cultd"
+export CULTCTL_BIN="${CDIR}/bin/cultctl"
+export CULTD_TEST_ENV="enable_grpc=false"

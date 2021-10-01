@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 #
-# Build a docker image to be published to quay.io.
+# Build a container image to be published to somewhere...
 # Run with a version parameter:
 #
-#  $ ./scripts/build-docker v0.13
+#  $ ./scripts/build-container v0.13
 #
 # or just run without the version number, then it will simply take the current version.
 #
-#  $ ./scripts/build-docker
+#  $ ./scripts/build-container
 
 VERSION=${1}
 if [ -z "$VERSION" ]; then
@@ -20,11 +20,12 @@ fi
 BINARYDIR=${BINARYDIR:-release/cult-${VERSION}-linux-amd64}
 BUILDDIR=${BUILDDIR:-release}
 
-IMAGEDIR=${BUILDDIR}/image-docker
+IMAGEDIR=${BUILDDIR}/image-container
 
 mkdir -p ${IMAGEDIR} ${BINARYDIR}
 cp ${BINARYDIR}/cultd ${BINARYDIR}/cultctl ${IMAGEDIR}
 
 cp ./Dockerfile ${IMAGEDIR}/Dockerfile
 
-docker build -t quay.io/RocketryLabs/cult:${VERSION} --build-arg FLEET_IMG_VER=${VERSION} ${IMAGEDIR}
+# need to pick a registry
+#podman build -t /RocketryLabs/cult:${VERSION} --build-arg CULT_IMG_VER=${VERSION} ${IMAGEDIR}
