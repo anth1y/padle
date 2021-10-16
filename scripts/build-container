@@ -28,4 +28,4 @@ cp ${BINARYDIR}/cultd ${BINARYDIR}/cultctl ${IMAGEDIR}
 cp ./Dockerfile ${IMAGEDIR}/Dockerfile
 
 # need to pick a registry
-#podman build -t /RocketryLabs/cult:${VERSION} --build-arg CULT_IMG_VER=${VERSION} ${IMAGEDIR}
+podman build -t /RocketryLabs/cult:${VERSION} --build-arg CULT_IMG_VER=${VERSION} ${IMAGEDIR}

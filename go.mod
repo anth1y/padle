@@ -29,3 +29,13 @@ require (
 	google.golang.org/genproto v0.0.0-20161115011420-08f135d1a31b
 	google.golang.org/grpc v1.0.4
 )
+
+require (
+	github.com/RocketryLabs/cult v1.0.0 // indirect
+	github.com/coreos/etcd v3.3.26+incompatible // indirect
+	github.com/coreos/go-semver v0.3.0 // indirect
+	github.com/coreos/go-systemd v0.0.0-20191104093116-d3cd4ed1dbcf // indirect
+	github.com/json-iterator/go v1.1.12 // indirect
+	github.com/modern-go/concurrent v0.0.0-20180228061459-e0a39a4cb421 // indirect
+	github.com/modern-go/reflect2 v1.0.2 // indirect
+)

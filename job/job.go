@@ -14,6 +14,8 @@
 
 package job
 
+//TODO: define what is a job
+
 import (
 	"fmt"
 	"strings"
@@ -101,7 +103,7 @@ type ScheduledUnit struct {
 	TargetMachineID string
 }
 
-// Unit represents a Unit that has been submitted to cult
+// Unit represents a systemd Unit ie a process/daemon/task that has been submitted to cult
 // (list-unit-files)
 type Unit struct {
 	Name        string
@@ -110,6 +112,7 @@ type Unit struct {
 }
 
 // IsGlobal returns whether a Unit is considered a global unit
+// What is a global unit
 func (u *Unit) IsGlobal() bool {
 	j := &Job{
 		Name: u.Name,

@@ -15,7 +15,7 @@ COVER=${COVER:-"-cover"}
 CDIR=$(cd `dirname "$0"` && pwd)
 cd "$CDIR"
 
-source ./build
+source ./scripts/build
 
 TESTABLE="agent api config engine cultctl job machine pkg pkg/lease registry registry/rpc ssh systemd unit"
 FORMATTABLE="$TESTABLE client functional functional/platform heart server cultd"
