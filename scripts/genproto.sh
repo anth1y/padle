@@ -27,18 +27,18 @@ export GOPATH=${PWD}/gopath
 export GOBIN=${PWD}/bin
 export PATH="${GOBIN}:${PATH}"
 
-COREOS_ROOT="${GOPATH}/src/github.com/RocketryLabs"
-FLEET_ROOT="${COREOS_ROOT}/cult"
+PROJ_ROOT="${GOPATH}/src/github.com/RocketryLabs"
+CULT_ROOT="${PROJ_ROOT}/cult"
 GOGOPROTO_ROOT="${GOPATH}/src/github.com/gogo/protobuf"
 GOGOPROTO_PATH="${GOGOPROTO_ROOT}:${GOGOPROTO_ROOT}/protobuf"
 
-rm -f "${FLEET_ROOT}"
-mkdir -p "${COREOS_ROOT}"
-ln -s "${PWD}" "${FLEET_ROOT}"
+rm -f "${CULT_ROOT}"
+mkdir -p "${OS_ROOT}"
+ln -s "${PWD}" "${CULT_ROOT}"
 
 # Ensure we have the right version of protoc-gen-gogo by building it every time.
-go get -u github.com/gogo/protobuf/{proto,protoc-gen-gogo,gogoproto}
-go get -u golang.org/x/tools/cmd/goimports
+go install -u github.com/gogo/protobuf/{proto,protoc-gen-gogo,gogoproto}
+go install -u golang.org/x/tools/cmd/goimports
 pushd "${GOGOPROTO_ROOT}"
 	git reset --hard "${GOGO_PROTO_SHA}"
 	make install
