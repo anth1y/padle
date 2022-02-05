@@ -26,7 +26,7 @@ import (
 	"github.com/RocketryLabs/cult/unit"
 	"github.com/RocketryLabs/cult/version"
 
-	"github.com/RocketryLabs/go-semver/semver"
+	"github.com/coreos/go-semver/semver"
 )
 
 type commandTestResults struct {

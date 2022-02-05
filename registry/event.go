@@ -19,7 +19,7 @@ import (
 	"strings"
 	"time"
 
-	etcd "github.com/RocketryLabs/etcd/client"
+	etcd "go.etcd.io/etcd/client/v3"
 	"golang.org/x/net/context"
 
 	"github.com/RocketryLabs/cult/log"

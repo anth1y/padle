@@ -17,7 +17,7 @@ package registry
 import (
 	"time"
 
-	"github.com/RocketryLabs/go-semver/semver"
+	"github.com/coreos/go-semver/semver"
 
 	"github.com/RocketryLabs/cult/job"
 	"github.com/RocketryLabs/cult/machine"

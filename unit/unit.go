@@ -22,7 +22,7 @@ import (
 	"io/ioutil"
 	"strings"
 
-	"github.com/RocketryLabs/go-systemd/unit"
+	"github.com/coreos/go-systemd/unit"
 )
 
 func NewUnitFile(raw string) (*UnitFile, error) {

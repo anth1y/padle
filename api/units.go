@@ -29,7 +29,7 @@ import (
 	"github.com/RocketryLabs/cult/schema"
 	"github.com/RocketryLabs/cult/unit"
 
-	gsunit "github.com/RocketryLabs/go-systemd/unit"
+	gsunit "github.com/coreos/go-systemd/unit"
 )
 
 func wireUpUnitsResource(mux *http.ServeMux, prefix string, tokenLimit int, cAPI client.API) {

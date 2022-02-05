@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/bash
 #
 # Generate all cult protobuf bindings.
 # Run from repository root.
@@ -19,8 +19,6 @@ fi
 # directories containing protos to be built
 DIRS="./protobuf"
 
-# exact version of protoc-gen-gogo to build
-GOGO_PROTO_SHA="8d70fb3182befc465c4a1eac8ad4d38ff49778e2"
 
 # set up self-contained GOPATH for building
 export GOPATH=${PWD}/gopath
@@ -37,8 +35,8 @@ mkdir -p "${OS_ROOT}"
 ln -s "${PWD}" "${CULT_ROOT}"
 
 # Ensure we have the right version of protoc-gen-gogo by building it every time.
-go install -u github.com/gogo/protobuf/{proto,protoc-gen-gogo,gogoproto}
-go install -u golang.org/x/tools/cmd/goimports
+go install google.golang.org/protobuf/cmd/protoc-gen-go@latest
+go install golang.org/x/tools/cmd/goimports@latest
 pushd "${GOGOPROTO_ROOT}"
 	git reset --hard "${GOGO_PROTO_SHA}"
 	make install
@@ -50,7 +48,6 @@ for dir in ${DIRS}; do
 		protoc --gogofast_out=plugins=grpc,import_prefix=github.com/RocketryLabs/:. --proto_path=.:"${GOGOPROTO_PATH}":"${COREOS_ROOT}":${GOPATH}/src *.proto
 		sed -i.bak -E "s/github\.com\/RocketryLabs\/(gogoproto|github\.com|golang\.org|google\.golang\.org)/\1/g" *.pb.go
 		sed -i.bak -E 's/github\.com\/RocketryLabs\/(errors|fmt|io)/\1/g' *.pb.go
-		sed -i.bak -E 's/import _ \"gogoproto\"//g' *.pb.go
 		sed -i.bak -E 's/import fmt \"fmt\"//g' *.pb.go
 		rm -f *.bak
 		goimports -w *.pb.go

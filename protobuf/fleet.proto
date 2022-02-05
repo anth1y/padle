@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package rpc;
 
-import "github.com/gogo/protobuf/gogoproto/gogo.proto";
+import "google/protobuf/";
 
 option (gogoproto.goproto_enum_prefix_all) = true;
 

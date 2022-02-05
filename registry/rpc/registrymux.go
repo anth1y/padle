@@ -21,7 +21,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/RocketryLabs/go-semver/semver"
+	"github.com/coreos/go-semver/semver"
 
 	"github.com/RocketryLabs/cult/engine"
 	"github.com/RocketryLabs/cult/job"

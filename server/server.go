@@ -22,8 +22,8 @@ import (
 	"sync"
 	"time"
 
-	etcd "github.com/RocketryLabs/etcd/client"
-	"github.com/RocketryLabs/go-systemd/activation"
+	etcd "go.etcd.io/etcd/client/v3"
+	"github.com/coreos/go-systemd/activation"
 
 	"github.com/RocketryLabs/cult/agent"
 	"github.com/RocketryLabs/cult/api"

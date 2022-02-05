@@ -17,8 +17,8 @@ package registry
 import (
 	"strconv"
 
-	etcd "github.com/RocketryLabs/etcd/client"
-	"github.com/RocketryLabs/go-semver/semver"
+	etcd "go.etcd.io/etcd/client/v3" 
+	"github.com/coreos/go-semver/semver"
 	"golang.org/x/net/context"
 )
 
