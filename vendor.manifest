@@ -5,7 +5,7 @@ github.com/coreos/go-systemd/activation 6dc8b843c670f2027cc26b164935635840a40526
 github.com/coreos/go-systemd/dbus 6dc8b843c670f2027cc26b164935635840a40526
 github.com/coreos/go-systemd/unit 6dc8b843c670f2027cc26b164935635840a40526
 github.com/godbus/dbus 9bb9dbf0e53309fa81d26e7230cbb6cff9373cad
-github.com/golang/protobuf/proto dda510ac0fd43b39770f22ac6260eb91d377bce3
+google.golang.org/protobuf
 github.com/jonboulle/clockwork b473f398c464f1988327f67c9e6aa7fba62f80d2
 github.com/matttproud/golang_protobuf_extensions/pbutil d0c3fe89de86839aecf2e0579c40ba3bb336a453
 github.com/pborman/uuid c55201b036063326c5b1b89ccfe45a184973d073

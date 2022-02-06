@@ -11,8 +11,8 @@ if [ ! $(command -v go 2>/dev/null) ]; then
   exit 1
 fi
 
-source build-env
-
+source scripts/build-env
+ set -x
 if [ ! -h gopath/src/${REPO_PATH} ]; then
   mkdir -p gopath/src/${ORG_PATH}
   ln -s ../../../.. gopath/src/${REPO_PATH} || exit 255

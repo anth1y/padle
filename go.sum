@@ -4,10 +4,6 @@ github.com/glacjay/goini v0.0.0-20161120062552-fd3024d87ee2 h1:+SEORW3KptcFnlhTb
 github.com/glacjay/goini v0.0.0-20161120062552-fd3024d87ee2/go.mod h1:1vW2LGZb8uLSqmYBOdxvhiwATuLtmyUTMezM3cHrIHQ=
 github.com/godbus/dbus v4.0.1-0.20161118042915-097c117a8cd6+incompatible h1:o3L1Oosb8wxDv/l+YYt4CGNe8FARfSHEIkV29r1tGwQ=
 github.com/godbus/dbus v4.0.1-0.20161118042915-097c117a8cd6+incompatible/go.mod h1:/YcGZj5zSblfDWMMoOzV4fas9FZnQYTkDnsGvmh2Grw=
-github.com/gogo/protobuf v0.0.0-20161105095113-8d70fb3182be h1:OAS427ybaaC8kQtUIM62cvbjg3Xw3joAYpVl4Zh5KMo=
-github.com/gogo/protobuf v0.0.0-20161105095113-8d70fb3182be/go.mod h1:r8qH/GZQm5c6nD/R0oafs1akxWv10x8SbQlK7atdtwQ=
-github.com/golang/protobuf v0.0.0-20161117033126-8ee79997227b h1:fE/yi9pibxGEc0gSJuEShcsBXE2d5FW3OudsjE9tKzQ=
-github.com/golang/protobuf v0.0.0-20161117033126-8ee79997227b/go.mod h1:6lQm79b+lXiMfvg/cZm0SGofjICqVBUtrP5yJMmIC1U=
 github.com/inconshreveable/mousetrap v1.0.0 h1:Z8tu5sraLXCXIcARxBp/8cbvlwVa7Z1NHg9XEKhtSvM=
 github.com/inconshreveable/mousetrap v1.0.0/go.mod h1:PxqpIevigyE2G7u3NXJIT2ANytuPF1OarO4DADm73n8=
 github.com/jonboulle/clockwork v0.1.1-0.20160907122059-bcac9884e750 h1:G8qmddS0sSR4FDQRtMJN64yjdlIJT71d+ObJXuujcY0=
@@ -48,3 +44,6 @@ google.golang.org/genproto v0.0.0-20161115011420-08f135d1a31b h1:Hv43b4Ui6huCuI6
 google.golang.org/genproto v0.0.0-20161115011420-08f135d1a31b/go.mod h1:JiN7NxoALGmiZfu7CAH4rXhgtRTLTxftemlI0sWmxmc=
 google.golang.org/grpc v1.0.4 h1:z0OeX9rXAZ6TisrR+Il+pCxXhwMKg1ckVgGZ1bZo3rA=
 google.golang.org/grpc v1.0.4/go.mod h1:yo6s7OP7yaDglbqo1J04qKzAhqBH6lvTonzMVmEdcZw=
+google.golang.org/protobuf v1.27.1 h1:SnqbnDw1V7RiZcXPx5MEeqPv2s79L9i7BJUlG/+RurQ=
+google.golang.org/protobuf v1.27.1/go.mod h1:9q0QmTI4eRPtz6boOQmLYwt+qCgq0jsYwAQnmE0givc=
+github.com/golang/protobuf v1.5.0

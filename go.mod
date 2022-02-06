@@ -6,8 +6,7 @@ require (
 	github.com/beorn7/perks v0.0.0-20160804104726-4c0e84591b9a
 	github.com/glacjay/goini v0.0.0-20161120062552-fd3024d87ee2
 	github.com/godbus/dbus v4.0.1-0.20161118042915-097c117a8cd6+incompatible
-	github.com/gogo/protobuf v0.0.0-20161105095113-8d70fb3182be
-	github.com/golang/protobuf v0.0.0-20161117033126-8ee79997227b
+	google.golang.org/protobuf v1.27.1
 	github.com/inconshreveable/mousetrap v1.0.0
 	github.com/jonboulle/clockwork v0.1.1-0.20160907122059-bcac9884e750
 	github.com/matttproud/golang_protobuf_extensions v1.0.1
