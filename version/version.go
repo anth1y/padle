@@ -18,7 +18,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/RocketryLabs/go-semver/semver"
+	"github.com/coreos/go-semver/semver"
 )
 
 var (

@@ -34,7 +34,7 @@ import (
 	"github.com/spf13/cobra"
 	"github.com/spf13/pflag"
 
-	etcd "github.com/RocketryLabs/etcd/client"
+	etcd "go.etcd.io/etcd/client/v3"
 
 	"github.com/RocketryLabs/cult/api"
 	"github.com/RocketryLabs/cult/client"

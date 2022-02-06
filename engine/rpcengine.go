@@ -18,7 +18,7 @@ import (
 	"errors"
 	"time"
 
-	etcdErr "github.com/RocketryLabs/etcd/error"
+	etcdErr "go.etcd.io/etcd/v2error"
 
 	"github.com/RocketryLabs/cult/log"
 	"github.com/RocketryLabs/cult/machine"

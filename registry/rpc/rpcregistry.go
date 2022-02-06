@@ -20,7 +20,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/RocketryLabs/go-semver/semver"
+	"github.com/coreos/go-semver/semver"
 	"golang.org/x/net/context"
 	"google.golang.org/grpc"
 
