@@ -1,9 +1,6 @@
 github.com/beorn7/perks/quantile 3ac7bf7a47d159a033b107610db8a1b6575507a4
 github.com/etcd-io/etcd b2d33e6dcb24cddc0395f1bbe2213a27aef0fb46
 github.com/coreos/go-semver/semver a9a0c39c7e4a2929f73d4b757d1860fbb8e66d06
-github.com/coreos/go-systemd/activation 6dc8b843c670f2027cc26b164935635840a40526
-github.com/coreos/go-systemd/dbus 6dc8b843c670f2027cc26b164935635840a40526
-github.com/coreos/go-systemd/unit 6dc8b843c670f2027cc26b164935635840a40526
 github.com/godbus/dbus 9bb9dbf0e53309fa81d26e7230cbb6cff9373cad
 google.golang.org/protobuf
 github.com/jonboulle/clockwork b473f398c464f1988327f67c9e6aa7fba62f80d2

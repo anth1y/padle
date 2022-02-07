@@ -6,7 +6,6 @@ require (
 	github.com/beorn7/perks v0.0.0-20160804104726-4c0e84591b9a
 	github.com/glacjay/goini v0.0.0-20161120062552-fd3024d87ee2
 	github.com/godbus/dbus v4.0.1-0.20161118042915-097c117a8cd6+incompatible
-	google.golang.org/protobuf v1.27.1
 	github.com/inconshreveable/mousetrap v1.0.0
 	github.com/jonboulle/clockwork v0.1.1-0.20160907122059-bcac9884e750
 	github.com/matttproud/golang_protobuf_extensions v1.0.1
@@ -22,9 +21,24 @@ require (
 	github.com/ugorji/go v0.0.0-20151028022000-f1f1a805ed36
 	github.com/vishvananda/netlink v0.0.0-20161123010705-a4f22d8ad232
 	github.com/vishvananda/netns v0.0.0-20160430053723-8ba1072b58e0
-	golang.org/x/crypto v0.0.0-20161122142712-ede567c8e044
-	golang.org/x/net v0.0.0-20160225202940-6acef71eb696
+	golang.org/x/crypto v0.0.0-20200622213623-75b288015ac9
+	golang.org/x/net v0.0.0-20201021035429-f5854403a974
 	google.golang.org/api v0.0.0-20161121181240-c8d75a8ec737
 	google.golang.org/genproto v0.0.0-20161115011420-08f135d1a31b
 	google.golang.org/grpc v1.0.4
+	google.golang.org/protobuf v1.27.1
+)
+
+require (
+	github.com/RocketryLabs/cult v1.0.0 // indirect
+	github.com/coreos/etcd v3.3.27+incompatible // indirect
+	github.com/coreos/fleet v1.0.0 // indirect
+	github.com/coreos/go-semver v0.3.0 // indirect
+	github.com/coreos/go-systemd v0.0.0-20191104093116-d3cd4ed1dbcf // indirect
+	github.com/gogo/protobuf v1.3.2 // indirect
+	github.com/golang/protobuf v1.5.0 // indirect
+	github.com/json-iterator/go v1.1.12 // indirect
+	github.com/modern-go/concurrent v0.0.0-20180228061459-e0a39a4cb421 // indirect
+	github.com/modern-go/reflect2 v1.0.2 // indirect
+	golang.org/x/text v0.3.3 // indirect
 )
