@@ -10,6 +10,7 @@ github.com/coreos/go-systemd/v22 v22.1.1-0.20201123092900-87511f396ae9 h1:ZFTvtt
 github.com/coreos/go-systemd/v22 v22.1.1-0.20201123092900-87511f396ae9/go.mod h1:xO0FLkIi5MaZafQlIrOotqXZ90ih+1atmu1JpKERPPk=
 github.com/davecgh/go-spew v1.1.0/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
 github.com/davecgh/go-spew v1.1.1/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
+github.com/etcd-io/etcd v3.3.27+incompatible/go.mod h1:cdZ77EstHBwVtD6iTgzgvogwcjo9m4iOqoijouPJ4bs=
 github.com/glacjay/goini v0.0.0-20161120062552-fd3024d87ee2 h1:+SEORW3KptcFnlhTbn7N0drG3AFnrcmBDWDyQ3Bt06o=
 github.com/glacjay/goini v0.0.0-20161120062552-fd3024d87ee2/go.mod h1:1vW2LGZb8uLSqmYBOdxvhiwATuLtmyUTMezM3cHrIHQ=
 github.com/godbus/dbus v4.0.1-0.20161118042915-097c117a8cd6+incompatible h1:o3L1Oosb8wxDv/l+YYt4CGNe8FARfSHEIkV29r1tGwQ=
