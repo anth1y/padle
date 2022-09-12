@@ -11,7 +11,7 @@ fi
 REMOTE="${2:-origin}"
 VERSIONTAG="v${VERSION}"
 
-MASTERBR="v${VERSION}-master"
+MAINBR="v${VERSION}-main"
 TAGBR="v${VERSION}-branch"
 
 replace_version() {
@@ -21,16 +21,16 @@ replace_version() {
 
 # set up a new branch tracking the latest origin
 git fetch ${REMOTE}
-git checkout -b ${MASTERBR} ${REMOTE}/master
+git checkout -b ${MAINBR} ${REMOTE}/main
 
 # set up our local branch for the tag and bump the version
-git checkout -b ${TAGBR} ${REMOTE}/master
+git checkout -b ${TAGBR} ${REMOTE}/main
 replace_version ${VERSION}
 git tag -s -m "${VERSIONTAG}" "${VERSIONTAG}"
 git push "${REMOTE}" "${VERSIONTAG}"
 
-# return to the clean master and bump the version
-git checkout "${MASTERBR}"
+# return to the clean main and bump the version
+git checkout "${MAINBR}"
 git branch -D "${TAGBR}"
 replace_version "${VERSION}+git"
-git push "${REMOTE}" "${MASTERBR}":master
+git push "${REMOTE}" "${MAINBR}":main
