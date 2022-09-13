@@ -11,15 +11,15 @@ if [ -z "${VERSION}" ]; then
 	exit 255
 fi
 
-if ! command -v podman >/dev/null; then
-    echo "cannot find podman"
+if ! command -v docker >/dev/null; then
+    echo "cannot find docker"
     exit 1
 fi
 
 CULT_ROOT=$(dirname "${BASH_SOURCE}")/..
 
 # build-aci is located in the top src directory until v0.13.0,
-# while it's under ./scripts/ since v1.0.0.
+# while it's under ./scripts/ since v0.1.0.
 
 pushd ${CULT_ROOT} >/dev/null
 	echo Building cult binaries...
