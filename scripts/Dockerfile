@@ -1,4 +1,4 @@
-FROM alpine:latest
+FROM golang:1:19 as build
 
 ADD cultd /usr/local/bin/
 ADD cultctl /usr/local/bin/

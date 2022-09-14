@@ -9,8 +9,7 @@ if [ ! $(command -v go 2>/dev/null) ]; then
   echo "build: failed to locate Go binaries."
   exit 1
 fi
-cd $BASEPATH
-source scripts/build-env
+source $BASEPATH/scripts/build-env
 if [ ! -h gopath/src/${REPO_PATH} ]; then
   mkdir -p gopath/src/${ORG_PATH}
   ln -s ../../../.. gopath/src/${REPO_PATH} || exit 255
