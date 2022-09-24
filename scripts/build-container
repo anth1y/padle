@@ -28,4 +28,4 @@ cp ${BINARYDIR}/cultd ${BINARYDIR}/cultctl ${IMAGEDIR}
 cp ./Dockerfile ${IMAGEDIR}/Dockerfile
 
 # need to pick a registry
-docker build -t /RocketryLabs/cult:${VERSION} --build-arg CULT_IMG_VER=${VERSION} ${IMAGEDIR}
+docker build -t /rocketrylabs/cult:${VERSION} --build-arg CULT_IMG_VER=${VERSION} ${IMAGEDIR}
