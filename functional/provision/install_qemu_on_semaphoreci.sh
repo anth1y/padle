@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 
 echo "Installing QEMU..."
 sudo apt-get update -qq

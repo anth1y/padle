@@ -211,11 +211,11 @@ Default: false
 
 [api-doc]: api-v1.md
 [config]: ../cult.conf.sample
-[etcd]: https://github.com/RocketryLabs/docs/blob/master/etcd/getting-started-with-etcd.md
+[etcd]: https://github.com/RocketryLabs/Documentation/blob/master/etcd/getting-started-with-etcd.md
 [etcd-security]: https://github.com/RocketryLabs/etcd/blob/master/Documentation/v2/security.md
 [etcd-authentication]: https://github.com/RocketryLabs/etcd/blob/master/Documentation/v2/authentication.md
 [cult-inject-ssh]: ../scripts/cultctl-inject-ssh.sh
 [cult-scale]: cult-scaling.md#implemented-quick-wins
 [socket-unit]: http://www.freedesktop.org/software/systemd/man/systemd.socket.html
-[drop-in]: https://github.com/RocketryLabs/docs/blob/master/os/using-systemd-drop-in-units.md
+[drop-in]: https://github.com/RocketryLabs/Documentation/blob/master/os/using-systemd-drop-in-units.md
 [ssh-tunnel]: using-the-client.md#from-an-external-host
