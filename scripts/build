@@ -1,4 +1,4 @@
-#!/bin/bash -e
+#!/bin/bash -exT
 
 BASEPATH=$(cd "$(dirname "$0")/.." && pwd)
 
