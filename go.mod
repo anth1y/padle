@@ -30,10 +30,10 @@ require (
 )
 
 require (
-	github.com/RocketryLabs/cult v1.0.0 // indirect
-	github.com/etcd-io/etcd v3.3.27+incompatible // indirect
+	github.com/RocketryLabs/cult v0.1.0 // indirect
 	github.com/coreos/go-semver v0.3.0 // indirect
 	github.com/coreos/go-systemd v0.0.0-20191104093116-d3cd4ed1dbcf // indirect
+	github.com/etcd-io/etcd v3.3.27+incompatible // indirect
 	github.com/godbus/dbus/v5 v5.0.3 // indirect
 	github.com/gogo/protobuf v1.3.2 // indirect
 	github.com/golang/protobuf v1.5.0 // indirect
