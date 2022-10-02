@@ -104,7 +104,7 @@ func appendJobsForTests(jobs *[]job.Job, machine machine.MachineState, prefix st
 				Value:   fmt.Sprintf("Template %s@.service", prefix),
 			},
 			&schema.UnitOption{
-				Section: "X-Fleet",
+				Section: "X-Cult",
 				Name:    "Global",
 				Value:   "true",
 			},
@@ -246,7 +246,7 @@ func TestGetBlockAttempts(t *testing.T) {
 	for _, tt := range blocktests {
 		sharedFlags.NoBlock = tt.noBlock
 		sharedFlags.BlockAttempts = tt.blockAttempts
-		if n := getBlockAttempts(cmdFleet); n != tt.expected {
+		if n := getBlockAttempts(cmdCult); n != tt.expected {
 			t.Errorf("got %d, want %d (for --no-block=%t, --block-attempts=%d)", n, tt.expected, tt.noBlock, tt.blockAttempts)
 		}
 	}
@@ -299,43 +299,43 @@ func TestCreateUnitFails(t *testing.T) {
 		},
 		{
 			"foo.service",
-			newUnitFile(t, `[X-Fleet]
+			newUnitFile(t, `[X-Cult]
 	MachineOf=abcd
 	Conflicts=abcd`),
 		},
 		{
 			"foo.service",
-			newUnitFile(t, `[X-Fleet]
+			newUnitFile(t, `[X-Cult]
 MachineOf=abcd
 Conflicts=abcd`),
 		},
 		{
 			"foo.service",
-			newUnitFile(t, `[X-Fleet]
+			newUnitFile(t, `[X-Cult]
 Global=true
 MachineOf=abcd`),
 		},
 		{
 			"foo.service",
-			newUnitFile(t, `[X-Fleet]
+			newUnitFile(t, `[X-Cult]
 Global=true
 MachineOf=zxcvq`),
 		},
 		{
 			"foo.service",
-			newUnitFile(t, `[X-Fleet]
+			newUnitFile(t, `[X-Cult]
 Global=true
 Replaces=bar`),
 		},
 		{
 			"foo.service",
-			newUnitFile(t, `[X-Fleet]
+			newUnitFile(t, `[X-Cult]
 Conflicts=bar
 Replaces=bar`),
 		},
 		{
 			"foo.service",
-			newUnitFile(t, `[X-Fleet]
+			newUnitFile(t, `[X-Cult]
 MachineOf=abcd
 Replaces=abcd`),
 		},

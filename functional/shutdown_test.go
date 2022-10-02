@@ -47,7 +47,7 @@ func TestShutdown(t *testing.T) {
 	// Check expected state after stop.
 	stdout, stderr, err = cluster.MemberCommand(m0, "systemctl", "show", "--property=ActiveState", "cult")
 	if strings.TrimSpace(stdout) != "ActiveState=inactive" {
-		t.Fatalf("Fleet unit not reported as inactive.\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
+		t.Fatalf("Cult unit not reported as inactive.\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
 	stdout, stderr, err = cluster.MemberCommand(m0, "systemctl", "show", "--property=Result", "cult")
 	if strings.TrimSpace(stdout) != "Result=success" {
@@ -97,7 +97,7 @@ func TestShutdownVsMonitor(t *testing.T) {
 	// Verify that cultd was shut down cleanly in spite of the concurrent restart.
 	stdout, stderr, err = cluster.MemberCommand(m0, "systemctl", "show", "--property=ActiveState", "cult")
 	if strings.TrimSpace(stdout) != "ActiveState=inactive" {
-		t.Fatalf("Fleet unit not reported as inactive:\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
+		t.Fatalf("Cult unit not reported as inactive:\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
 	stdout, stderr, err = cluster.MemberCommand(m0, "systemctl", "show", "--property=Result", "cult")
 	if strings.TrimSpace(stdout) != "Result=success" {

@@ -36,16 +36,16 @@ import (
 
 const (
 	DefaultConfigFile = "/etc/cult/cult.conf"
-	FleetdDescription = "cultd is the server component of cult, a simple orchestration system for scheduling systemd units in a cluster."
+	CultdDescription = "cultd is the server component of cult, a simple orchestration system for scheduling systemd units in a cluster."
 )
 
 func Main() {
 	userset := flag.NewFlagSet("cult", flag.ExitOnError)
 	printVersion := userset.Bool("version", false, "Print the version and exit")
-	cfgPath := userset.String("config", "", fmt.Sprintf("Path to config file. Fleet will look for a config at %s by default.", DefaultConfigFile))
+	cfgPath := userset.String("config", "", fmt.Sprintf("Path to config file. Cult will look for a config at %s by default.", DefaultConfigFile))
 
 	userset.Usage = func() {
-		fmt.Fprintf(os.Stderr, "%s\nUsage of %s:\n", FleetdDescription, os.Args[0])
+		fmt.Fprintf(os.Stderr, "%s\nUsage of %s:\n", CultdDescription, os.Args[0])
 		userset.PrintDefaults()
 	}
 

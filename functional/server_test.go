@@ -41,13 +41,13 @@ func TestReconfigureServer(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	err = waitForFleetdSocket(cluster, m0)
+	err = waitForCultdSocket(cluster, m0)
 	if err != nil {
 		t.Fatalf("Failed to get a list of cultd sockets: %v", err)
 	}
 
 	unit := fmt.Sprintf("fixtures/units/hello.service")
-	stdout, stderr, err := cluster.Fleetctl(m0, "start", unit)
+	stdout, stderr, err := cluster.Cultctl(m0, "start", unit)
 	if err != nil {
 		t.Fatalf("Failed starting unit: \nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
@@ -58,7 +58,7 @@ func TestReconfigureServer(t *testing.T) {
 	}
 
 	// Trigger AgentReconciler just here
-	stdout, stderr, err = cluster.Fleetctl(m0, "unload", unit)
+	stdout, stderr, err = cluster.Cultctl(m0, "unload", unit)
 	if err != nil {
 		t.Fatalf("Failed unloading unit: \nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
@@ -78,7 +78,7 @@ func TestReconfigureServer(t *testing.T) {
 
 	// check if cultd is still running correctly, by running cultctl status
 	// Even if the log message do not show up this test may catch the error.
-	stdout, stderr, err = cluster.Fleetctl(m0, "list-units")
+	stdout, stderr, err = cluster.Cultctl(m0, "list-units")
 	if err != nil {
 		t.Fatalf("Unable to check list-units. Please check for cultd socket\nstdout: %s\nstderr: %s\nerr:%v",
 			stdout, stderr, err)
@@ -99,13 +99,13 @@ func TestReconfigureServer(t *testing.T) {
 	// Check for HTTP listener error looking into the cultd journal
 	stdout, stderr, err = cluster.MemberCommand(m0, "journalctl _PID=$(pidof cultd)")
 	if strings.Contains(strings.TrimSpace(stdout), "Failed serving HTTP on listener:") {
-		t.Fatalf("Fleetd log returned error on HTTP listeners.\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
+		t.Fatalf("Cultd log returned error on HTTP listeners.\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
 
 	// Check expected state after reconfiguring cultd
 	stdout, stderr, err = cluster.MemberCommand(m0, "systemctl", "show", "--property=ActiveState", "cult")
 	if strings.TrimSpace(stdout) != "ActiveState=active" {
-		t.Fatalf("Fleet unit not reported as active.\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
+		t.Fatalf("Cult unit not reported as active.\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
 	stdout, stderr, err = cluster.MemberCommand(m0, "systemctl", "show", "--property=Result", "cult")
 	if strings.TrimSpace(stdout) != "Result=success" {
@@ -126,7 +126,7 @@ func waitForReloadConfig(cluster platform.Cluster, m0 platform.Member) (err erro
 			stdout, _, _ := cluster.MemberCommand(m0, "sudo", "journalctl --priority=info _PID=$(pidof cultd)")
 			journalcult := strings.TrimSpace(stdout)
 			if !strings.Contains(journalcult, "Reloading configuration") {
-				fmt.Errorf("Fleetd is not fully reconfigured, retrying... entire cult journal:\n%v", journalcult)
+				fmt.Errorf("Cultd is not fully reconfigured, retrying... entire cult journal:\n%v", journalcult)
 				return false
 			}
 			return true
@@ -139,21 +139,21 @@ func waitForReloadConfig(cluster platform.Cluster, m0 platform.Member) (err erro
 	return nil
 }
 
-// waitForFleetdSocket returns if /var/run/cult.sock exists, periodically
+// waitForCultdSocket returns if /var/run/cult.sock exists, periodically
 // checking for states.
-func waitForFleetdSocket(cluster platform.Cluster, m0 platform.Member) (err error) {
+func waitForCultdSocket(cluster platform.Cluster, m0 platform.Member) (err error) {
 	_, err = util.WaitForState(
 		func() bool {
 			stdout, _, _ := cluster.MemberCommand(m0, "test -S /var/run/cult.sock && echo 1")
 			if strings.TrimSpace(stdout) == "" {
-				fmt.Errorf("Fleetd is not fully started, retrying...")
+				fmt.Errorf("Cultd is not fully started, retrying...")
 				return false
 			}
 			return true
 		},
 	)
 	if err != nil {
-		return fmt.Errorf("Fleetd socket not found: %v", err)
+		return fmt.Errorf("Cultd socket not found: %v", err)
 	}
 
 	return nil

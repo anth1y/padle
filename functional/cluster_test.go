@@ -42,7 +42,7 @@ func TestDynamicClusterNewMemberUnitMigration(t *testing.T) {
 	}
 
 	// Start 3 conflicting units on the 4-node cluster
-	stdout, stderr, err := cluster.Fleetctl(m0, "start",
+	stdout, stderr, err := cluster.Cultctl(m0, "start",
 		"fixtures/units/conflict.0.service",
 		"fixtures/units/conflict.1.service",
 		"fixtures/units/conflict.2.service",
@@ -53,7 +53,7 @@ func TestDynamicClusterNewMemberUnitMigration(t *testing.T) {
 
 	// All 3 services should be visible immediately, and all of them should
 	// become ACTIVE shortly thereafter
-	stdout, stderr, err = cluster.Fleetctl(m0, "list-units", "--no-legend")
+	stdout, stderr, err = cluster.Cultctl(m0, "list-units", "--no-legend")
 	if err != nil {
 		t.Fatalf("Failed to run list-units:\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
@@ -75,7 +75,7 @@ func TestDynamicClusterNewMemberUnitMigration(t *testing.T) {
 	// Kill one of the machines and make sure the unit migrates somewhere else
 	unit := "conflict.1.service"
 	oldMach := states[unit].Machine
-	stdout, stderr, err = cluster.Fleetctl(m0, "--strict-host-key-checking=false", "ssh", oldMach,
+	stdout, stderr, err = cluster.Cultctl(m0, "--strict-host-key-checking=false", "ssh", oldMach,
 		"sudo", "systemctl", "stop", "cult")
 	if err != nil {
 		t.Fatalf("Failed to stop cult service:\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
@@ -133,7 +133,7 @@ func TestDynamicClusterMemberReboot(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	stdout, stderr, err := cluster.Fleetctl(m0, "start",
+	stdout, stderr, err := cluster.Cultctl(m0, "start",
 		"fixtures/units/conflict.0.service",
 		"fixtures/units/conflict.1.service",
 		"fixtures/units/conflict.2.service",
@@ -144,7 +144,7 @@ func TestDynamicClusterMemberReboot(t *testing.T) {
 
 	// All 3 services should be visible immediately, and all of them should
 	// become ACTIVE shortly thereafter
-	stdout, stderr, err = cluster.Fleetctl(m0, "list-units", "--no-legend")
+	stdout, stderr, err = cluster.Cultctl(m0, "list-units", "--no-legend")
 	if err != nil {
 		t.Fatalf("Failed to run list-units:\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}

@@ -20,7 +20,7 @@ Alternatively, `--endpoint` can be provided through the `CULTCTL_ENDPOINT` envir
 CULTCTL_ENDPOINT=http://<IP:[PORT]> cultctl list-units
 ```
 
-*It is not recommended to listen cult API TCP socket over public and even private networks.* Fleet API socket doesn't support encryption and authorization so it could cause full root access to your machine. Please use [ssh tunnel][ssh-tunnel] to access remote cult API.
+*It is not recommended to listen cult API TCP socket over public and even private networks.* Cult API socket doesn't support encryption and authorization so it could cause full root access to your machine. Please use [ssh tunnel][ssh-tunnel] to access remote cult API.
 
 ### Using etcd Authentication
 

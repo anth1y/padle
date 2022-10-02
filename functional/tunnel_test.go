@@ -53,7 +53,7 @@ func TestTunnelScheduleBatchUnits(t *testing.T) {
 	khFile := tmp.Name()
 
 	// Launch one unit
-	if stdout, stderr, err := cluster.FleetctlWithInput(m0, "yes",
+	if stdout, stderr, err := cluster.CultctlWithInput(m0, "yes",
 		fmt.Sprintf("--tunnel=%s", m0.IP()),
 		"--strict-host-key-checking=true",
 		fmt.Sprintf("--known-hosts-file=%s", khFile),
@@ -76,7 +76,7 @@ func TestTunnelScheduleBatchUnits(t *testing.T) {
 	}
 
 	// Launch a batch of units
-	if stdout, stderr, err := cluster.Fleetctl(m0, args...); err != nil {
+	if stdout, stderr, err := cluster.Cultctl(m0, args...); err != nil {
 		t.Fatalf("Unable to submit batch of units using ssh tunnel: \nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	} else if strings.Contains(stderr, "Error") {
 		t.Fatalf("Failed to correctly submit batch of units using ssh tunnel: \nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)

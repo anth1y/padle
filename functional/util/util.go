@@ -47,7 +47,7 @@ func init() {
 
 type cultfunc func(args ...string) (string, string, error)
 
-func RunFleetctl(args ...string) (string, string, error) {
+func RunCultctl(args ...string) (string, string, error) {
 	log.Printf("%s %s", cultctlBinPath, strings.Join(args, " "))
 	var stdoutBytes, stderrBytes bytes.Buffer
 	cmd := exec.Command(cultctlBinPath, args...)
@@ -57,7 +57,7 @@ func RunFleetctl(args ...string) (string, string, error) {
 	return stdoutBytes.String(), stderrBytes.String(), err
 }
 
-func RunFleetctlWithInput(input string, args ...string) (string, string, error) {
+func RunCultctlWithInput(input string, args ...string) (string, string, error) {
 	log.Printf("%s %s", cultctlBinPath, strings.Join(args, " "))
 	var stdoutBytes, stderrBytes bytes.Buffer
 	cmd := exec.Command(cultctlBinPath, args...)
@@ -191,10 +191,10 @@ func CopyFile(newFile, oldFile string) error {
 	return nil
 }
 
-// GenNewFleetService() is a helper for generating a temporary cult service
+// GenNewCultService() is a helper for generating a temporary cult service
 // that reads from oldFile, replaces oldVal with newVal, and stores the result
 // to newFile.
-func GenNewFleetService(newFile, oldFile, newVal, oldVal string) error {
+func GenNewCultService(newFile, oldFile, newVal, oldVal string) error {
 	input, err := ioutil.ReadFile(oldFile)
 	if err != nil {
 		return err

@@ -24,7 +24,7 @@ import (
 )
 
 func cultUnit(t *testing.T, opts ...string) unit.UnitFile {
-	contents := "[X-Fleet]"
+	contents := "[X-Cult]"
 	for _, v := range opts {
 		contents = fmt.Sprintf("%s\n%s", contents, v)
 	}

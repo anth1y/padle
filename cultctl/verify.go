@@ -25,7 +25,7 @@ var cmdVerifyUnit = &cobra.Command{
 }
 
 func init() {
-	cmdFleet.AddCommand(cmdVerifyUnit)
+	cmdCult.AddCommand(cmdVerifyUnit)
 }
 
 func runVerifyUnit(cCmd *cobra.Command, args []string) (exit int) {

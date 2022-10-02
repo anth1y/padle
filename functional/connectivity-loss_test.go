@@ -84,7 +84,7 @@ func TestSingleNodeConnectivityLoss(t *testing.T) {
 		}
 	}
 	for name, command := range createUnits {
-		stdout, stderr, err := cluster.Fleetctl(m0, command...)
+		stdout, stderr, err := cluster.Cultctl(m0, command...)
 		if err != nil {
 			t.Fatalf("Failed creating unit %s: %v\nstdout: %s\nstderr:%s", name, err, stdout, stderr)
 		}
@@ -93,7 +93,7 @@ func TestSingleNodeConnectivityLoss(t *testing.T) {
 	checkExpectedStates := func() (isExpected bool, expected, actual map[string]string) {
 		// First check unit files.
 		// These shouldn't change at all after intital submit -- but better safe than sorry...
-		stdout, stderr, err := cluster.Fleetctl(m0, "list-unit-files", "--no-legend", "--full", "--fields", "unit,dstate")
+		stdout, stderr, err := cluster.Cultctl(m0, "list-unit-files", "--no-legend", "--full", "--fields", "unit,dstate")
 		if err != nil {
 			t.Errorf("Failed listing unit files:\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 		}
@@ -113,7 +113,7 @@ func TestSingleNodeConnectivityLoss(t *testing.T) {
 		}
 
 		// Now check the actual unit states.
-		stdout, stderr, err = cluster.Fleetctl(m0, "list-units", "--no-legend", "--full", "--fields", "unit,active")
+		stdout, stderr, err = cluster.Cultctl(m0, "list-units", "--no-legend", "--full", "--fields", "unit,active")
 		if err != nil {
 			t.Errorf("Failed listing units:\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 		}
@@ -148,7 +148,7 @@ func TestSingleNodeConnectivityLoss(t *testing.T) {
 	}
 
 	// Wait long enough to be reasonably confident that no more state changes will happen.
-	ttl, _ := time.ParseDuration(util.FleetTTL)
+	ttl, _ := time.ParseDuration(util.CultTTL)
 	agentReconcileInterval := 5 * time.Second
 	slack := 2 * time.Second
 

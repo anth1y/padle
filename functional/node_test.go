@@ -43,7 +43,7 @@ func TestNodeShutdown(t *testing.T) {
 
 	// Start a unit and ensure it comes up quickly
 	unit := fmt.Sprintf("fixtures/units/pin@%s.service", machines[0])
-	stdout, stderr, err := cluster.Fleetctl(m0, "start", unit)
+	stdout, stderr, err := cluster.Cultctl(m0, "start", unit)
 	if err != nil {
 		t.Errorf("Failed starting unit: \nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
@@ -116,7 +116,7 @@ func TestDetectMachineId(t *testing.T) {
 	machineIdFile := "/etc/machine-id"
 
 	// Restart cult service, and check if its systemd status is still active.
-	restartFleetService := func(m platform.Member) error {
+	restartCultService := func(m platform.Member) error {
 		stdout, stderr, err := cluster.MemberCommand(m, "sudo", "systemctl", "restart", "cult.service")
 		if err != nil {
 			return fmt.Errorf("Failed to restart cult service\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
@@ -124,7 +124,7 @@ func TestDetectMachineId(t *testing.T) {
 
 		stdout, stderr, err = cluster.MemberCommand(m, "systemctl", "show", "--property=ActiveState", "cult")
 		if strings.TrimSpace(stdout) != "ActiveState=active" {
-			return fmt.Errorf("Fleet unit not reported as active:\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
+			return fmt.Errorf("Cult unit not reported as active:\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 		}
 		stdout, stderr, err = cluster.MemberCommand(m, "systemctl", "show", "--property=Result", "cult")
 		if strings.TrimSpace(stdout) != "Result=success" {
@@ -148,14 +148,14 @@ func TestDetectMachineId(t *testing.T) {
 		t.Fatalf("Failed to replace machine-id\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
 
-	if err := restartFleetService(m1); err != nil {
+	if err := restartCultService(m1); err != nil {
 		t.Fatal(err)
 	}
 
 	// cultd should actually be running, but failing to list machines.
 	// So we should expect a specific error after running cultctl list-machines,
 	// like "googlapi: Error 503: cult server unable to communicate with etcd".
-	stdout, stderr, err = cluster.Fleetctl(m1, "list-machines", "--no-legend")
+	stdout, stderr, err = cluster.Cultctl(m1, "list-machines", "--no-legend")
 	if err != nil {
 		if !strings.Contains(err.Error(), "exit status 1") ||
 			!strings.Contains(stderr, "cult server unable to communicate with etcd") {
@@ -177,11 +177,11 @@ func TestDetectMachineId(t *testing.T) {
 	}
 
 	// Restart cult service on m0, and see that it's still working.
-	if err := restartFleetService(m0); err != nil {
+	if err := restartCultService(m0); err != nil {
 		t.Fatal(err)
 	}
 
-	stdout, stderr, err = cluster.Fleetctl(m0, "list-machines", "--no-legend")
+	stdout, stderr, err = cluster.Cultctl(m0, "list-machines", "--no-legend")
 	if err != nil {
 		t.Fatalf("m0: error: %v\nstdout: %s\nstderr: %s", err, stdout, stderr)
 	}

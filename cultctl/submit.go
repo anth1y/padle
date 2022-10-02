@@ -35,7 +35,7 @@ cultctl submit myservice/*`,
 }
 
 func init() {
-	cmdFleet.AddCommand(cmdSubmit)
+	cmdCult.AddCommand(cmdSubmit)
 
 	cmdSubmit.Flags().BoolVar(&sharedFlags.Sign, "sign", false, "DEPRECATED - this option cannot be used")
 	cmdSubmit.Flags().BoolVar(&sharedFlags.Replace, "replace", false, "Replace the old submitted units in the cluster with new versions.")

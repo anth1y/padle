@@ -51,7 +51,7 @@ func TestKnownHostsVerification(t *testing.T) {
 
 	khFile := tmp.Name()
 
-	if stdout, stderr, err := cluster.FleetctlWithInput(m0, "yes", "--strict-host-key-checking=true", fmt.Sprintf("--known-hosts-file=%s", khFile), "ssh", m1.ID(), "uptime"); err != nil {
+	if stdout, stderr, err := cluster.CultctlWithInput(m0, "yes", "--strict-host-key-checking=true", fmt.Sprintf("--known-hosts-file=%s", khFile), "ssh", m1.ID(), "uptime"); err != nil {
 		t.Errorf("Unable to SSH into cult machine: \nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
 
@@ -66,7 +66,7 @@ func TestKnownHostsVerification(t *testing.T) {
 	}
 
 	// SSH'ing to the cluster member should now fail with a host key mismatch
-	if stdout, stderr, err := cluster.Fleetctl(m0, "--strict-host-key-checking=true", fmt.Sprintf("--known-hosts-file=%s", khFile), "ssh", m1.ID(), "uptime"); err == nil {
+	if stdout, stderr, err := cluster.Cultctl(m0, "--strict-host-key-checking=true", fmt.Sprintf("--known-hosts-file=%s", khFile), "ssh", m1.ID(), "uptime"); err == nil {
 		t.Errorf("Expected error while SSH'ing to cult machine\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
 
@@ -76,16 +76,16 @@ func TestKnownHostsVerification(t *testing.T) {
 	}
 
 	// And SSH should work again
-	if stdout, stderr, err := cluster.FleetctlWithInput(m0, "yes", "--strict-host-key-checking=true", fmt.Sprintf("--known-hosts-file=%s", khFile), "ssh", m1.ID(), "uptime"); err != nil {
+	if stdout, stderr, err := cluster.CultctlWithInput(m0, "yes", "--strict-host-key-checking=true", fmt.Sprintf("--known-hosts-file=%s", khFile), "ssh", m1.ID(), "uptime"); err != nil {
 		t.Errorf("Unable to SSH into cult machine: \nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
 
 }
 
-// TestFleetctlWithEnv runs simply cultctl list-machines, but by setting an
+// TestCultctlWithEnv runs simply cultctl list-machines, but by setting an
 // environment variable FLEETCTL_ENDPOINT, instead of the cmdline option
 // '--endpoint'.
-func TestFleetctlWithEnv(t *testing.T) {
+func TestCultctlWithEnv(t *testing.T) {
 	cluster, err := platform.NewNspawnCluster("smoke")
 	if err != nil {
 		t.Fatal(err)
@@ -102,7 +102,7 @@ func TestFleetctlWithEnv(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	stdout, stderr, err := cluster.FleetctlWithEnv(m, "list-machines")
+	stdout, stderr, err := cluster.CultctlWithEnv(m, "list-machines")
 	if err != nil {
 		t.Fatalf("Failed to run with env var FLEETCTL_ENDPOINT:\nstdout: %s\nstderr: %s\nerr: %v",
 			stdout, stderr, err)

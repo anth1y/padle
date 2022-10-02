@@ -3,7 +3,7 @@
 
 Unit files are the primary means of interacting with cult. They define what you want to do, and how cult should do it.
 
-cult will schedule any valid service, socket, path or timer systemd unit to a machine in the cluster, taking into account a few special properties in the `[X-Fleet]` section. If you're new to using systemd unit files, check out the [Getting Started with systemd guide][systemd-guide].
+cult will schedule any valid service, socket, path or timer systemd unit to a machine in the cluster, taking into account a few special properties in the `[X-Cult]` section. If you're new to using systemd unit files, check out the [Getting Started with systemd guide][systemd-guide].
 
 ## Unit Requirements
 

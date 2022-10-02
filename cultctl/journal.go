@@ -45,7 +45,7 @@ This command does not work with global units.`,
 }
 
 func init() {
-	cmdFleet.AddCommand(cmdJournal)
+	cmdCult.AddCommand(cmdJournal)
 
 	cmdJournal.Flags().IntVar(&flagLines, "lines", 10, "Number of recent log lines to return")
 	cmdJournal.Flags().BoolVar(&flagFollow, "follow", false, "Continuously print new entries as they are appended to the journal.")
