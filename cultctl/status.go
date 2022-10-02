@@ -41,7 +41,7 @@ This command does not work with global units.`,
 }
 
 func init() {
-	cmdFleet.AddCommand(cmdStatus)
+	cmdCult.AddCommand(cmdStatus)
 
 	cmdStatus.Flags().IntVar(&sharedFlags.SSHPort, "ssh-port", 22, "Connect to remote hosts over SSH using this TCP port.")
 }

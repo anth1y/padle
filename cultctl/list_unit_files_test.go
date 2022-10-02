@@ -117,7 +117,7 @@ func TestMapTargetField(t *testing.T) {
 		{
 			unit: schema.Unit{
 				Options: []*schema.UnitOption{
-					&schema.UnitOption{Section: "X-Fleet", Name: "Global", Value: "true"},
+					&schema.UnitOption{Section: "X-Cult", Name: "Global", Value: "true"},
 				},
 			},
 			want: "global",

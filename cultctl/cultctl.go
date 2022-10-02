@@ -121,7 +121,7 @@ var (
 	cmdExitCode int
 )
 
-var cmdFleet = &cobra.Command{
+var cmdCult = &cobra.Command{
 	Use:   cliName,
 	Short: cliDescription,
 	//         SuggestFor: []string{"cultctl"},
@@ -139,31 +139,31 @@ func init() {
 
 	cobra.EnablePrefixMatching = true
 
-	cmdFleet.PersistentFlags().BoolVar(&globalFlags.Help, "help", false, "Print usage information and exit")
-	cmdFleet.PersistentFlags().BoolVar(&globalFlags.Help, "h", false, "Print usage information and exit")
+	cmdCult.PersistentFlags().BoolVar(&globalFlags.Help, "help", false, "Print usage information and exit")
+	cmdCult.PersistentFlags().BoolVar(&globalFlags.Help, "h", false, "Print usage information and exit")
 
-	cmdFleet.PersistentFlags().BoolVar(&globalFlags.Debug, "debug", false, "Print out more debug information to stderr")
-	cmdFleet.PersistentFlags().BoolVar(&globalFlags.Version, "version", false, "Print the version and exit")
-	cmdFleet.PersistentFlags().StringVar(&globalFlags.ClientDriver, "driver", clientDriverAPI, fmt.Sprintf("Adapter used to execute cultctl commands. Options include %q and %q.", clientDriverAPI, clientDriverEtcd))
-	cmdFleet.PersistentFlags().StringVar(&globalFlags.Endpoint, "endpoint", defaultEndpoint, fmt.Sprintf("Location of the cult API if --driver=%s. Alternatively, if --driver=%s, location of the etcd API.", clientDriverAPI, clientDriverEtcd))
-	cmdFleet.PersistentFlags().StringVar(&globalFlags.EtcdKeyPrefix, "etcd-key-prefix", registry.DefaultKeyPrefix, "Keyspace for cult data in etcd (development use only!)")
+	cmdCult.PersistentFlags().BoolVar(&globalFlags.Debug, "debug", false, "Print out more debug information to stderr")
+	cmdCult.PersistentFlags().BoolVar(&globalFlags.Version, "version", false, "Print the version and exit")
+	cmdCult.PersistentFlags().StringVar(&globalFlags.ClientDriver, "driver", clientDriverAPI, fmt.Sprintf("Adapter used to execute cultctl commands. Options include %q and %q.", clientDriverAPI, clientDriverEtcd))
+	cmdCult.PersistentFlags().StringVar(&globalFlags.Endpoint, "endpoint", defaultEndpoint, fmt.Sprintf("Location of the cult API if --driver=%s. Alternatively, if --driver=%s, location of the etcd API.", clientDriverAPI, clientDriverEtcd))
+	cmdCult.PersistentFlags().StringVar(&globalFlags.EtcdKeyPrefix, "etcd-key-prefix", registry.DefaultKeyPrefix, "Keyspace for cult data in etcd (development use only!)")
 
-	cmdFleet.PersistentFlags().StringVar(&globalFlags.KeyFile, "key-file", "", "Location of TLS key file used to secure communication with the cult API or etcd")
-	cmdFleet.PersistentFlags().StringVar(&globalFlags.CertFile, "cert-file", "", "Location of TLS cert file used to secure communication with the cult API or etcd")
-	cmdFleet.PersistentFlags().StringVar(&globalFlags.CAFile, "ca-file", "", "Location of TLS CA file used to secure communication with the cult API or etcd")
+	cmdCult.PersistentFlags().StringVar(&globalFlags.KeyFile, "key-file", "", "Location of TLS key file used to secure communication with the cult API or etcd")
+	cmdCult.PersistentFlags().StringVar(&globalFlags.CertFile, "cert-file", "", "Location of TLS cert file used to secure communication with the cult API or etcd")
+	cmdCult.PersistentFlags().StringVar(&globalFlags.CAFile, "ca-file", "", "Location of TLS CA file used to secure communication with the cult API or etcd")
 
-	cmdFleet.PersistentFlags().StringVar(&globalFlags.KnownHostsFile, "known-hosts-file", ssh.DefaultKnownHostsFile, "File used to store remote machine fingerprints. Ignored if strict host key checking is disabled.")
-	cmdFleet.PersistentFlags().BoolVar(&globalFlags.StrictHostKeyChecking, "strict-host-key-checking", true, "Verify host keys presented by remote machines before initiating SSH connections.")
-	cmdFleet.PersistentFlags().Float64Var(&globalFlags.SSHTimeout, "ssh-timeout", 10.0, "Amount of time in seconds to allow for SSH connection initialization before failing.")
-	cmdFleet.PersistentFlags().StringVar(&globalFlags.Tunnel, "tunnel", "", "Establish an SSH tunnel through the provided address for communication with cult and etcd.")
-	cmdFleet.PersistentFlags().Float64Var(&globalFlags.RequestTimeout, "request-timeout", 3.0, "Amount of time in seconds to allow a single request before considering it failed.")
-	cmdFleet.PersistentFlags().StringVar(&globalFlags.SSHUserName, "ssh-username", "core", "Username to use when connecting to CoreOS instance.")
+	cmdCult.PersistentFlags().StringVar(&globalFlags.KnownHostsFile, "known-hosts-file", ssh.DefaultKnownHostsFile, "File used to store remote machine fingerprints. Ignored if strict host key checking is disabled.")
+	cmdCult.PersistentFlags().BoolVar(&globalFlags.StrictHostKeyChecking, "strict-host-key-checking", true, "Verify host keys presented by remote machines before initiating SSH connections.")
+	cmdCult.PersistentFlags().Float64Var(&globalFlags.SSHTimeout, "ssh-timeout", 10.0, "Amount of time in seconds to allow for SSH connection initialization before failing.")
+	cmdCult.PersistentFlags().StringVar(&globalFlags.Tunnel, "tunnel", "", "Establish an SSH tunnel through the provided address for communication with cult and etcd.")
+	cmdCult.PersistentFlags().Float64Var(&globalFlags.RequestTimeout, "request-timeout", 3.0, "Amount of time in seconds to allow a single request before considering it failed.")
+	cmdCult.PersistentFlags().StringVar(&globalFlags.SSHUserName, "ssh-username", "core", "Username to use when connecting to CoreOS instance.")
 
 	// deprecated flags
-	cmdFleet.PersistentFlags().BoolVar(&globalFlags.ExperimentalAPI, "experimental-api", true, "DEPRECATED: do not use this flag.")
-	cmdFleet.PersistentFlags().StringVar(&globalFlags.KeyFile, "etcd-keyfile", "", "DEPRECATED: do not use this flag.")
-	cmdFleet.PersistentFlags().StringVar(&globalFlags.CertFile, "etcd-certfile", "", "DEPRECATED: do not use this flag.")
-	cmdFleet.PersistentFlags().StringVar(&globalFlags.CAFile, "etcd-cafile", "", "DEPRECATED: do not use this flag.")
+	cmdCult.PersistentFlags().BoolVar(&globalFlags.ExperimentalAPI, "experimental-api", true, "DEPRECATED: do not use this flag.")
+	cmdCult.PersistentFlags().StringVar(&globalFlags.KeyFile, "etcd-keyfile", "", "DEPRECATED: do not use this flag.")
+	cmdCult.PersistentFlags().StringVar(&globalFlags.CertFile, "etcd-certfile", "", "DEPRECATED: do not use this flag.")
+	cmdCult.PersistentFlags().StringVar(&globalFlags.CAFile, "etcd-cafile", "", "DEPRECATED: do not use this flag.")
 }
 
 type Command struct {
@@ -216,7 +216,7 @@ func checkVersion(cReg registry.ClusterRegistry) (string, bool) {
 }
 
 func main() {
-	getFlagsFromEnv(cliName, cmdFleet.PersistentFlags())
+	getFlagsFromEnv(cliName, cmdCult.PersistentFlags())
 
 	if globalFlags.Debug {
 		log.EnableDebug()
@@ -227,7 +227,7 @@ func main() {
 	log.EnableTimestamps()
 
 	if len(os.Args) == 1 {
-		cmdFleet.HelpFunc()(cmdFleet, os.Args)
+		cmdCult.HelpFunc()(cmdCult, os.Args)
 		os.Exit(0)
 	}
 
@@ -270,11 +270,11 @@ func main() {
 		}
 	}
 
-	cmdFleet.SetUsageFunc(usageFunc)
-	cmdFleet.SetHelpTemplate(`{{.UsageString}}`)
+	cmdCult.SetUsageFunc(usageFunc)
+	cmdCult.SetHelpTemplate(`{{.UsageString}}`)
 
-	if err := cmdFleet.Execute(); err != nil {
-		stderr("cannot execute cmdFleet: %v", err)
+	if err := cmdCult.Execute(); err != nil {
+		stderr("cannot execute cmdCult: %v", err)
 	}
 	os.Exit(cmdExitCode)
 }
@@ -313,7 +313,7 @@ func getClientAPI(cCmd *cobra.Command) client.API {
 
 // getClient initializes a client of cult based on CLI flags
 func getClient(cCmd *cobra.Command) (client.API, error) {
-	clientDriver, _ := cmdFleet.PersistentFlags().GetString("driver")
+	clientDriver, _ := cmdCult.PersistentFlags().GetString("driver")
 
 	switch clientDriver {
 	case clientDriverAPI:
@@ -326,7 +326,7 @@ func getClient(cCmd *cobra.Command) (client.API, error) {
 }
 
 func getHTTPClient(cCmd *cobra.Command) (client.API, error) {
-	endPoint, _ := cmdFleet.PersistentFlags().GetString("endpoint")
+	endPoint, _ := cmdCult.PersistentFlags().GetString("endpoint")
 	endpoints := strings.Split(endPoint, ",")
 	if len(endpoints) > 1 {
 		log.Warningf("multiple endpoints provided but only the first (%s) is used", endpoints[0])
@@ -346,7 +346,7 @@ func getHTTPClient(cCmd *cobra.Command) (client.API, error) {
 
 	dialUnix := ep.Scheme == "unix" || ep.Scheme == "file"
 
-	SSHUserName, _ := cmdFleet.PersistentFlags().GetString("ssh-username")
+	SSHUserName, _ := cmdCult.PersistentFlags().GetString("ssh-username")
 	tunnelFunc := net.Dial
 	if tunneling {
 		sshClient, err := ssh.NewSSHClient(SSHUserName, tun, getChecker(cCmd), true, getSSHTimeoutFlag(cCmd))
@@ -396,9 +396,9 @@ func getHTTPClient(cCmd *cobra.Command) (client.API, error) {
 		ep.Host = "domain-sock"
 	}
 
-	CAFile, _ := cmdFleet.PersistentFlags().GetString("ca-file")
-	CertFile, _ := cmdFleet.PersistentFlags().GetString("cert-file")
-	KeyFile, _ := cmdFleet.PersistentFlags().GetString("key-file")
+	CAFile, _ := cmdCult.PersistentFlags().GetString("ca-file")
+	CertFile, _ := cmdCult.PersistentFlags().GetString("cert-file")
+	KeyFile, _ := cmdCult.PersistentFlags().GetString("key-file")
 	tlsConfig, err := pkg.ReadTLSConfigFiles(CAFile, CertFile, KeyFile)
 	if err != nil {
 		return nil, err
@@ -421,8 +421,8 @@ func getHTTPClient(cCmd *cobra.Command) (client.API, error) {
 func getEndpoint() string {
 	// The user explicitly set --experimental-api=false, so it trumps the
 	// --driver flag. This behavior exists for backwards-compatibilty.
-	experimentalAPI, _ := cmdFleet.PersistentFlags().GetBool("experimental-api")
-	endPoint, _ := cmdFleet.PersistentFlags().GetString("endpoint")
+	experimentalAPI, _ := cmdCult.PersistentFlags().GetBool("experimental-api")
+	endPoint, _ := cmdCult.PersistentFlags().GetString("endpoint")
 	if !experimentalAPI {
 		// Additionally, if the user set --experimental-api=false and did
 		// not change the value of --endpoint, they likely want to use the
@@ -436,7 +436,7 @@ func getEndpoint() string {
 
 func getRegistryClient(cCmd *cobra.Command) (client.API, error) {
 	var dial func(string, string) (net.Conn, error)
-	SSHUserName, _ := cmdFleet.PersistentFlags().GetString("ssh-username")
+	SSHUserName, _ := cmdCult.PersistentFlags().GetString("ssh-username")
 	tun := getTunnelFlag(cCmd)
 	if tun != "" {
 		sshClient, err := ssh.NewSSHClient(SSHUserName, tun, getChecker(cCmd), false, getSSHTimeoutFlag(cCmd))
@@ -453,9 +453,9 @@ func getRegistryClient(cCmd *cobra.Command) (client.API, error) {
 		}
 	}
 
-	CAFile, _ := cmdFleet.PersistentFlags().GetString("ca-file")
-	CertFile, _ := cmdFleet.PersistentFlags().GetString("cert-file")
-	KeyFile, _ := cmdFleet.PersistentFlags().GetString("key-file")
+	CAFile, _ := cmdCult.PersistentFlags().GetString("ca-file")
+	CertFile, _ := cmdCult.PersistentFlags().GetString("cert-file")
+	KeyFile, _ := cmdCult.PersistentFlags().GetString("key-file")
 	tlsConfig, err := pkg.ReadTLSConfigFiles(CAFile, CertFile, KeyFile)
 	if err != nil {
 		return nil, err
@@ -477,7 +477,7 @@ func getRegistryClient(cCmd *cobra.Command) (client.API, error) {
 		return nil, err
 	}
 
-	etcdKeyPrefix, _ := cmdFleet.PersistentFlags().GetString("etcd-key-prefix")
+	etcdKeyPrefix, _ := cmdCult.PersistentFlags().GetString("etcd-key-prefix")
 	kAPI := etcd.NewKeysAPI(eClient)
 	reg := registry.NewEtcdRegistry(kAPI, etcdKeyPrefix)
 
@@ -490,12 +490,12 @@ func getRegistryClient(cCmd *cobra.Command) (client.API, error) {
 
 // getChecker creates and returns a HostKeyChecker, or nil if any error is encountered
 func getChecker(cCmd *cobra.Command) *ssh.HostKeyChecker {
-	strictHostKeyChecking, _ := cmdFleet.PersistentFlags().GetBool("strict-host-key-checking")
+	strictHostKeyChecking, _ := cmdCult.PersistentFlags().GetBool("strict-host-key-checking")
 	if !strictHostKeyChecking {
 		return nil
 	}
 
-	knownHostsFile, _ := cmdFleet.PersistentFlags().GetString("known-hosts-file")
+	knownHostsFile, _ := cmdCult.PersistentFlags().GetString("known-hosts-file")
 	keyFile := ssh.NewHostKeyFile(knownHostsFile)
 	return ssh.NewHostKeyChecker(keyFile)
 }
@@ -593,7 +593,7 @@ func getUnitFileFromTemplate(cCmd *cobra.Command, uni *unit.UnitNameInfo, fileNa
 }
 
 func getTunnelFlag(cCmd *cobra.Command) string {
-	tun, _ := cmdFleet.PersistentFlags().GetString("tunnel")
+	tun, _ := cmdCult.PersistentFlags().GetString("tunnel")
 	if tun != "" && !strings.Contains(tun, ":") {
 		tun += ":22"
 	}
@@ -601,12 +601,12 @@ func getTunnelFlag(cCmd *cobra.Command) string {
 }
 
 func getSSHTimeoutFlag(cCmd *cobra.Command) time.Duration {
-	sshTimeout, _ := cmdFleet.PersistentFlags().GetFloat64("ssh-timeout")
+	sshTimeout, _ := cmdCult.PersistentFlags().GetFloat64("ssh-timeout")
 	return time.Duration(sshTimeout*1000) * time.Millisecond
 }
 
 func getRequestTimeoutFlag(cCmd *cobra.Command) time.Duration {
-	reqTimeout, _ := cmdFleet.PersistentFlags().GetFloat64("request-timeout")
+	reqTimeout, _ := cmdCult.PersistentFlags().GetFloat64("request-timeout")
 	return time.Duration(reqTimeout*1000) * time.Millisecond
 }
 

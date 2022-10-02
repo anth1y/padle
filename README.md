@@ -1,8 +1,8 @@
 ## Cult - a distributed init system
 
-fleet ties together [systemd][coreos-systemd] and [etcd][etcd] into a simple distributed init system. Think of it as an extension of systemd that operates at the cluster level instead of the machine level.
+cult ties together [systemd][coreos-systemd] and [etcd][etcd] into a simple distributed init system. Think of it as an extension of systemd that operates at the cluster level instead of the machine level.
 
-**This project is quite low-level, and is designed as a foundation for higher order orchestration.** fleet is a cluster-wide elaboration on systemd units, and is not a container manager or orchestration system. fleet supports basic scheduling of systemd units across nodes in a cluster. Those looking for more complex scheduling requirements or a first-class container orchestration system should check out [Kubernetes][kubernetes]. The [fleet and kubernetes comparison table][fleet-vs-k8s] has more information about the two systems.
+**This project is quite low-level, and is designed as a foundation for higher order orchestration.** cult is a cluster-wide elaboration on systemd units, and is not a container manager or orchestration system. cult supports basic scheduling of systemd units across nodes in a cluster. Those looking for more complex scheduling requirements or a first-class container orchestration system should check out [Kubernetes][kubernetes]. The [cult and kubernetes comparison table][cult-vs-k8s] has more information about the two systems.
 
 
 ## Using cult
@@ -23,7 +23,7 @@ UNIT            HASH     DSTATE    STATE     TMACHINE
 hello.service   e55c0ae  launched  launched  113f16a7.../172.17.8.103
 ```
 
-`cultctl list-units` exposes the systemd state for each unit in your fleet cluster:
+`cultctl list-units` exposes the systemd state for each unit in your cult cluster:
 
 ```sh
 $ cultctl list-units
@@ -60,7 +60,7 @@ If you're on a machine without Go 1.10+ but you have Docker installed, run `./bu
 
 ### API
 
-The fleet API uses JSON over HTTP to manage units in a fleet cluster.
+The cult API uses JSON over HTTP to manage units in a cult cluster.
 See the [API documentation][api-doc] for more information.
 
 ### Release Notes
@@ -69,17 +69,17 @@ See the [releases tab][releases] for more information on each release.
 
 ### License
 
-fleet is released under the Apache 2.0 license. See the [LICENSE][license] file for details.
+cult is released under the Apache 2.0 license. See the [LICENSE][license] file for details.
 
-Specific components of fleet use code derivative from software distributed under other licenses; in those cases the appropriate licenses are stipulated alongside the code.
+Specific components of cult use code derivative from software distributed under other licenses; in those cases the appropriate licenses are stipulated alongside the code.
 
 [api-doc]: Documentation/api-v1.md
 [contributing]: CONTRIBUTING.md
 [coreos-systemd]: https://github.com/coreos/docs/blob/master/os/getting-started-with-systemd.md
 [deploy-and-configure]: Documentation/deployment-and-configuration.md
 [etcd]: https://github.com/etcd-io/etcd
-[fleet-scaling]: Documentation/cult-scaling.md
-[fleet-vs-k8s]: Documentation/cult-k8s-compared.md
+[cult-scaling]: Documentation/cult-scaling.md
+[cult-vs-k8s]: Documentation/cult-k8s-compared.md
 [kubernetes]: http://kubernetes.io
 [license]: LICENSE
 [maintainers]: MAINTAINERS

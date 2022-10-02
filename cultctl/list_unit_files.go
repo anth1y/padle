@@ -96,7 +96,7 @@ var cmdListUnitFiles = &cobra.Command{
 }
 
 func init() {
-	cmdFleet.AddCommand(cmdListUnitFiles)
+	cmdCult.AddCommand(cmdListUnitFiles)
 
 	cmdListUnitFiles.Flags().BoolVar(&sharedFlags.Full, "full", false, "Do not ellipsize fields on output")
 	cmdListUnitFiles.Flags().BoolVar(&sharedFlags.NoLegend, "no-legend", false, "Do not print a legend (column headers)")

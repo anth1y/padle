@@ -28,7 +28,7 @@ var cmdVersion = &cobra.Command{
 }
 
 func init() {
-	cmdFleet.AddCommand(cmdVersion)
+	cmdCult.AddCommand(cmdVersion)
 }
 
 func runVersion(cCmd *cobra.Command, args []string) (exit int) {

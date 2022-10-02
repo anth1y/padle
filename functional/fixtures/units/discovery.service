@@ -7,5 +7,5 @@ ExecStart=/bin/bash -c "while true; do echo discovery.service unit file; sleep 1
 [Install]
 WantedBy=hello.service
 
-[X-Fleet]
+[X-Cult]
 MachineOf=hello.service

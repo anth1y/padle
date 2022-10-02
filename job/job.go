@@ -178,14 +178,14 @@ func (u *Unit) RequiredTargetMetadata() map[string]pkg.Set {
 	return j.RequiredTargetMetadata()
 }
 
-// requirements returns all relevant options from the [X-Fleet] section of a unit file.
+// requirements returns all relevant options from the [X-Cult] section of a unit file.
 // Relevant options are identified with a `X-` prefix in the unit.
 // This prefix is stripped from relevant options before being returned.
 // Furthermore, specifier substitution (using unitPrintf) is performed on all requirements.
 func (j *Job) requirements() map[string][]string {
 	uni := unit.NewUnitNameInfo(j.Name)
 	requirements := make(map[string][]string)
-	for key, values := range j.Unit.Contents["X-Fleet"] {
+	for key, values := range j.Unit.Contents["X-Cult"] {
 		if _, ok := requirements[key]; !ok {
 			requirements[key] = make([]string, 0)
 		}
@@ -204,13 +204,13 @@ func (j *Job) requirements() map[string][]string {
 	return requirements
 }
 
-// ValidateRequirements ensures that all options in the [X-Fleet] section of
+// ValidateRequirements ensures that all options in the [X-Cult] section of
 // the job's associated unit file are known keys. If not, an error is
 // returned.
 func (j *Job) ValidateRequirements() error {
 	for key, _ := range j.requirements() {
 		if !validRequirements.Contains(key) {
-			return fmt.Errorf("unrecognized requirement in [X-Fleet] section: %q", key)
+			return fmt.Errorf("unrecognized requirement in [X-Cult] section: %q", key)
 		}
 	}
 	return nil

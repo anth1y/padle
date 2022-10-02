@@ -30,7 +30,7 @@ var cmdFDForward = &cobra.Command{
 }
 
 func init() {
-	cmdFleet.AddCommand(cmdFDForward)
+	cmdCult.AddCommand(cmdFDForward)
 }
 
 func runFDForward(cCmd *cobra.Command, args []string) (exit int) {

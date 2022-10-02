@@ -65,7 +65,7 @@ cultctl list-machines --full`,
 }
 
 func init() {
-	cmdFleet.AddCommand(cmdListMachines)
+	cmdCult.AddCommand(cmdListMachines)
 
 	cmdListMachines.Flags().BoolVar(&sharedFlags.Full, "full", false, "Do not ellipsize fields on output")
 	cmdListMachines.Flags().BoolVar(&sharedFlags.Full, "l", false, "Shorthand for --full")

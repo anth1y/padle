@@ -94,7 +94,7 @@ func NewRPCServer(reg registry.Registry, addr string) (*rpcserver, error) {
 	s.hasNonGRPCAgents = false
 	for _, state := range machineStates {
 		if !state.Capabilities.Has(machine.CapGRPC) {
-			log.Info("Fleet cluster has non gRPC agents!. Enabled unit state storage into etcd!")
+			log.Info("Cult cluster has non gRPC agents!. Enabled unit state storage into etcd!")
 			s.hasNonGRPCAgents = true
 			break
 		}

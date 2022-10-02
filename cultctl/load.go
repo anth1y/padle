@@ -39,7 +39,7 @@ units are always non-blocking.`,
 }
 
 func init() {
-	cmdFleet.AddCommand(cmdLoad)
+	cmdCult.AddCommand(cmdLoad)
 
 	cmdLoad.Flags().BoolVar(&sharedFlags.Sign, "sign", false, "DEPRECATED - this option cannot be used")
 	cmdLoad.Flags().IntVar(&sharedFlags.BlockAttempts, "block-attempts", 0, "Wait until the jobs are loaded, performing up to N attempts before giving up. A value of 0 indicates no limit. Does not apply to global units.")

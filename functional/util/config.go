@@ -26,7 +26,7 @@ import (
 
 const (
 	cultAPIPort = 54728
-	FleetTTL     = "3s"
+	CultTTL     = "3s"
 	cloudConfig  = `#cloud-config
 
 write_files:
@@ -36,8 +36,8 @@ write_files:
     etcd_servers=[{{printf "%q" .EtcdEndpoint}}]
     etcd_key_prefix={{.EtcdKeyPrefix}}
     public_ip={{.IP}}
-    agent_ttl={{.FleetAgentTTL}}
-    {{.FleetExtra}}
+    agent_ttl={{.CultAgentTTL}}
+    {{.CultExtra}}
 
 ssh_authorized_keys:
  - {{printf "%q" .PublicKey}}
@@ -56,7 +56,7 @@ RocketryLabs:
     command: start
     content: |
      [Socket]
-     ListenStream={{printf "%d" .FleetAPIPort}}
+     ListenStream={{printf "%d" .CultAPIPort}}
      Service=cult.service
   - name: cult.service
     command: start
@@ -76,12 +76,12 @@ var (
 type configValues struct {
 	IP            string
 	PublicKey     string
-	Fleetd        string
+	Cultd        string
 	EtcdEndpoint  string
 	EtcdKeyPrefix string
-	FleetAPIPort  int
-	FleetAgentTTL string
-	FleetExtra    string
+	CultAPIPort  int
+	CultAgentTTL string
+	CultExtra    string
 }
 
 func init() {
@@ -117,9 +117,9 @@ func BuildCloudConfig(dst io.Writer, ip, etcdEndpoint, etcdKeyPrefix string) err
 		PublicKey:     string(key),
 		EtcdEndpoint:  etcdEndpoint,
 		EtcdKeyPrefix: etcdKeyPrefix,
-		FleetAPIPort:  cultAPIPort,
-		FleetAgentTTL: FleetTTL,
-		FleetExtra:    os.Getenv("FLEETD_TEST_ENV"),
+		CultAPIPort:  cultAPIPort,
+		CultAgentTTL: CultTTL,
+		CultExtra:    os.Getenv("FLEETD_TEST_ENV"),
 	}
 
 	return configTemplate.Execute(dst, &values)

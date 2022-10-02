@@ -43,13 +43,13 @@ func TestInstallUnit(t *testing.T) {
 	}
 
 	// Load unit files
-	stdout, stderr, err := cluster.Fleetctl(m0, "load", "fixtures/units/hello.service", "fixtures/units/discovery.service")
+	stdout, stderr, err := cluster.Cultctl(m0, "load", "fixtures/units/hello.service", "fixtures/units/discovery.service")
 	if err != nil {
 		t.Fatalf("Failed loading unit files: \nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
 
 	checkState := func(match string) bool {
-		stdout, _, err := cluster.Fleetctl(m0, "--strict-host-key-checking=false", "ssh", "discovery.service", "systemctl show --property=ActiveState discovery.service")
+		stdout, _, err := cluster.Cultctl(m0, "--strict-host-key-checking=false", "ssh", "discovery.service", "systemctl show --property=ActiveState discovery.service")
 		if err != nil {
 			t.Logf("Failed getting info using remote systemctl: %v", err)
 		}
@@ -64,7 +64,7 @@ func TestInstallUnit(t *testing.T) {
 	}
 
 	// Start hello.service unit
-	stdout, stderr, err = cluster.Fleetctl(m0, "start", "fixtures/units/hello.service")
+	stdout, stderr, err = cluster.Cultctl(m0, "start", "fixtures/units/hello.service")
 	if err != nil {
 		t.Fatalf("Failed starting unit: \nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
@@ -76,7 +76,7 @@ func TestInstallUnit(t *testing.T) {
 	}
 
 	// Stop hello.service unit
-	stdout, stderr, err = cluster.Fleetctl(m0, "stop", "fixtures/units/hello.service")
+	stdout, stderr, err = cluster.Cultctl(m0, "stop", "fixtures/units/hello.service")
 	if err != nil {
 		t.Fatalf("Failed stopping unit: \nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
