@@ -17,8 +17,7 @@ package engine
 import (
 	"errors"
 	"time"
-
-	etcdErr "github.com/etcd-io/etcd/error"
+         etcdErr "go.etcd.io/etcd/server/v3/etcdserver/api/v2error"
 
 	"github.com/RocketryLabs/cult/log"
 	"github.com/RocketryLabs/cult/machine"
