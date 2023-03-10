@@ -36,7 +36,7 @@ import (
 
 	context "golang.org/x/net/context"
 	ctxhttp "golang.org/x/net/context/ctxhttp"
-	gensupport "google.golang.org/api/gensupport"
+	gensupport "github.com/RocketryLabs/cult/gensupport"
 	googleapi "google.golang.org/api/googleapi"
 )
 

@@ -17,7 +17,7 @@ package registry
 import (
 	"path"
 
-	etcd "go.etcd.io/etcd/client/v3"
+	etcd "go.etcd.io/etcd/client/v2"
 )
 
 const DefaultKeyPrefix = "/_RocketryLabs.com/cult/"
