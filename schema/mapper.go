@@ -15,7 +15,7 @@
 package schema
 
 import (
-	gsunit "github.com/coreos/go-systemd/unit"
+	gsunit "github.com/coreos/go-systemd/v22/unit"
 
 	"github.com/RocketryLabs/cult/job"
 	"github.com/RocketryLabs/cult/machine"

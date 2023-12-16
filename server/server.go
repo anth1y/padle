@@ -23,7 +23,7 @@ import (
 	"time"
 
 	etcd "go.etcd.io/etcd/client/v3"
-	"github.com/coreos/go-systemd/activation"
+	"github.com/coreos/go-systemd/v22/activation"
 
 	"github.com/RocketryLabs/cult/agent"
 	"github.com/RocketryLabs/cult/api"
