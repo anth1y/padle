@@ -15,7 +15,7 @@
 package rpc
 
 import (
-	sdunit "github.com/coreos/go-systemd/unit"
+	sdunit "github.com/coreos/go-systemd/v22/unit"
 
 	"github.com/RocketryLabs/cult/job"
 	pb "github.com/RocketryLabs/cult/protobuf"

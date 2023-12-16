@@ -21,7 +21,7 @@ import (
 	"path"
 	"sync"
 
-	"github.com/coreos/go-systemd/dbus"
+	"github.com/coreos/go-systemd/v22/dbus"
 
 	"github.com/RocketryLabs/cult/log"
 	"github.com/RocketryLabs/cult/pkg"
