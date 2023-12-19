@@ -149,7 +149,7 @@ func New(cfg config.Config, listeners []net.Listener) (*Server, error) {
 	}
 
 	if len(listeners) == 0 {
-		listeners, err = activation.Listeners(false)
+		listeners, err = activation.Listeners()
 		if err != nil {
 			return nil, err
 		}
