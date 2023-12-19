@@ -39,7 +39,7 @@ type RPCRegistry struct {
 	mu             *sync.Mutex
 	registryClient pb.RegistryClient
 	registryConn   *grpc.ClientConn
-	balancer       *simpleBalancer
+	// balancer       *simpleBalancer
 }
 
 func NewRPCRegistry(dialer func(string, time.Duration) (net.Conn, error)) *RPCRegistry {
@@ -62,10 +62,13 @@ func (r *RPCRegistry) Connect() {
 	// We want the connection operation to block and constantly reconnect using grpc backoff
 	log.Info("Starting gRPC connection to cult-engine...")
 	ep_engines := []string{":cult-engine:"}
-	r.balancer = newSimpleBalancer(ep_engines)
+	// TODO: consider adding back in a balancer in the future.
+	// r.balancer = newSimpleBalancer(ep_engines)
+	// resolver.Register()
+	// balancer.Register()
 	connection, err := grpc.Dial(ep_engines[0],
 		grpc.WithTimeout(12*time.Second), grpc.WithInsecure(),
-		grpc.WithDialer(r.dialer), grpc.WithBlock(), grpc.WithBalancer(r.balancer))
+		grpc.WithDialer(r.dialer), grpc.WithBlock())
 	if err != nil {
 		log.Fatalf("Unable to dial to registry: %s", err)
 	}
@@ -81,12 +84,13 @@ func (r *RPCRegistry) Close() {
 func (r *RPCRegistry) IsRegistryReady() bool {
 	if r.registryConn != nil {
 		hasConn := false
-		if r.balancer != nil {
-			select {
-			case <-r.balancer.readyc:
-				hasConn = true
-			}
-		}
+		// if r.balancer != nil {
+		// 	select {
+		// 	case <-r.balancer.readyc:
+		// 		// we would hit this point if balancer.readyc was closed (as it is when we call "Up()")
+		// 		hasConn = true
+		// 	}
+		// }
 
 		status, err := r.Status()
 		if err != nil {
