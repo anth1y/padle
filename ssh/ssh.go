@@ -24,7 +24,7 @@ import (
 
 	gossh "golang.org/x/crypto/ssh"
 	gosshagent "golang.org/x/crypto/ssh/agent"
-	"golang.org/x/crypto/ssh/terminal"
+	"golang.org/x/term"
 )
 
 type SSHForwardingClient struct {
@@ -81,22 +81,22 @@ func makeSession(client *SSHForwardingClient) (session *gossh.Session, finalize 
 	}
 
 	fd := int(os.Stdin.Fd())
-	if terminal.IsTerminal(fd) {
+	if term.IsTerminal(fd) {
 
 		var termWidth, termHeight int
-		var oldState *terminal.State
+		var oldState *term.State
 
-		oldState, err = terminal.MakeRaw(fd)
+		oldState, err = term.MakeRaw(fd)
 		if err != nil {
 			return
 		}
 
 		finalize = func() {
 			session.Close()
-			terminal.Restore(fd, oldState)
+			term.Restore(fd, oldState)
 		}
 
-		termWidth, termHeight, err = terminal.GetSize(fd)
+		termWidth, termHeight, err = term.GetSize(fd)
 
 		if err != nil {
 			return
