@@ -20,7 +20,7 @@ import (
 	"syscall"
 	"testing"
 
-	etcd "go.etcd.io/etcd/client/v3"
+	etcd "go.etcd.io/etcd/client/v2"
 	"golang.org/x/net/context"
 
 	"github.com/RocketryLabs/cult/job"
