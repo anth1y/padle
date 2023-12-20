@@ -1,6 +1,6 @@
 #!/bin/bash -exT
 
-BASEPATH=$(cd "$(dirname "$0")/.." && pwd)
+BASEPATH=$(cd "$(dirname $(readlink -f ${BASH_SOURCE[0]}))/.." && pwd)
 
 ORG_PATH="github.com/RocketryLabs"
 REPO_PATH="${ORG_PATH}/cult"

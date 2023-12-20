@@ -34,7 +34,7 @@ import (
 	"github.com/spf13/cobra"
 	"github.com/spf13/pflag"
 
-	etcd "go.etcd.io/etcd/client/v3"
+	etcd "go.etcd.io/etcd/client/v2"
 
 	"github.com/RocketryLabs/cult/api"
 	"github.com/RocketryLabs/cult/client"
@@ -772,6 +772,7 @@ func checkUnitCreation(cCmd *cobra.Command, arg string) (int, error) {
 //  2. a unit file by that name existing on disk
 //  3. a corresponding unit template (if applicable) existing in the Registry
 //  4. a corresponding unit template (if applicable) existing on disk
+//
 // Any error encountered during these steps is returned immediately (i.e.
 // subsequent Jobs are not acted on). An error is also returned if none of the
 // above conditions match a given Job.

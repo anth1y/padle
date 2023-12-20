@@ -175,7 +175,8 @@ func desiredAgentState(a *Agent, reg registry.Registry) (*AgentState, error) {
 
 // calculateTasksForUnits compares the desired and current state of an Agent.
 // The generated tasks represent what, in order, should be done to make the
-//  desired state match the current state.
+//
+//	desired state match the current state.
 func (ar *AgentReconciler) calculateTasksForUnits(dState *AgentState, cState unitStates) []task {
 	jobs := pkg.NewUnsafeSet()
 	for cName := range cState {
@@ -333,7 +334,7 @@ func (ar *AgentReconciler) calculateTasksForUnit(dState *AgentState, cState unit
 }
 
 func (ar *AgentReconciler) launchTasks(tasks []task, a *Agent) {
-	log.Debugf("AgentReconciler attempting tasks %s", tasks)
+	log.Debugf("AgentReconciler attempting tasks %v", tasks)
 	results := ar.tManager.Do(tasks, a)
 	for _, res := range results {
 		unitName := "N/A"

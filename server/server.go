@@ -22,8 +22,8 @@ import (
 	"sync"
 	"time"
 
-	etcd "go.etcd.io/etcd/client/v3"
 	"github.com/coreos/go-systemd/v22/activation"
+	etcd "go.etcd.io/etcd/client/v2"
 
 	"github.com/RocketryLabs/cult/agent"
 	"github.com/RocketryLabs/cult/api"
@@ -149,7 +149,7 @@ func New(cfg config.Config, listeners []net.Listener) (*Server, error) {
 	}
 
 	if len(listeners) == 0 {
-		listeners, err = activation.Listeners(false)
+		listeners, err = activation.Listeners()
 		if err != nil {
 			return nil, err
 		}
@@ -164,17 +164,17 @@ func New(cfg config.Config, listeners []net.Listener) (*Server, error) {
 	eIval := time.Duration(cfg.EngineReconcileInterval*1000) * time.Millisecond
 
 	srv := Server{
-		agent:       a,
-		aReconciler: ar,
-		usGen:       gen,
-		usPub:       pub,
-		engine:      e,
-		mach:        mach,
-		hrt:         hrt,
-		mon:         mon,
-		api:         apiServer,
-		killc:       make(chan struct{}),
-		stopc:       nil,
+		agent:                   a,
+		aReconciler:             ar,
+		usGen:                   gen,
+		usPub:                   pub,
+		engine:                  e,
+		mach:                    mach,
+		hrt:                     hrt,
+		mon:                     mon,
+		api:                     apiServer,
+		killc:                   make(chan struct{}),
+		stopc:                   nil,
 		engineReconcileInterval: eIval,
 		disableEngine:           cfg.DisableEngine,
 		reconfigServer:          false,

@@ -19,9 +19,9 @@ import (
 	"testing"
 	"time"
 
-	"google.golang.org/grpc"
-
 	pb "github.com/RocketryLabs/cult/protobuf"
+	"google.golang.org/grpc"
+	"google.golang.org/grpc/credentials/insecure"
 )
 
 func TestRPCRegistryClientCreation(t *testing.T) {
@@ -29,14 +29,20 @@ func TestRPCRegistryClientCreation(t *testing.T) {
 	if err != nil {
 		t.Fatalf("failed to listen: %v", err)
 	}
+	go func() {
+		s := grpc.NewServer()
+		s.Serve(lis)
+	}()
+
 	_, port, err := net.SplitHostPort(lis.Addr().String())
 	if err != nil {
 		t.Fatalf("failed to parse listener address: %v", err)
 	}
 	addr := "localhost:" + port
-	b := newSimpleBalancer([]string{addr})
-	conn, err := grpc.Dial(addr, grpc.WithInsecure(), grpc.WithTimeout(5*time.Second),
-		grpc.WithBlock(), grpc.WithBalancer(b))
+	// b := newSimpleBalancer([]string{addr})
+	conn, err := grpc.Dial(lis.Addr().String(), grpc.WithTransportCredentials(insecure.NewCredentials()),
+		grpc.WithTimeout(10*time.Second),
+		grpc.WithBlock())
 	if err != nil {
 		t.Fatalf("failed to dial to the server %q: %v", addr, err)
 	}

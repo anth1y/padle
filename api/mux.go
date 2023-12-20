@@ -21,8 +21,7 @@ import (
 	"github.com/RocketryLabs/cult/log"
 	"github.com/RocketryLabs/cult/registry"
 	"github.com/RocketryLabs/cult/version"
-
-	"github.com/prometheus/client_golang/prometheus"
+	"github.com/prometheus/client_golang/prometheus/promhttp"
 )
 
 func NewServeMux(reg registry.Registry, tokenLimit int) http.Handler {
@@ -39,7 +38,7 @@ func NewServeMux(reg registry.Registry, tokenLimit int) http.Handler {
 	}
 
 	sm.HandleFunc("/", baseHandler)
-	sm.Handle("/metrics", prometheus.Handler())
+	sm.Handle("/metrics", promhttp.Handler())
 
 	hdlr := http.Handler(sm)
 	hdlr = &loggingMiddleware{hdlr}

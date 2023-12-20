@@ -19,7 +19,7 @@ import (
 	"testing"
 	"time"
 
-	etcd "go.etcd.io/etcd/client/v3"
+	etcd "go.etcd.io/etcd/client/v2"
 )
 
 func TestSerializeLeaseMetadata(t *testing.T) {
