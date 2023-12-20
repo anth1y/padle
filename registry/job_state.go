@@ -26,10 +26,10 @@ import (
 
 // determineJobState decides what the State field of a Job object should
 // be, based on three parameters:
-//  - heartbeat should be the machine ID that is known to have recently
-//    heartbeaten (see UnitHeartbeat) the Unit.
-//  - tgt should be the machine ID to which the Job is currently scheduled
-//  - us should be the most recent UnitState
+//   - heartbeat should be the machine ID that is known to have recently
+//     heartbeaten (see UnitHeartbeat) the Unit.
+//   - tgt should be the machine ID to which the Job is currently scheduled
+//   - us should be the most recent UnitState
 func determineJobState(heartbeat, tgt string, us *unit.UnitState) (state job.JobState) {
 	state = job.JobStateInactive
 

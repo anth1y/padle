@@ -21,8 +21,9 @@ import (
 	etcd "go.etcd.io/etcd/client/v2"
 	"golang.org/x/net/context"
 
-	"github.com/RocketryLabs/cult/machine"
 	"path"
+
+	"github.com/RocketryLabs/cult/machine"
 )
 
 const (
@@ -147,10 +148,10 @@ func (r *EtcdRegistry) RemoveMachineState(machID string) error {
 // mergeMetadata merges the machine-set metadata with the dynamic metadata to better facilitate
 // machines leaving and rejoining a cluster.
 // Merging metadata uses the following rules:
-// - Any keys that are only in one collection are added as-is
-// - Any keys that exist in both, the dynamic value takes precence
-// - Any keys that have a zero-value string in the dynamic metadata are considered deleted
-//   and are not included in the final collection
+//   - Any keys that are only in one collection are added as-is
+//   - Any keys that exist in both, the dynamic value takes precence
+//   - Any keys that have a zero-value string in the dynamic metadata are considered deleted
+//     and are not included in the final collection
 func mergeMetadata(machineMetadata, dynamicMetadata map[string]string) map[string]string {
 	if dynamicMetadata == nil {
 		return machineMetadata
