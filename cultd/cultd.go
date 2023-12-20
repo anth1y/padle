@@ -36,7 +36,7 @@ import (
 
 const (
 	DefaultConfigFile = "/etc/cult/cult.conf"
-	CultdDescription = "cultd is the server component of cult, a simple orchestration system for scheduling systemd units in a cluster."
+	CultdDescription  = "cultd is the server component of cult, a simple orchestration system for scheduling systemd units in a cluster."
 )
 
 func Main() {

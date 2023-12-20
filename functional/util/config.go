@@ -27,7 +27,7 @@ import (
 const (
 	cultAPIPort = 54728
 	CultTTL     = "3s"
-	cloudConfig  = `#cloud-config
+	cloudConfig = `#cloud-config
 
 write_files:
  - path: /opt/cult/cult.conf
@@ -68,7 +68,7 @@ RocketryLabs:
 )
 
 var (
-	cultdBinPath  string
+	cultdBinPath   string
 	publicKeyPath  string
 	configTemplate *template.Template
 )
@@ -76,12 +76,12 @@ var (
 type configValues struct {
 	IP            string
 	PublicKey     string
-	Cultd        string
+	Cultd         string
 	EtcdEndpoint  string
 	EtcdKeyPrefix string
-	CultAPIPort  int
-	CultAgentTTL string
-	CultExtra    string
+	CultAPIPort   int
+	CultAgentTTL  string
+	CultExtra     string
 }
 
 func init() {
@@ -117,9 +117,9 @@ func BuildCloudConfig(dst io.Writer, ip, etcdEndpoint, etcdKeyPrefix string) err
 		PublicKey:     string(key),
 		EtcdEndpoint:  etcdEndpoint,
 		EtcdKeyPrefix: etcdKeyPrefix,
-		CultAPIPort:  cultAPIPort,
-		CultAgentTTL: CultTTL,
-		CultExtra:    os.Getenv("FLEETD_TEST_ENV"),
+		CultAPIPort:   cultAPIPort,
+		CultAgentTTL:  CultTTL,
+		CultExtra:     os.Getenv("FLEETD_TEST_ENV"),
 	}
 
 	return configTemplate.Execute(dst, &values)
