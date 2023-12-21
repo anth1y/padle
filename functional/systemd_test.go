@@ -1,4 +1,4 @@
-// Copyright 2014-21 The cult Authors
+// Copyright 2014-21 The flock Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -23,13 +23,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/RocketryLabs/cult/job"
-	"github.com/RocketryLabs/cult/systemd"
-	"github.com/RocketryLabs/cult/unit"
+	"github.com/RocketryLabs/flock/job"
+	"github.com/RocketryLabs/flock/systemd"
+	"github.com/RocketryLabs/flock/unit"
 )
 
 func TestSystemdUnitFlow(t *testing.T) {
-	uDir, err := ioutil.TempDir("", "cult-")
+	uDir, err := ioutil.TempDir("", "flock-")
 	if err != nil {
 		t.Fatalf("Failed creating tempdir: %v", err)
 	}
@@ -52,7 +52,7 @@ func TestSystemdUnitFlow(t *testing.T) {
 	contents := `[Service]
 ExecStart=/usr/bin/sleep 3000
 `
-	name := fmt.Sprintf("cult-unit-%d.service", rand.Int63())
+	name := fmt.Sprintf("flock-unit-%d.service", rand.Int63())
 	uf, err := unit.NewUnitFile(contents)
 	if err != nil {
 		t.Fatalf("Invalid unit file: %v", err)

@@ -2,4 +2,4 @@
 
 BASEPATH=$(cd "$(dirname "$0")/.." && pwd)
 
-docker run --rm -v "$BASEPATH":/opt/cult -u $(id -u):$(id -g) golang:1.17 /bin/bash -c "cd /opt/cult && ./scripts/build"
+docker run --rm -v "$BASEPATH":/opt/flock -u $(id -u):$(id -g) golang:1.17 /bin/bash -c "cd /opt/flock && ./scripts/build"

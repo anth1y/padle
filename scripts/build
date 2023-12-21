@@ -3,7 +3,7 @@
 BASEPATH=$(cd "$(dirname $(readlink -f ${BASH_SOURCE[0]}))/.." && pwd)
 
 ORG_PATH="github.com/RocketryLabs"
-REPO_PATH="${ORG_PATH}/cult"
+REPO_PATH="${ORG_PATH}/flock"
 
 if [ ! $(command -v go 2>/dev/null) ]; then
   echo "build: failed to locate Go binaries."
@@ -16,11 +16,11 @@ if [ ! -h gopath/src/${REPO_PATH} ]; then
 fi
 
 if [ ${GOOS} = "linux" ]; then
-  echo "Building cultd..."
-  CGO_ENABLED=0 go build -o bin/cultd -a -installsuffix netgo -ldflags "${GLDFLAGS}" ${REPO_PATH}
+  echo "Building flockd..."
+  CGO_ENABLED=0 go build -o bin/flockd -a -installsuffix netgo -ldflags "${GLDFLAGS}" ${REPO_PATH}
 else
-  echo "Not on Linux - skipping cultd build"
+  echo "Not on Linux - skipping flockd build"
 fi
 
-echo "Building cultctl..."
-CGO_ENABLED=0 go build -o bin/cultctl -a -installsuffix netgo -ldflags "${GLDFLAGS}" ${REPO_PATH}/cultctl
+echo "Building flockctl..."
+CGO_ENABLED=0 go build -o bin/flockctl -a -installsuffix netgo -ldflags "${GLDFLAGS}" ${REPO_PATH}/flockctl

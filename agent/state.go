@@ -1,4 +1,4 @@
-// Copyright 2014-21 The cult Authors
+// Copyright 2014-21 The flock Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -18,9 +18,9 @@ import (
 	"fmt"
 	"path"
 
-	"github.com/RocketryLabs/cult/job"
-	"github.com/RocketryLabs/cult/log"
-	"github.com/RocketryLabs/cult/machine"
+	"github.com/RocketryLabs/flock/job"
+	"github.com/RocketryLabs/flock/log"
+	"github.com/RocketryLabs/flock/machine"
 )
 
 type AgentState struct {

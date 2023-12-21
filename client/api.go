@@ -1,4 +1,4 @@
-// Copyright 2014-21 The cult Authors
+// Copyright 2014-21 The flock Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -15,8 +15,8 @@
 package client
 
 import (
-	"github.com/RocketryLabs/cult/machine"
-	"github.com/RocketryLabs/cult/schema"
+	"github.com/RocketryLabs/flock/machine"
+	"github.com/RocketryLabs/flock/schema"
 )
 
 type API interface {

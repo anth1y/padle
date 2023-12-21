@@ -2,4 +2,4 @@ bin/
 coverage/
 gopath/
 *.swp
-cult.conf
+flock.conf

@@ -1,4 +1,4 @@
-// Copyright 2016 The cult Authors
+// Copyright 2016 The flock Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -23,7 +23,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/RocketryLabs/cult/functional/platform"
+	"github.com/RocketryLabs/flock/functional/platform"
 )
 
 // schemaMachines structures should match with those of
@@ -76,7 +76,7 @@ func TestMachinesList(t *testing.T) {
 	}
 
 	// Get a normal machine list, should return OK
-	resp, err := getHTTPResponse("GET", m.Endpoint()+"/cult/v1/machines", "")
+	resp, err := getHTTPResponse("GET", m.Endpoint()+"/flock/v1/machines", "")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -110,7 +110,7 @@ func TestMachinesListBadNextPageToken(t *testing.T) {
 	}
 
 	// Send an invalid GET request, should return failure
-	resp, err := getHTTPResponse("GET", m.Endpoint()+"/cult/v1/machines?nextPageToken=EwBMLg==", "")
+	resp, err := getHTTPResponse("GET", m.Endpoint()+"/flock/v1/machines?nextPageToken=EwBMLg==", "")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -181,7 +181,7 @@ func TestMachinesPatchAddModify(t *testing.T) {
 	}
 	reqBody := string(msreq)
 
-	respPatch, err := getHTTPResponse("PATCH", m0.Endpoint()+"/cult/v1/machines", reqBody)
+	respPatch, err := getHTTPResponse("PATCH", m0.Endpoint()+"/flock/v1/machines", reqBody)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -197,7 +197,7 @@ func TestMachinesPatchAddModify(t *testing.T) {
 	}
 
 	// Send a normal GET to get list to be compared to an expected list
-	respGet, err := getHTTPResponse("GET", m0.Endpoint()+"/cult/v1/machines", "")
+	respGet, err := getHTTPResponse("GET", m0.Endpoint()+"/flock/v1/machines", "")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -294,7 +294,7 @@ func TestMachinesPatchDelete(t *testing.T) {
 	}
 	reqBody := string(msreq)
 
-	respPatch, err := getHTTPResponse("PATCH", m0.Endpoint()+"/cult/v1/machines", reqBody)
+	respPatch, err := getHTTPResponse("PATCH", m0.Endpoint()+"/flock/v1/machines", reqBody)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -310,7 +310,7 @@ func TestMachinesPatchDelete(t *testing.T) {
 	}
 
 	// Send a normal GET to get list to be compared to an expected list
-	respGet, err := getHTTPResponse("GET", m0.Endpoint()+"/cult/v1/machines", "")
+	respGet, err := getHTTPResponse("GET", m0.Endpoint()+"/flock/v1/machines", "")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -382,7 +382,7 @@ func TestMachinesPatchBad(t *testing.T) {
 		t.Fatalf("unexpected error marshalling: %#v", err)
 	}
 
-	respPatch0, err := getHTTPResponse("PATCH", m0.Endpoint()+"/cult/v1/machines", string(msreq))
+	respPatch0, err := getHTTPResponse("PATCH", m0.Endpoint()+"/flock/v1/machines", string(msreq))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -408,7 +408,7 @@ func TestMachinesPatchBad(t *testing.T) {
 		t.Fatalf("unexpected error marshalling: %#v", err)
 	}
 
-	respPatch1, err := getHTTPResponse("PATCH", m0.Endpoint()+"/cult/v1/machines", string(msreq))
+	respPatch1, err := getHTTPResponse("PATCH", m0.Endpoint()+"/flock/v1/machines", string(msreq))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -434,7 +434,7 @@ func TestMachinesPatchBad(t *testing.T) {
 		t.Fatalf("unexpected error marshalling: %#v", err)
 	}
 
-	respPatch2, err := getHTTPResponse("PATCH", m0.Endpoint()+"/cult/v1/machines", string(msreq))
+	respPatch2, err := getHTTPResponse("PATCH", m0.Endpoint()+"/flock/v1/machines", string(msreq))
 	if err != nil {
 		t.Fatal(err)
 	}

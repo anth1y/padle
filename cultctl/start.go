@@ -1,4 +1,4 @@
-// Copyright 2014-21 The cult Authors
+// Copyright 2014-21 The flock Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -19,7 +19,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/RocketryLabs/cult/job"
+	"github.com/RocketryLabs/flock/job"
 )
 
 var cmdStart = &cobra.Command{
@@ -30,19 +30,19 @@ for units in the current working directory or matching names of previously
 submitted units.
 
 For units which are not global, start operations are performed synchronously,
-which means cultctl will block until it detects that the unit(s) have
+which means flockctl will block until it detects that the unit(s) have
 transitioned to a started state. This behaviour can be configured with the
 respective --block-attempts and --no-block options. Start operations on global
 units are always non-blocking.
 
 Start a single unit:
-cultctl start foo.service
+flockctl start foo.service
 
 Start an entire directory of units with glob matching:
-cultctl start myservice/*
+flockctl start myservice/*
 
 You may filter suitable hosts based on metadata provided by the machine.
-Machine metadata is located in the cult configuration file.`,
+Machine metadata is located in the flock configuration file.`,
 	Run: runWrapper(runStartUnit),
 }
 

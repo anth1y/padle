@@ -1,4 +1,4 @@
-// Copyright 2014-21 The cult Authors
+// Copyright 2014-21 The flock Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -24,8 +24,8 @@ import (
 	etcd "go.etcd.io/etcd/client/v2"
 	"golang.org/x/net/context"
 
-	"github.com/RocketryLabs/cult/machine"
-	"github.com/RocketryLabs/cult/unit"
+	"github.com/RocketryLabs/flock/machine"
+	"github.com/RocketryLabs/flock/unit"
 )
 
 type action struct {
@@ -81,15 +81,15 @@ func (t *testEtcdKeysAPI) next() (r *etcd.Response, e error) {
 }
 
 func TestUnitStatePaths(t *testing.T) {
-	r := &EtcdRegistry{kAPI: nil, keyPrefix: "/cult/"}
+	r := &EtcdRegistry{kAPI: nil, keyPrefix: "/flock/"}
 	j := "foo.service"
-	want := "/cult/state/foo.service"
+	want := "/flock/state/foo.service"
 	got := r.legacyUnitStatePath(j)
 	if got != want {
 		t.Errorf("bad unit state path: got %v, want %v", got, want)
 	}
 	m := "abcdefghij"
-	want = "/cult/states/foo.service/abcdefghij"
+	want = "/flock/states/foo.service/abcdefghij"
 	got = r.unitStatePath(m, j)
 	if got != want {
 		t.Errorf("bad unit state path: got %v, want %v", got, want)
@@ -98,7 +98,7 @@ func TestUnitStatePaths(t *testing.T) {
 
 func TestSaveUnitState(t *testing.T) {
 	e := &testEtcdKeysAPI{}
-	r := &EtcdRegistry{kAPI: e, keyPrefix: "/cult/"}
+	r := &EtcdRegistry{kAPI: e, keyPrefix: "/flock/"}
 	j := "foo.service"
 	mID := "mymachine"
 	us := unit.NewUnitState("abc", "def", "ghi", mID)
@@ -123,8 +123,8 @@ func TestSaveUnitState(t *testing.T) {
 	r.SaveUnitState(j, us, time.Second)
 
 	json := `{"loadState":"abc","activeState":"def","subState":"ghi","machineState":{"ID":"mymachine","PublicIP":"","Metadata":null,"Capabilities":null,"Version":""},"unitHash":"quickbrownfox"}`
-	p1 := "/cult/state/foo.service"
-	p2 := "/cult/states/foo.service/mymachine"
+	p1 := "/flock/state/foo.service"
+	p2 := "/flock/states/foo.service/mymachine"
 	want := []action{
 		action{key: p1, val: json},
 		action{key: p2, val: json},
@@ -143,15 +143,15 @@ func TestSaveUnitState(t *testing.T) {
 
 func TestRemoveUnitState(t *testing.T) {
 	e := &testEtcdKeysAPI{}
-	r := &EtcdRegistry{kAPI: e, keyPrefix: "/cult/"}
+	r := &EtcdRegistry{kAPI: e, keyPrefix: "/flock/"}
 	j := "foo.service"
 	err := r.RemoveUnitState(j)
 	if err != nil {
 		t.Errorf("unexpected error from RemoveUnitState: %v", err)
 	}
 	want := []action{
-		action{key: "/cult/state/foo.service", rec: false},
-		action{key: "/cult/states/foo.service", rec: true},
+		action{key: "/flock/state/foo.service", rec: false},
+		action{key: "/flock/states/foo.service", rec: true},
 	}
 	got := e.deletes
 	if !reflect.DeepEqual(got, want) {
@@ -176,7 +176,7 @@ func TestRemoveUnitState(t *testing.T) {
 		{[]error{nil, errors.New("ur registry don't work")}, true},
 	} {
 		e = &testEtcdKeysAPI{err: tt.errs}
-		r = &EtcdRegistry{kAPI: e, keyPrefix: "/cult"}
+		r = &EtcdRegistry{kAPI: e, keyPrefix: "/flock"}
 		err = r.RemoveUnitState("foo.service")
 		if (err != nil) != tt.fail {
 			t.Errorf("case %d: unexpected error state calling UnitStates(): got %v, want %v", i, err, tt.fail)
@@ -369,7 +369,7 @@ func TestGetUnitState(t *testing.T) {
 			res: []*etcd.Response{tt.res},
 			err: []error{tt.err},
 		}
-		r := &EtcdRegistry{kAPI: e, keyPrefix: "/cult/"}
+		r := &EtcdRegistry{kAPI: e, keyPrefix: "/flock/"}
 		j := "foo.service"
 		us, err := r.getUnitState(j, "XXX")
 		if tt.wantErr != (err != nil) {
@@ -378,7 +378,7 @@ func TestGetUnitState(t *testing.T) {
 		}
 
 		want := []action{
-			action{key: "/cult/states/foo.service/XXX", rec: false},
+			action{key: "/flock/states/foo.service/XXX", rec: false},
 		}
 		got := e.gets
 		if !reflect.DeepEqual(got, want) {
@@ -417,24 +417,24 @@ func TestUnitStates(t *testing.T) {
 	}
 	// Multiple new unit states reported for the same unit
 	foo := &etcd.Node{
-		Key: "/cult/states/foo",
+		Key: "/flock/states/foo",
 		Nodes: []*etcd.Node{
 			&etcd.Node{
-				Key:   "/cult/states/foo/mID1",
+				Key:   "/flock/states/foo/mID1",
 				Value: usToJson(t, &fus1),
 			},
 			&etcd.Node{
-				Key:   "/cult/states/foo/mID2",
+				Key:   "/flock/states/foo/mID2",
 				Value: usToJson(t, &fus2),
 			},
 		},
 	}
 	// Bogus new unit state which we won't expect to see in results
 	bar := &etcd.Node{
-		Key: "/cult/states/bar",
+		Key: "/flock/states/bar",
 		Nodes: []*etcd.Node{
 			&etcd.Node{
-				Key:   "/cult/states/bar/asdf",
+				Key:   "/flock/states/bar/asdf",
 				Value: `total garbage`,
 			},
 		},
@@ -442,14 +442,14 @@ func TestUnitStates(t *testing.T) {
 	// Response from crawling the new "states" namespace
 	res2 := &etcd.Response{
 		Node: &etcd.Node{
-			Key:   "/cult/states",
+			Key:   "/flock/states",
 			Nodes: []*etcd.Node{foo, bar},
 		},
 	}
 	e := &testEtcdKeysAPI{
 		res: []*etcd.Response{res2},
 	}
-	r := &EtcdRegistry{kAPI: e, keyPrefix: "/cult/"}
+	r := &EtcdRegistry{kAPI: e, keyPrefix: "/flock/"}
 
 	got, err := r.UnitStates()
 	if err != nil {
@@ -484,7 +484,7 @@ func TestUnitStates(t *testing.T) {
 		{[]error{errors.New("ur registry don't work")}, true},
 	} {
 		e = &testEtcdKeysAPI{err: tt.errs}
-		r = &EtcdRegistry{kAPI: e, keyPrefix: "/cult"}
+		r = &EtcdRegistry{kAPI: e, keyPrefix: "/flock"}
 		got, err = r.UnitStates()
 		if (err != nil) != tt.fail {
 			t.Errorf("case %d: unexpected error state calling UnitStates(): got %v, want %v", i, err, tt.fail)
@@ -506,20 +506,20 @@ func TestUnitState(t *testing.T) {
 	}
 	// Multiple new unit states reported for the same unit
 	foo := &etcd.Node{
-		Key: "/cult/states/foo",
+		Key: "/flock/states/foo",
 		Nodes: []*etcd.Node{
 			&etcd.Node{
-				Key:   "/cult/states/foo/mID1",
+				Key:   "/flock/states/foo/mID1",
 				Value: usToJson(t, &fus1),
 			},
 		},
 	}
 	// Bogus new unit state which we won't expect to see in results
 	bar := &etcd.Node{
-		Key: "/cult/states/bar",
+		Key: "/flock/states/bar",
 		Nodes: []*etcd.Node{
 			&etcd.Node{
-				Key:   "/cult/states/bar/asdf",
+				Key:   "/flock/states/bar/asdf",
 				Value: `total garbage`,
 			},
 		},
@@ -527,14 +527,14 @@ func TestUnitState(t *testing.T) {
 	// Response from crawling the new "states" namespace
 	res2 := &etcd.Response{
 		Node: &etcd.Node{
-			Key:   "/cult/states",
+			Key:   "/flock/states",
 			Nodes: []*etcd.Node{foo, bar},
 		},
 	}
 	e := &testEtcdKeysAPI{
 		res: []*etcd.Response{res2},
 	}
-	r := &EtcdRegistry{kAPI: e, keyPrefix: "/cult/"}
+	r := &EtcdRegistry{kAPI: e, keyPrefix: "/flock/"}
 
 	got, err := r.UnitState(fus1.UnitName)
 	if err != nil {
@@ -562,7 +562,7 @@ func TestUnitState(t *testing.T) {
 		{[]error{errors.New("ur registry don't work")}, true},
 	} {
 		e = &testEtcdKeysAPI{err: tt.errs}
-		r = &EtcdRegistry{kAPI: e, keyPrefix: "/cult"}
+		r = &EtcdRegistry{kAPI: e, keyPrefix: "/flock"}
 		got, err = r.UnitState(fus1.UnitName)
 		if (err != nil) != tt.fail {
 			t.Errorf("case %d: unexpected error state calling UnitState(%s): got %v, want %v",

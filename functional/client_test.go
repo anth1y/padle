@@ -1,4 +1,4 @@
-// Copyright 2014-21 The cult Authors
+// Copyright 2014-21 The flock Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -21,7 +21,7 @@ import (
 	"syscall"
 	"testing"
 
-	"github.com/RocketryLabs/cult/functional/platform"
+	"github.com/RocketryLabs/flock/functional/platform"
 )
 
 func TestKnownHostsVerification(t *testing.T) {
@@ -52,7 +52,7 @@ func TestKnownHostsVerification(t *testing.T) {
 	khFile := tmp.Name()
 
 	if stdout, stderr, err := cluster.CultctlWithInput(m0, "yes", "--strict-host-key-checking=true", fmt.Sprintf("--known-hosts-file=%s", khFile), "ssh", m1.ID(), "uptime"); err != nil {
-		t.Errorf("Unable to SSH into cult machine: \nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
+		t.Errorf("Unable to SSH into flock machine: \nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
 
 	m1, err = cluster.ReplaceMember(members[1])
@@ -67,7 +67,7 @@ func TestKnownHostsVerification(t *testing.T) {
 
 	// SSH'ing to the cluster member should now fail with a host key mismatch
 	if stdout, stderr, err := cluster.Cultctl(m0, "--strict-host-key-checking=true", fmt.Sprintf("--known-hosts-file=%s", khFile), "ssh", m1.ID(), "uptime"); err == nil {
-		t.Errorf("Expected error while SSH'ing to cult machine\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
+		t.Errorf("Expected error while SSH'ing to flock machine\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
 
 	// Overwrite the known-hosts file to simulate removing the old host key
@@ -77,12 +77,12 @@ func TestKnownHostsVerification(t *testing.T) {
 
 	// And SSH should work again
 	if stdout, stderr, err := cluster.CultctlWithInput(m0, "yes", "--strict-host-key-checking=true", fmt.Sprintf("--known-hosts-file=%s", khFile), "ssh", m1.ID(), "uptime"); err != nil {
-		t.Errorf("Unable to SSH into cult machine: \nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
+		t.Errorf("Unable to SSH into flock machine: \nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
 
 }
 
-// TestCultctlWithEnv runs simply cultctl list-machines, but by setting an
+// TestCultctlWithEnv runs simply flockctl list-machines, but by setting an
 // environment variable FLEETCTL_ENDPOINT, instead of the cmdline option
 // '--endpoint'.
 func TestCultctlWithEnv(t *testing.T) {

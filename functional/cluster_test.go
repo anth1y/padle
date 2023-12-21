@@ -1,4 +1,4 @@
-// Copyright 2014-21 The cult Authors
+// Copyright 2014-21 The flock Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -18,8 +18,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/RocketryLabs/cult/functional/platform"
-	"github.com/RocketryLabs/cult/functional/util"
+	"github.com/RocketryLabs/flock/functional/platform"
+	"github.com/RocketryLabs/flock/functional/util"
 )
 
 // Ensure an existing unit migrates to an unoccupied machine
@@ -76,9 +76,9 @@ func TestDynamicClusterNewMemberUnitMigration(t *testing.T) {
 	unit := "conflict.1.service"
 	oldMach := states[unit].Machine
 	stdout, stderr, err = cluster.Cultctl(m0, "--strict-host-key-checking=false", "ssh", oldMach,
-		"sudo", "systemctl", "stop", "cult")
+		"sudo", "systemctl", "stop", "flock")
 	if err != nil {
-		t.Fatalf("Failed to stop cult service:\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
+		t.Fatalf("Failed to stop flock service:\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
 	var mN platform.Member
 	if m0.ID() == oldMach {
@@ -115,7 +115,7 @@ func TestDynamicClusterNewMemberUnitMigration(t *testing.T) {
 	}
 }
 
-// Simulate rebooting a single member of a cult cluster
+// Simulate rebooting a single member of a flock cluster
 func TestDynamicClusterMemberReboot(t *testing.T) {
 	cluster, err := platform.NewNspawnCluster("smoke")
 	if err != nil {

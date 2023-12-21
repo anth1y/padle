@@ -1,4 +1,4 @@
-// Copyright 2014-21 The cult Authors
+// Copyright 2014-21 The flock Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -23,9 +23,9 @@ import (
 
 	"github.com/coreos/go-systemd/v22/dbus"
 
-	"github.com/RocketryLabs/cult/log"
-	"github.com/RocketryLabs/cult/pkg"
-	"github.com/RocketryLabs/cult/unit"
+	"github.com/RocketryLabs/flock/log"
+	"github.com/RocketryLabs/flock/pkg"
+	"github.com/RocketryLabs/flock/unit"
 )
 
 type systemdUnitManager struct {
@@ -290,7 +290,7 @@ func (m *systemdUnitManager) removeUnit(name string) (err error) {
 	log.Infof("Removing systemd unit %s", name)
 
 	// both DisableUnitFiles() and ResetFailedUnit() must be followed by
-	// removing the unit file. Otherwise "systemctl stop cult" could end up
+	// removing the unit file. Otherwise "systemctl stop flock" could end up
 	// hanging forever.
 	var errf error
 	func(name string) {

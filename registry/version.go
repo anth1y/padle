@@ -1,4 +1,4 @@
-// Copyright 2014-21 The cult Authors
+// Copyright 2014-21 The flock Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -22,7 +22,7 @@ import (
 	"golang.org/x/net/context"
 )
 
-// LatestDaemonVersion attempts to retrieve the latest version of cultd
+// LatestDaemonVersion attempts to retrieve the latest version of flockd
 // that has been registered in the Registry. It returns the version if
 // it can be determined (or nil otherwise), and any error encountered.
 func (r *EtcdRegistry) LatestDaemonVersion() (*semver.Version, error) {

@@ -2,29 +2,29 @@
 
 **NOTE: The metrics feature is considered experimental. We may add/change/remove metrics without warning in future releases.**
 
-cult uses [Prometheus][prometheus] for metrics reporting in the server. The metrics can be used for real-time monitoring and debugging.
+flock uses [Prometheus][prometheus] for metrics reporting in the server. The metrics can be used for real-time monitoring and debugging.
 
 See the [etcd metrics.md][etcd-metrics] for more information about metrics used in etcd and Prometheus.
 
-The naming of metrics follows the suggested best practice of Prometheus.  A metric name has an cult prefix as its namespace and a subsystem prefix (for example engine and registry).
+The naming of metrics follows the suggested best practice of Prometheus.  A metric name has an flock prefix as its namespace and a subsystem prefix (for example engine and registry).
 
-To get metrics data you have to request data from cultd Unix domain socket:
+To get metrics data you have to request data from flockd Unix domain socket:
 
 ```sh
-curl --unix-socket /var/run/cult.sock http:/metrics
+curl --unix-socket /var/run/flock.sock http:/metrics
 ```
 
-If you've configured cultd to [listen TCP socket][tcp-api], please use this command:
+If you've configured flockd to [listen TCP socket][tcp-api], please use this command:
 
 ```sh
 curl http://127.0.0.1:49153/metrics
 ```
 
-cultd exposes the following metrics:
+flockd exposes the following metrics:
 
 | Name                                    | Description                                      | Type      |
 |-----------------------------------------|--------------------------------------------------|-----------|
-| engine_leader_start_time                | Timestamp when this cultd became leader         | Gauge     |
+| engine_leader_start_time                | Timestamp when this flockd became leader         | Gauge     |
 | engine_task_count_total                 | The total number of executed tasks               | Counter   |
 | engine_task_failure_count_total         | The total number of failed tasks                 | Counter   |
 | engine_reconcile_count_total            | The total number of reconcile rounds             | Counter   |

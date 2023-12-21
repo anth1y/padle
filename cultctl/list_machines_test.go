@@ -1,4 +1,4 @@
-// Copyright 2014-21 The cult Authors
+// Copyright 2014-21 The flock Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -17,8 +17,8 @@ package main
 import (
 	"testing"
 
-	"github.com/RocketryLabs/cult/machine"
-	"github.com/RocketryLabs/cult/registry"
+	"github.com/RocketryLabs/flock/machine"
+	"github.com/RocketryLabs/flock/registry"
 )
 
 func newTestRegistryForListMachines() registry.Registry {

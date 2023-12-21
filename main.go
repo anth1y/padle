@@ -1,4 +1,4 @@
-// Copyright 2016 The cult Authors
+// Copyright 2016 The flock Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -12,18 +12,17 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-// Package main is a simple wrapper of the real cult entrypoint package
-// (located at github.com/RocketryLabs/cult/cultd) to ensure that cult is still
-// "go getable"; e.g. `go get github.com/RocketryLabs/cult` works as expected and
-// builds a binary in $GOBIN/cultd
+// Package main is a simple wrapper of the real flock entrypoint package
+// (located at github.com/RocketryLabs/flock/flockd) to ensure that flock is still
+// "go getable"; e.g. `go get github.com/RocketryLabs/flock` works as expected and
+// builds a binary in $GOBIN/flockd
 //
 // This package should NOT be extended or modified in any way; to modify the
-// cultd binary, work in the `github.com/RocketryLabs/cult/cultd` package.
-//
+// flockd binary, work in the `github.com/RocketryLabs/flock/flockd` package.
 package main
 
-import "github.com/RocketryLabs/cult/cultd"
+import "github.com/RocketryLabs/flock/flockd"
 
 func main() {
-	cultd.Main()
+	flockd.Main()
 }

@@ -1,4 +1,4 @@
-// Copyright 2016 The cult Authors
+// Copyright 2016 The flock Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -19,8 +19,8 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/RocketryLabs/cult/job"
-	"github.com/RocketryLabs/cult/schema"
+	"github.com/RocketryLabs/flock/job"
+	"github.com/RocketryLabs/flock/schema"
 )
 
 func checkLoadUnitState(unit schema.Unit, loadRet int, errchan chan error) {

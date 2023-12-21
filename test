@@ -1,6 +1,6 @@
 #!/bin/bash -e
 #
-# Run all cult tests (not including functional)
+# Run all flock tests (not including functional)
 #   ./test
 #   ./test -v
 #
@@ -17,8 +17,8 @@ cd "$CDIR"
 
 source ./scripts/build
 
-TESTABLE="agent api config engine cultctl job machine pkg pkg/lease registry registry/rpc ssh systemd unit"
-FORMATTABLE="$TESTABLE client functional functional/platform heart server cultd"
+TESTABLE="agent api config engine flockctl job machine pkg pkg/lease registry registry/rpc ssh systemd unit"
+FORMATTABLE="$TESTABLE client functional functional/platform heart server flockd"
 
 # user has not provided PKG override
 if [ -z "$PKG" ]; then

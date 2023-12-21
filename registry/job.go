@@ -1,4 +1,4 @@
-// Copyright 2014-21 The cult Authors
+// Copyright 2014-21 The flock Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -23,16 +23,16 @@ import (
 	etcd "go.etcd.io/etcd/client/v2"
 	"golang.org/x/net/context"
 
-	"github.com/RocketryLabs/cult/job"
-	"github.com/RocketryLabs/cult/log"
-	"github.com/RocketryLabs/cult/unit"
+	"github.com/RocketryLabs/flock/job"
+	"github.com/RocketryLabs/flock/log"
+	"github.com/RocketryLabs/flock/unit"
 )
 
 const (
 	jobPrefix = "job"
 )
 
-// Schedule returns all ScheduledUnits known by cult, ordered by name
+// Schedule returns all ScheduledUnits known by flock, ordered by name
 func (r *EtcdRegistry) Schedule() ([]job.ScheduledUnit, error) {
 	key := r.prefixed(jobPrefix)
 	opts := &etcd.GetOptions{

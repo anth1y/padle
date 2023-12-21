@@ -1,4 +1,4 @@
-// Copyright 2016 The cult Authors
+// Copyright 2016 The flock Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -20,9 +20,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/RocketryLabs/cult/debug"
-	pb "github.com/RocketryLabs/cult/protobuf"
-	"github.com/RocketryLabs/cult/registry"
+	"github.com/RocketryLabs/flock/debug"
+	pb "github.com/RocketryLabs/flock/protobuf"
+	"github.com/RocketryLabs/flock/registry"
 )
 
 var DebugInmemoryRegistry bool = false
@@ -55,7 +55,7 @@ func newInmemoryRegistry() *inmemoryRegistry {
 
 func init() {
 	// register debug handler
-	debug.RegisterHTTPHandler("/cult/inmemory", http.HandlerFunc(dbgHandler))
+	debug.RegisterHTTPHandler("/flock/inmemory", http.HandlerFunc(dbgHandler))
 }
 
 var currentReg *inmemoryRegistry
