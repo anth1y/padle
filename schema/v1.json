@@ -1,22 +1,22 @@
 {
   "kind": "discovery#restDescription",
   "discoveryVersion": "v1",
-  "id": "cult:v1",
+  "id": "flock:v1",
   "name": "schema",
   "version": "v1",
-  "title": "cult API",
+  "title": "flock API",
   "description": "",
-  "documentationLink": "http://github.com/RocketryLabs/cult",
+  "documentationLink": "http://github.com/RocketryLabs/flock",
   "protocol": "rest",
   "icons": {
     "x16": "",
     "x32": ""
   },
   "labels": [],
-  "baseUrl": "$ENDPOINT/cult/v1/",
-  "basePath": "/cult/v1/",
+  "baseUrl": "$ENDPOINT/flock/v1/",
+  "basePath": "/flock/v1/",
   "rootUrl": "$ENDPOINT/",
-  "servicePath": "cult/v1/",
+  "servicePath": "flock/v1/",
   "batchPath": "batch",
   "parameters": {},
   "auth": {},
@@ -164,7 +164,7 @@
     "Machines": {
       "methods": {
         "List": {
-          "id": "cult.Machine.List",
+          "id": "flock.Machine.List",
           "description": "Retrieve a page of Machine objects.",
           "httpMethod": "GET",
           "path": "machines",
@@ -183,7 +183,7 @@
     "Units": {
       "methods": {
         "List": {
-          "id": "cult.Unit.List",
+          "id": "flock.Unit.List",
           "description": "Retrieve a page of Unit objects.",
           "httpMethod": "GET",
           "path": "units",
@@ -198,7 +198,7 @@
           }
         },
         "Get": {
-          "id": "cult.Unit.Get",
+          "id": "flock.Unit.Get",
           "description": "Retrieve a single Unit object.",
           "httpMethod": "GET",
           "path": "units/{unitName}",
@@ -217,7 +217,7 @@
           }
         },
         "Delete": {
-          "id": "cult.Unit.Delete",
+          "id": "flock.Unit.Delete",
           "description": "Delete the referenced Unit object.",
           "httpMethod": "DELETE",
           "path": "units/{unitName}",
@@ -233,7 +233,7 @@
           ]
         },
         "Set": {
-          "id": "cult.Unit.Set",
+          "id": "flock.Unit.Set",
           "description": "Create or update a Unit.",
           "httpMethod": "PUT",
           "path": "units/{unitName}",
@@ -256,7 +256,7 @@
     "UnitState": {
       "methods": {
         "Get": {
-          "id": "cult.UnitState.Get",
+          "id": "flock.UnitState.Get",
           "description": "Retrieve a page of a single UnitState object.",
           "httpMethod": "GET",
           "path": "state/{unitName}",
@@ -275,7 +275,7 @@
           }
         },
         "List": {
-          "id": "cult.UnitState.List",
+          "id": "flock.UnitState.List",
           "description": "Retrieve a page of UnitState objects.",
           "httpMethod": "GET",
           "path": "state",

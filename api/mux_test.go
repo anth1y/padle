@@ -1,4 +1,4 @@
-// Copyright 2014-21 The cult Authors
+// Copyright 2014-21 The flock Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -20,8 +20,8 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/RocketryLabs/cult/registry"
-	"github.com/RocketryLabs/cult/version"
+	"github.com/RocketryLabs/flock/registry"
+	"github.com/RocketryLabs/flock/version"
 )
 
 const testTokenLimit = 100
@@ -34,7 +34,7 @@ func TestDefaultHandlers(t *testing.T) {
 	}{
 		{"GET", "/", http.StatusMethodNotAllowed},
 		{"GET", "/v1-alpha", http.StatusMethodNotAllowed},
-		{"GET", "/cult/v1", http.StatusMethodNotAllowed},
+		{"GET", "/flock/v1", http.StatusMethodNotAllowed},
 		{"GET", "/bogus", http.StatusNotFound},
 	}
 
@@ -56,7 +56,7 @@ func TestDefaultHandlers(t *testing.T) {
 			t.Errorf("case %d: %v", i, err)
 		}
 
-		wantServer := fmt.Sprintf("cultd/%s", version.Version)
+		wantServer := fmt.Sprintf("flockd/%s", version.Version)
 		gotServer := rr.HeaderMap["Server"][0]
 		if wantServer != gotServer {
 			t.Errorf("case %d: received incorrect Server header: want=%s, got=%s", i, wantServer, gotServer)

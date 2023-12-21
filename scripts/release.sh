@@ -22,8 +22,8 @@ CULT_ROOT=$(dirname "${BASH_SOURCE}")/..
 # while it's under ./scripts/ since v0.1.0.
 
 pushd ${CULT_ROOT} >/dev/null
-	echo Building cult binaries...
+	echo Building flock binaries...
 	./scripts/build-binary ${VERSION}
 	echo Building container image...
-	BINARYDIR=release/cult-${VERSION}-linux-amd64 BUILDDIR=release ./scripts/build-container ${VERSION}
+	BINARYDIR=release/flock-${VERSION}-linux-amd64 BUILDDIR=release ./scripts/build-container ${VERSION}
 popd >/dev/null

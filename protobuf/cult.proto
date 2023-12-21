@@ -9,7 +9,7 @@ option (gogoproto.goproto_enum_prefix_all) = true;
 service Registry {
 // agents should request only the locally scheduled jobs
 	rpc GetScheduledUnits(UnitFilter) returns (ScheduledUnits);
-	// should _never_ be used? cultctl only ?
+	// should _never_ be used? flockctl only ?
 	rpc GetScheduledUnit(UnitName) returns (MaybeScheduledUnit);
 	// should _never_ be used ?
 	rpc GetUnit(UnitName) returns (MaybeUnit);
@@ -117,7 +117,7 @@ message UnitStates {
 message UnitState {
 	string name         = 1;
 	string hash         = 2;
-	string load_state   = 3; // enum => err should be handled by cult. sync ?
+	string load_state   = 3; // enum => err should be handled by flock. sync ?
 	string active_state = 4; // enum
 	string sub_state    = 5; // enum
 	string machine_id   = 6 [(gogoproto.customname) = "MachineID"];

@@ -1,4 +1,4 @@
-// Copyright 2016 The cult Authors
+// Copyright 2016 The flock Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -21,8 +21,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/RocketryLabs/cult/functional/platform"
-	"github.com/RocketryLabs/cult/functional/util"
+	"github.com/RocketryLabs/flock/functional/platform"
+	"github.com/RocketryLabs/flock/functional/util"
 )
 
 // Check that units states do not change on loss of connectivity to etcd.
@@ -141,7 +141,7 @@ func TestSingleNodeConnectivityLoss(t *testing.T) {
 
 	// Cut connection to etcd.
 	//
-	// We use REJECT here, so cult knows immediately that it's disconnected, rather than waiting for a timeout.
+	// We use REJECT here, so flock knows immediately that it's disconnected, rather than waiting for a timeout.
 	stdout, stderr, err := cluster.MemberCommand(m0, "sudo", "iptables", "-I", "OUTPUT", "-p", "tcp", "-m", "multiport", "--dports=2379,4001", "-j", "REJECT")
 	if err != nil {
 		t.Fatalf("Failed to cut connection to etcd.\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
@@ -156,8 +156,8 @@ func TestSingleNodeConnectivityLoss(t *testing.T) {
 
 	// Check unit state after connection loss.
 	//
-	// Note: we cannot use cultctl to check the state here,
-	// as cult is not available to give us this information...
+	// Note: we cannot use flockctl to check the state here,
+	// as flock is not available to give us this information...
 	// We have to go deeper, and try to obtain the information from systemd directly.
 	actualSystemdFiles := map[string]string{}
 	for name, _ := range expectedSystemdFiles {
@@ -197,7 +197,7 @@ func TestSingleNodeConnectivityLoss(t *testing.T) {
 
 	// Again, wait long enough to be reasonably confident that no more state changes will happen.
 	//
-	// Here this should cover the time for cult to realise connectivity is back,
+	// Here this should cover the time for flock to realise connectivity is back,
 	// and for the Agent to complete the second run after reconnection.
 	//
 	// (Unlike for the first run immediately after connectivity is back, by the time of the second run,

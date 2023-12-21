@@ -52,7 +52,7 @@ $vm_cpus = 1
 # $shared_folders = Hash[*['/home/foo/app1', '/home/foo/app2'].map{|d| [d, d]}.flatten]
 #$shared_folders = {}
 
-$shared_folders = {'../' => '/home/core/cult'}
+$shared_folders = {'../' => '/home/core/flock'}
 
 # Enable port forwarding from guest(s) to host machine, syntax is: { 80 => 8080 }, auto correction is enabled by default.
 #$forwarded_ports = {}

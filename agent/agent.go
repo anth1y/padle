@@ -1,4 +1,4 @@
-// Copyright 2014-21 The cult Authors
+// Copyright 2014-21 The flock Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -19,12 +19,12 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/RocketryLabs/cult/job"
-	"github.com/RocketryLabs/cult/log"
-	"github.com/RocketryLabs/cult/machine"
-	"github.com/RocketryLabs/cult/pkg"
-	"github.com/RocketryLabs/cult/registry"
-	"github.com/RocketryLabs/cult/unit"
+	"github.com/RocketryLabs/flock/job"
+	"github.com/RocketryLabs/flock/log"
+	"github.com/RocketryLabs/flock/machine"
+	"github.com/RocketryLabs/flock/pkg"
+	"github.com/RocketryLabs/flock/registry"
+	"github.com/RocketryLabs/flock/unit"
 )
 
 const (
@@ -115,8 +115,8 @@ func (a *Agent) unloadUnit(unitName string) error {
 
 	// unit should be unloaded and unit file should be removed, only if the unit
 	// could be successfully stopped. Otherwise the unit could get into a state
-	// where the unit cannot be stopped via cult, because the unit file was
-	// already removed. See also https://github.com/RocketryLabs/cult/issues/1216.
+	// where the unit cannot be stopped via flock, because the unit file was
+	// already removed. See also https://github.com/RocketryLabs/flock/issues/1216.
 	var errUnload error
 	if errStop == nil {
 		errUnload = a.um.Unload(unitName)

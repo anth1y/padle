@@ -1,4 +1,4 @@
-// Copyright 2016 The cult Authors
+// Copyright 2016 The flock Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -17,9 +17,9 @@ package schema
 import (
 	gsunit "github.com/coreos/go-systemd/v22/unit"
 
-	"github.com/RocketryLabs/cult/job"
-	"github.com/RocketryLabs/cult/machine"
-	"github.com/RocketryLabs/cult/unit"
+	"github.com/RocketryLabs/flock/job"
+	"github.com/RocketryLabs/flock/machine"
+	"github.com/RocketryLabs/flock/unit"
 )
 
 func MapUnitFileToSchemaUnitOptions(uf *unit.UnitFile) []*UnitOption {

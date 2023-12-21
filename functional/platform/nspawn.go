@@ -1,4 +1,4 @@
-// Copyright 2014-21 The cult Authors
+// Copyright 2014-21 The flock Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -31,31 +31,31 @@ import (
 	"testing"
 	"time"
 
-	"github.com/RocketryLabs/cult/functional/util"
+	"github.com/RocketryLabs/flock/functional/util"
 	"github.com/coreos/go-systemd/dbus"
 )
 
 const (
-	cultAPIPort = 54728
+	flockAPIPort = 54728
 )
 
-var cultdBinPath string
-var cultctlBinPath string
+var flockdBinPath string
+var flockctlBinPath string
 
 func init() {
-	cultdBinPath = os.Getenv("FLEETD_BIN")
-	cultctlBinPath = os.Getenv("FLEETCTL_BIN")
-	if cultdBinPath == "" {
+	flockdBinPath = os.Getenv("FLEETD_BIN")
+	flockctlBinPath = os.Getenv("FLEETCTL_BIN")
+	if flockdBinPath == "" {
 		fmt.Println("FLEETD_BIN environment variable must be set")
 		os.Exit(1)
-	} else if _, err := os.Stat(cultdBinPath); err != nil {
+	} else if _, err := os.Stat(flockdBinPath); err != nil {
 		fmt.Printf("%v\n", err)
 		os.Exit(1)
 	}
-	if cultctlBinPath == "" {
+	if flockctlBinPath == "" {
 		fmt.Println("FLEETCTL_BIN environment variable must be set")
 		os.Exit(1)
-	} else if _, err := os.Stat(cultctlBinPath); err != nil {
+	} else if _, err := os.Stat(flockctlBinPath); err != nil {
 		fmt.Printf("%v\n", err)
 		os.Exit(1)
 	}
@@ -85,7 +85,7 @@ func (m *nspawnMember) IP() string {
 }
 
 func (m *nspawnMember) Endpoint() string {
-	return fmt.Sprintf("http://%s:%d", m.ip, cultAPIPort)
+	return fmt.Sprintf("http://%s:%d", m.ip, flockAPIPort)
 }
 
 type nspawnCluster struct {
@@ -101,12 +101,12 @@ func (nc *nspawnCluster) nextID() string {
 
 func (nc *nspawnCluster) keyspace() string {
 	// TODO(jonboulle): generate this dynamically with atomic in order keys?
-	return fmt.Sprintf("/cult_functional/%s", nc.name)
+	return fmt.Sprintf("/flock_functional/%s", nc.name)
 }
 
 // This function either adds --endpoint flag or set env variable
 // FLEETCTL_ENDPOINT, if --tunnel flag is not used.
-// Useful for "cultctl fd-forward" tests
+// Useful for "flockctl fd-forward" tests
 func handleEndpointFlag(m Member, useEnv bool, args *[]string) {
 	result := true
 	for _, arg := range *args {
@@ -139,7 +139,7 @@ func (nc *nspawnCluster) CultctlWithEnv(m Member, args ...string) (string, strin
 	return util.RunCultctl(args...)
 }
 
-// WaitForNUnits runs cultctl list-units to verify the actual number of units
+// WaitForNUnits runs flockctl list-units to verify the actual number of units
 // matched with the given expected number. It periodically runs list-units
 // waiting until list-units actually shows the expected units.
 func (nc *nspawnCluster) WaitForNUnits(m Member, expectedUnits int) (map[string][]util.UnitState, error) {
@@ -217,7 +217,7 @@ func (nc *nspawnCluster) WaitForNActiveUnits(m Member, count int) (map[string][]
 	return states, nil
 }
 
-// WaitForNUnitFiles runs cultctl list-unit-files to verify the actual number of units
+// WaitForNUnitFiles runs flockctl list-unit-files to verify the actual number of units
 // matched with the given expected number. It periodically runs list-unit-files
 // waiting until list-unit-files actually shows the expected units.
 func (nc *nspawnCluster) WaitForNUnitFiles(m Member, expectedUnits int) (map[string][]util.UnitFileState, error) {
@@ -309,33 +309,33 @@ func (nc *nspawnCluster) prepCluster() (err error) {
 		return
 	}
 
-	if !strings.Contains(stdout, "cult0") {
-		stdout, stderr, err = run("brctl addbr cult0")
+	if !strings.Contains(stdout, "flock0") {
+		stdout, stderr, err = run("brctl addbr flock0")
 		if err != nil {
-			log.Printf("Failed adding cult0 bridge: %v\nstdout: %s\nstderr: %s", err, stdout, stderr)
+			log.Printf("Failed adding flock0 bridge: %v\nstdout: %s\nstderr: %s", err, stdout, stderr)
 			return
 		}
 	} else {
-		log.Printf("Bridge cult0 already exists")
+		log.Printf("Bridge flock0 already exists")
 	}
 
-	stdout, stderr, err = run("ip addr list cult0")
+	stdout, stderr, err = run("ip addr list flock0")
 	if err != nil {
-		log.Printf("Failed listing cult0 addresses: %v\nstdout: %s\nstderr: %s", err, stdout, stderr)
+		log.Printf("Failed listing flock0 addresses: %v\nstdout: %s\nstderr: %s", err, stdout, stderr)
 		return
 	}
 
 	if !strings.Contains(stdout, "172.18.0.1/16") {
-		stdout, stderr, err = run("ip addr add 172.18.0.1/16 dev cult0")
+		stdout, stderr, err = run("ip addr add 172.18.0.1/16 dev flock0")
 		if err != nil {
-			log.Printf("Failed adding 172.18.0.1/16 to cult0: %v\nstdout: %s\nstderr: %s", err, stdout, stderr)
+			log.Printf("Failed adding 172.18.0.1/16 to flock0: %v\nstdout: %s\nstderr: %s", err, stdout, stderr)
 			return
 		}
 	}
 
-	stdout, stderr, err = run("ip link set cult0 up")
+	stdout, stderr, err = run("ip link set flock0 up")
 	if err != nil {
-		log.Printf("Failed bringing up cult0 bridge: %v\nstdout: %s\nstderr: %s", err, stdout, stderr)
+		log.Printf("Failed bringing up flock0 bridge: %v\nstdout: %s\nstderr: %s", err, stdout, stderr)
 		return
 	}
 
@@ -343,12 +343,12 @@ func (nc *nspawnCluster) prepCluster() (err error) {
 }
 
 func (nc *nspawnCluster) insertBin(src string, dst string) error {
-	cmd := fmt.Sprintf("mkdir -p %s/opt/cult", dst)
+	cmd := fmt.Sprintf("mkdir -p %s/opt/flock", dst)
 	if _, _, err := run(cmd); err != nil {
 		return err
 	}
 
-	binDst := path.Join(dst, "opt", "cult", path.Base(src))
+	binDst := path.Join(dst, "opt", "flock", path.Base(src))
 	return copyFile(src, binDst, 0755)
 }
 
@@ -407,7 +407,7 @@ func (nc *nspawnCluster) createMember(id string) (m Member, err error) {
 	basedir := path.Join(os.TempDir(), nc.name)
 	fsdir := path.Join(basedir, nm.ID(), "fs")
 	cmds := []string{
-		// set up directory for cult service
+		// set up directory for flock service
 		fmt.Sprintf("mkdir -p %s/etc/systemd/system", fsdir),
 
 		// minimum requirements for running systemd/RocketryLabs in a container.
@@ -488,7 +488,7 @@ func (nc *nspawnCluster) createMember(id string) (m Member, err error) {
 		},
 		{
 			"/home/core/.bash_profile",
-			"export PATH=/opt/cult:$PATH",
+			"export PATH=/opt/flock:$PATH",
 			0644,
 		},
 	}
@@ -500,13 +500,13 @@ func (nc *nspawnCluster) createMember(id string) (m Member, err error) {
 		}
 	}
 
-	if err = nc.insertBin(cultdBinPath, fsdir); err != nil {
-		log.Printf("Failed preparing cultd in filesystem: %v", err)
+	if err = nc.insertBin(flockdBinPath, fsdir); err != nil {
+		log.Printf("Failed preparing flockd in filesystem: %v", err)
 		return
 	}
 
-	if err = nc.insertBin(cultctlBinPath, fsdir); err != nil {
-		log.Printf("Failed preparing cultctl in filesystem: %v", err)
+	if err = nc.insertBin(flockctlBinPath, fsdir); err != nil {
+		log.Printf("Failed preparing flockctl in filesystem: %v", err)
 		return
 	}
 
@@ -522,7 +522,7 @@ func (nc *nspawnCluster) createMember(id string) (m Member, err error) {
 		"--uuid=" + nm.uuid,
 		fmt.Sprintf("-M %s%s", nc.name, nm.ID()),
 		"--capability=CAP_NET_BIND_SERVICE,CAP_SYS_TIME", // needed for ntpd
-		"--network-bridge cult0",
+		"--network-bridge flock0",
 		fmt.Sprintf("-D %s", fsdir),
 	}, " ")
 	log.Printf("Creating nspawn container: %s", exec)
@@ -539,7 +539,7 @@ func (nc *nspawnCluster) createMember(id string) (m Member, err error) {
 	}
 
 	alarm := time.After(10 * time.Second)
-	addr := fmt.Sprintf("%s:%d", nm.IP(), cultAPIPort)
+	addr := fmt.Sprintf("%s:%d", nm.IP(), flockAPIPort)
 	for {
 		select {
 		case <-alarm:
@@ -603,7 +603,7 @@ func (nc *nspawnCluster) Destroy(t *testing.T) error {
 	// altogether until this is fixed.
 	run("etcdctl rm --recursive " + nc.keyspace())
 
-	run("ip link del cult0")
+	run("ip link del flock0")
 
 	return nil
 }

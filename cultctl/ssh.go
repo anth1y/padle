@@ -1,4 +1,4 @@
-// Copyright 2014-21 The cult Authors
+// Copyright 2014-21 The flock Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -26,10 +26,10 @@ import (
 
 	"github.com/spf13/cobra"
 
-	//     "github.com/RocketryLabs/cult/client"
-	"github.com/RocketryLabs/cult/machine"
-	"github.com/RocketryLabs/cult/pkg"
-	"github.com/RocketryLabs/cult/ssh"
+	//     "github.com/RocketryLabs/flock/client"
+	"github.com/RocketryLabs/flock/machine"
+	"github.com/RocketryLabs/flock/pkg"
+	"github.com/RocketryLabs/flock/ssh"
 )
 
 var (
@@ -44,23 +44,23 @@ var cmdSSH = &cobra.Command{
 	Long: `Open an interactive shell on a specific machine in the cluster or on the machine
 where the specified unit is located.
 
-cultctl tries to detect whether your first argument is a machine or a unit.
+flockctl tries to detect whether your first argument is a machine or a unit.
 To skip this check use the --machine or --unit flags.
 
 Open a shell on a machine:
-cultctl ssh 2444264c-eac2-4eff-a490-32d5e5e4af24
+flockctl ssh 2444264c-eac2-4eff-a490-32d5e5e4af24
 
 Open a shell from your laptop, to the machine running a specific unit, using a
 cluster member as a bastion host:
-cultctl --tunnel 10.10.10.10 ssh foo.service
+flockctl --tunnel 10.10.10.10 ssh foo.service
 
 Open a shell on a machine and forward the authentication agent connection:
-cultctl ssh --forward-agent 2444264c-eac2-4eff-a490-32d5e5e4af24
+flockctl ssh --forward-agent 2444264c-eac2-4eff-a490-32d5e5e4af24
 
 
 Tip: Create an alias for --tunnel.
-- Add "alias cultctl=cultctl --tunnel 10.10.10.10" to your bash profile.
-- Now you can run all cult commands locally.
+- Add "alias flockctl=flockctl --tunnel 10.10.10.10" to your bash profile.
+- Now you can run all flock commands locally.
 
 This command does not work with global units.`,
 	Run: runWrapper(runSSH),

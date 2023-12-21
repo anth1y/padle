@@ -1,4 +1,4 @@
-// Copyright 2014-21 The cult Authors
+// Copyright 2014-21 The flock Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -36,34 +36,34 @@ import (
 
 	etcd "go.etcd.io/etcd/client/v2"
 
-	"github.com/RocketryLabs/cult/api"
-	"github.com/RocketryLabs/cult/client"
-	"github.com/RocketryLabs/cult/job"
-	"github.com/RocketryLabs/cult/log"
-	"github.com/RocketryLabs/cult/machine"
-	"github.com/RocketryLabs/cult/pkg"
-	"github.com/RocketryLabs/cult/registry"
-	"github.com/RocketryLabs/cult/schema"
-	"github.com/RocketryLabs/cult/ssh"
-	"github.com/RocketryLabs/cult/unit"
-	"github.com/RocketryLabs/cult/version"
+	"github.com/RocketryLabs/flock/api"
+	"github.com/RocketryLabs/flock/client"
+	"github.com/RocketryLabs/flock/job"
+	"github.com/RocketryLabs/flock/log"
+	"github.com/RocketryLabs/flock/machine"
+	"github.com/RocketryLabs/flock/pkg"
+	"github.com/RocketryLabs/flock/registry"
+	"github.com/RocketryLabs/flock/schema"
+	"github.com/RocketryLabs/flock/ssh"
+	"github.com/RocketryLabs/flock/unit"
+	"github.com/RocketryLabs/flock/version"
 )
 
 const (
-	cliName        = "cultctl"
-	cliDescription = "cultctl is a command-line interface to cult, the cluster-wide CoreOS init system."
+	cliName        = "flockctl"
+	cliDescription = "flockctl is a command-line interface to flock, the cluster-wide CoreOS init system."
 
 	oldVersionWarning = `####################################################################
-WARNING: cultctl (%s) is older than the latest registered
-version of cult found in the cluster (%s). You are strongly
-recommended to upgrade cultctl to prevent incompatibility issues.
+WARNING: flockctl (%s) is older than the latest registered
+version of flock found in the cluster (%s). You are strongly
+recommended to upgrade flockctl to prevent incompatibility issues.
 ####################################################################
 `
 
 	clientDriverAPI  = "API"
 	clientDriverEtcd = "etcd"
 
-	defaultEndpoint  = "unix:///var/run/cult.sock"
+	defaultEndpoint  = "unix:///var/run/flock.sock"
 	defaultSleepTime = 2000 * time.Millisecond
 )
 
@@ -124,7 +124,7 @@ var (
 var cmdCult = &cobra.Command{
 	Use:   cliName,
 	Short: cliDescription,
-	//         SuggestFor: []string{"cultctl"},
+	//         SuggestFor: []string{"flockctl"},
 	Run: func(cCmd *cobra.Command, args []string) {
 		cCmd.HelpFunc()(cCmd, args)
 	},
@@ -134,7 +134,7 @@ func init() {
 	out = getTabOutWithWriter(os.Stdout)
 
 	// call this as early as possible to ensure we always have timestamps
-	// on cultctl logs
+	// on flockctl logs
 	log.EnableTimestamps()
 
 	cobra.EnablePrefixMatching = true
@@ -144,18 +144,18 @@ func init() {
 
 	cmdCult.PersistentFlags().BoolVar(&globalFlags.Debug, "debug", false, "Print out more debug information to stderr")
 	cmdCult.PersistentFlags().BoolVar(&globalFlags.Version, "version", false, "Print the version and exit")
-	cmdCult.PersistentFlags().StringVar(&globalFlags.ClientDriver, "driver", clientDriverAPI, fmt.Sprintf("Adapter used to execute cultctl commands. Options include %q and %q.", clientDriverAPI, clientDriverEtcd))
-	cmdCult.PersistentFlags().StringVar(&globalFlags.Endpoint, "endpoint", defaultEndpoint, fmt.Sprintf("Location of the cult API if --driver=%s. Alternatively, if --driver=%s, location of the etcd API.", clientDriverAPI, clientDriverEtcd))
-	cmdCult.PersistentFlags().StringVar(&globalFlags.EtcdKeyPrefix, "etcd-key-prefix", registry.DefaultKeyPrefix, "Keyspace for cult data in etcd (development use only!)")
+	cmdCult.PersistentFlags().StringVar(&globalFlags.ClientDriver, "driver", clientDriverAPI, fmt.Sprintf("Adapter used to execute flockctl commands. Options include %q and %q.", clientDriverAPI, clientDriverEtcd))
+	cmdCult.PersistentFlags().StringVar(&globalFlags.Endpoint, "endpoint", defaultEndpoint, fmt.Sprintf("Location of the flock API if --driver=%s. Alternatively, if --driver=%s, location of the etcd API.", clientDriverAPI, clientDriverEtcd))
+	cmdCult.PersistentFlags().StringVar(&globalFlags.EtcdKeyPrefix, "etcd-key-prefix", registry.DefaultKeyPrefix, "Keyspace for flock data in etcd (development use only!)")
 
-	cmdCult.PersistentFlags().StringVar(&globalFlags.KeyFile, "key-file", "", "Location of TLS key file used to secure communication with the cult API or etcd")
-	cmdCult.PersistentFlags().StringVar(&globalFlags.CertFile, "cert-file", "", "Location of TLS cert file used to secure communication with the cult API or etcd")
-	cmdCult.PersistentFlags().StringVar(&globalFlags.CAFile, "ca-file", "", "Location of TLS CA file used to secure communication with the cult API or etcd")
+	cmdCult.PersistentFlags().StringVar(&globalFlags.KeyFile, "key-file", "", "Location of TLS key file used to secure communication with the flock API or etcd")
+	cmdCult.PersistentFlags().StringVar(&globalFlags.CertFile, "cert-file", "", "Location of TLS cert file used to secure communication with the flock API or etcd")
+	cmdCult.PersistentFlags().StringVar(&globalFlags.CAFile, "ca-file", "", "Location of TLS CA file used to secure communication with the flock API or etcd")
 
 	cmdCult.PersistentFlags().StringVar(&globalFlags.KnownHostsFile, "known-hosts-file", ssh.DefaultKnownHostsFile, "File used to store remote machine fingerprints. Ignored if strict host key checking is disabled.")
 	cmdCult.PersistentFlags().BoolVar(&globalFlags.StrictHostKeyChecking, "strict-host-key-checking", true, "Verify host keys presented by remote machines before initiating SSH connections.")
 	cmdCult.PersistentFlags().Float64Var(&globalFlags.SSHTimeout, "ssh-timeout", 10.0, "Amount of time in seconds to allow for SSH connection initialization before failing.")
-	cmdCult.PersistentFlags().StringVar(&globalFlags.Tunnel, "tunnel", "", "Establish an SSH tunnel through the provided address for communication with cult and etcd.")
+	cmdCult.PersistentFlags().StringVar(&globalFlags.Tunnel, "tunnel", "", "Establish an SSH tunnel through the provided address for communication with flock and etcd.")
 	cmdCult.PersistentFlags().Float64Var(&globalFlags.RequestTimeout, "request-timeout", 3.0, "Amount of time in seconds to allow a single request before considering it failed.")
 	cmdCult.PersistentFlags().StringVar(&globalFlags.SSHUserName, "ssh-username", "core", "Username to use when connecting to CoreOS instance.")
 
@@ -200,15 +200,15 @@ func stdout(format string, args ...interface{}) {
 	fmt.Fprintf(os.Stdout, maybeAddNewline(format), args...)
 }
 
-// checkVersion makes a best-effort attempt to verify that cultctl is at least as new as the
-// latest cult version found registered in the cluster. If any errors are encountered or cultctl
+// checkVersion makes a best-effort attempt to verify that flockctl is at least as new as the
+// latest flock version found registered in the cluster. If any errors are encountered or flockctl
 // is >= the latest version found, it returns true. If it is < the latest found version, it returns
 // false and a scary warning to the user.
 func checkVersion(cReg registry.ClusterRegistry) (string, bool) {
 	fv := version.SemVersion
 	lv, err := cReg.LatestDaemonVersion()
 	if err != nil {
-		log.Errorf("error attempting to check latest cult version in Registry: %v", err)
+		log.Errorf("error attempting to check latest flock version in Registry: %v", err)
 	} else if lv != nil && fv.LessThan(*lv) {
 		return fmt.Sprintf(oldVersionWarning, fv.String(), lv.String()), false
 	}
@@ -223,7 +223,7 @@ func main() {
 	}
 
 	// call this as early as possible to ensure we always have timestamps
-	// on cultctl logs
+	// on flockctl logs
 	log.EnableTimestamps()
 
 	if len(os.Args) == 1 {
@@ -311,7 +311,7 @@ func getClientAPI(cCmd *cobra.Command) client.API {
 	return cAPI
 }
 
-// getClient initializes a client of cult based on CLI flags
+// getClient initializes a client of flock based on CLI flags
 func getClient(cCmd *cobra.Command) (client.API, error) {
 	clientDriver, _ := cmdCult.PersistentFlags().GetString("driver")
 
@@ -357,8 +357,8 @@ func getHTTPClient(cCmd *cobra.Command) (client.API, error) {
 		if dialUnix {
 			tgt := ep.Path
 			tunnelFunc = func(string, string) (net.Conn, error) {
-				log.Debugf("Establishing remote cultctl proxy to %s", tgt)
-				cmd := fmt.Sprintf(`cultctl fd-forward %s`, tgt)
+				log.Debugf("Establishing remote flockctl proxy to %s", tgt)
+				cmd := fmt.Sprintf(`flockctl fd-forward %s`, tgt)
 				return ssh.DialCommand(sshClient, cmd)
 			}
 		} else {
@@ -369,7 +369,7 @@ func getHTTPClient(cCmd *cobra.Command) (client.API, error) {
 	dialFunc := tunnelFunc
 	if dialUnix {
 		// This commonly happens if the user misses the leading slash after the scheme.
-		// For example, "unix://var/run/cult.sock" would be parsed as host "var".
+		// For example, "unix://var/run/flock.sock" would be parsed as host "var".
 		if len(ep.Host) > 0 {
 			return nil, fmt.Errorf("unable to connect to host %q with scheme %q", ep.Host, ep.Scheme)
 		}
@@ -1173,7 +1173,7 @@ func machineState(machID string) (*machine.MachineState, error) {
 }
 
 // cachedMachineState makes a best-effort to retrieve the MachineState of the given machine ID.
-// It memoizes MachineState information for the life of a cultctl invocation.
+// It memoizes MachineState information for the life of a flockctl invocation.
 // Any error encountered retrieving the list of machines is ignored.
 func cachedMachineState(machID string) (ms *machine.MachineState) {
 	if machineStates == nil {
@@ -1248,7 +1248,7 @@ func waitForState(stateCheckFunc func() error) (time.Duration, error) {
 	}
 }
 
-// cmdGlobalMachineState runs a specific cultctl command on each target machine
+// cmdGlobalMachineState runs a specific flockctl command on each target machine
 // where global units are started. To avoid unnecessary ssh connections being
 // alive, it filters out the list of machines as much as possible.
 func cmdGlobalMachineState(cCmd *cobra.Command, globalUnits []schema.Unit) (err error) {

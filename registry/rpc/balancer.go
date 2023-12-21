@@ -1,4 +1,4 @@
-// Copyright 2016 The cult Authors
+// Copyright 2016 The flock Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -20,7 +20,7 @@ package rpc
 // code right now. So we are commenting out this code for the moment.
 
 // simpleBalancer implements grpc.Balancer interface, being as simple as possible.
-// to be used only for cult.
+// to be used only for flock.
 //
 // In principle grpc.Balancer is meant to be handling load balancer across
 // multiple connections via addresses for RPCs.
@@ -33,8 +33,8 @@ package rpc
 //     addresses gRPC needs to connect.
 //   - Close() shuts down the balancer.
 //
-// However, as cult needs to care only about a single connection, simpleBalancer
-// in cult should be kept as simple as possible. Most crucially simpleBalancer
+// However, as flock needs to care only about a single connection, simpleBalancer
+// in flock should be kept as simple as possible. Most crucially simpleBalancer
 // provides a simple channel, readyc, to notify the rpcRegistry of the connection
 // being available. readyc gets closed in Up(), which will cause, for example,
 // IsRegistryReady() to recognize that the connection is available. We don't need

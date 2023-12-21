@@ -1,4 +1,4 @@
-// Copyright 2016 The cult Authors
+// Copyright 2016 The flock Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -24,12 +24,12 @@ import (
 	"golang.org/x/net/context"
 	"google.golang.org/grpc"
 
-	"github.com/RocketryLabs/cult/debug"
-	"github.com/RocketryLabs/cult/job"
-	"github.com/RocketryLabs/cult/log"
-	"github.com/RocketryLabs/cult/machine"
-	pb "github.com/RocketryLabs/cult/protobuf"
-	"github.com/RocketryLabs/cult/unit"
+	"github.com/RocketryLabs/flock/debug"
+	"github.com/RocketryLabs/flock/job"
+	"github.com/RocketryLabs/flock/log"
+	"github.com/RocketryLabs/flock/machine"
+	pb "github.com/RocketryLabs/flock/protobuf"
+	"github.com/RocketryLabs/flock/unit"
 )
 
 var DebugRPCRegistry bool = false
@@ -60,8 +60,8 @@ func (r *RPCRegistry) getClient() pb.RegistryClient {
 
 func (r *RPCRegistry) Connect() {
 	// We want the connection operation to block and constantly reconnect using grpc backoff
-	log.Info("Starting gRPC connection to cult-engine...")
-	ep_engines := []string{":cult-engine:"}
+	log.Info("Starting gRPC connection to flock-engine...")
+	ep_engines := []string{":flock-engine:"}
 	// TODO: consider adding back in a balancer in the future.
 	// r.balancer = newSimpleBalancer(ep_engines)
 	// resolver.Register()
@@ -74,7 +74,7 @@ func (r *RPCRegistry) Connect() {
 	}
 	r.registryConn = connection
 	r.registryClient = pb.NewRegistryClient(r.registryConn)
-	log.Info("Connected succesfully to cult-engine via grpc!")
+	log.Info("Connected succesfully to flock-engine via grpc!")
 }
 
 func (r *RPCRegistry) Close() {

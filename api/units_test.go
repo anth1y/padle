@@ -1,4 +1,4 @@
-// Copyright 2014-21 The cult Authors
+// Copyright 2014-21 The flock Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -25,11 +25,11 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/RocketryLabs/cult/client"
-	"github.com/RocketryLabs/cult/job"
-	"github.com/RocketryLabs/cult/registry"
-	"github.com/RocketryLabs/cult/schema"
-	"github.com/RocketryLabs/cult/unit"
+	"github.com/RocketryLabs/flock/client"
+	"github.com/RocketryLabs/flock/job"
+	"github.com/RocketryLabs/flock/registry"
+	"github.com/RocketryLabs/flock/schema"
+	"github.com/RocketryLabs/flock/unit"
 )
 
 func newUnit(t *testing.T, str string) unit.UnitFile {

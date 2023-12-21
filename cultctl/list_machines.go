@@ -1,4 +1,4 @@
-// Copyright 2014-21 The cult Authors
+// Copyright 2014-21 The flock Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -21,7 +21,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/RocketryLabs/cult/machine"
+	"github.com/RocketryLabs/flock/machine"
 )
 
 const (
@@ -57,10 +57,10 @@ var cmdListMachines = &cobra.Command{
 	Long: `Lists all active machines within the cluster. Previously active machines will not appear in this list.
 
 For easily parsable output, you can remove the column headers:
-cultctl list-machines --no-legend
+flockctl list-machines --no-legend
 
 Output the list without truncation:
-cultctl list-machines --full`,
+flockctl list-machines --full`,
 	Run: runWrapper(runListMachines),
 }
 
@@ -89,7 +89,7 @@ func runListMachines(cCmd *cobra.Command, args []string) (exit int) {
 
 	machines, err := cAPI.Machines()
 	if err != nil {
-		stderr("Error retrieving list of active machines from cult API (%v)", err)
+		stderr("Error retrieving list of active machines from flock API (%v)", err)
 		stderr("Possible issues:")
 		stderr("  etcd is unhealthy and/or lost quorum")
 		stderr("  connection cannot be established to any etcd servers")

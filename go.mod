@@ -1,4 +1,4 @@
-module github.com/RocketryLabs/cult
+module github.com/RocketryLabs/flock
 
 go 1.19
 

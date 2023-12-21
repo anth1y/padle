@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-# Generate all cult protobuf bindings.
+# Generate all flock protobuf bindings.
 # Run from repository root.
 #
 set -e
@@ -26,7 +26,7 @@ export GOBIN=${PWD}/bin
 export PATH="${GOBIN}:${PATH}"
 
 PROJ_ROOT="${GOPATH}/src/github.com/RocketryLabs"
-CULT_ROOT="${PROJ_ROOT}/cult"
+CULT_ROOT="${PROJ_ROOT}/flock"
 GOGOPROTO_ROOT="${GOPATH}/src/github.com/gogo/protobuf"
 GOGOPROTO_PATH="${GOGOPROTO_ROOT}:${GOGOPROTO_ROOT}/protobuf"
 
