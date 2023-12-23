@@ -1,18 +1,18 @@
 #!/bin/bash
 # Wrapper for launching flock via rkt-fly.
 #
-# Users could set CULT_IMAGE_TAG to an image tag published here:
+# Users could set FLOCK_IMAGE_TAG to an image tag published here:
 # https://quay.io/repository/RocketryLabs/flock?tab=tags Alternatively,
-# override CULT_IMAGE to a custom image.
+# override FLOCK_IMAGE to a custom image.
 
 RKT_GLOBAL_ARGS="--insecure-options=image"
 
-CULT_IMAGE_URL="${CULT_IMAGE_URL:-quay.io/RocketryLabs/flock}"
-CULT_IMAGE_TAG="${CULT_IMAGE_TAG:-v0.1.0}"
-CULT_IMAGE="${CULT_IMAGE:-${CULT_IMAGE_URL}:${CULT_IMAGE_TAG}}"
-CULT_USER="${CULT_USER:-flock}"
+FLOCK_IMAGE_URL="${FLOCK_IMAGE_URL:-quay.io/RocketryLabs/flock}"
+FLOCK_IMAGE_TAG="${FLOCK_IMAGE_TAG:-v0.1.0}"
+FLOCK_IMAGE="${FLOCK_IMAGE:-${FLOCK_IMAGE_URL}:${FLOCK_IMAGE_TAG}}"
+FLOCK_USER="${FLOCK_USER:-flock}"
 
-if [[ "${CULT_IMAGE%%/*}" == "quay.io" ]]; then
+if [[ "${FLOCK_IMAGE%%/*}" == "quay.io" ]]; then
 	RKT_RUN_ARGS="${RKT_RUN_ARGS} --trust-keys-from-https"
 fi
 
@@ -34,6 +34,6 @@ exec ${RKT} ${RKT_GLOBAL_ARGS} \
 	--mount volume=run,target=/run \
 	--inherit-env \
 	--set-env=DBUS_SYSTEM_BUS_ADDRESS=unix:path=/run/dbus/system_bus_socket \
-	${CULT_IMAGE} \
-	--user=$(id -u "${CULT_USER}") \
+	${FLOCK_IMAGE} \
+	--user=$(id -u "${FLOCK_USER}") \
 	-- "$@"

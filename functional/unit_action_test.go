@@ -59,7 +59,7 @@ func TestUnitRunnable(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	if stdout, stderr, err := cluster.Cultctl(m0, "start", "fixtures/units/hello.service"); err != nil {
+	if stdout, stderr, err := cluster.Flockctl(m0, "start", "fixtures/units/hello.service"); err != nil {
 		t.Fatalf("Unable to start flock unit: \nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
 
@@ -217,7 +217,7 @@ func TestUnitSSHActions(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	if stdout, stderr, err := cluster.Cultctl(m, "start", "--no-block", "fixtures/units/hello.service"); err != nil {
+	if stdout, stderr, err := cluster.Flockctl(m, "start", "--no-block", "fixtures/units/hello.service"); err != nil {
 		t.Fatalf("Unable to start flock unit: \nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
 
@@ -231,7 +231,7 @@ func TestUnitSSHActions(t *testing.T) {
 		t.Fatalf("Expected hello.service to be sole active unit, got %v", units)
 	}
 
-	stdout, stderr, err := cluster.Cultctl(m, "--strict-host-key-checking=false", "ssh", "hello.service", "echo", "foo")
+	stdout, stderr, err := cluster.Flockctl(m, "--strict-host-key-checking=false", "ssh", "hello.service", "echo", "foo")
 	if err != nil {
 		t.Errorf("Failure occurred while calling flockctl ssh: %v\nstdout: %v\nstderr: %v", err, stdout, stderr)
 	}
@@ -240,7 +240,7 @@ func TestUnitSSHActions(t *testing.T) {
 		t.Errorf("Could not find expected string in command output:\n%s", stdout)
 	}
 
-	stdout, stderr, err = cluster.Cultctl(m, "--strict-host-key-checking=false", "status", "hello.service")
+	stdout, stderr, err = cluster.Flockctl(m, "--strict-host-key-checking=false", "status", "hello.service")
 	if err != nil {
 		t.Errorf("Failure occurred while calling flockctl status: %v\nstdout: %v\nstderr: %v", err, stdout, stderr)
 	}
@@ -249,7 +249,7 @@ func TestUnitSSHActions(t *testing.T) {
 		t.Errorf("Could not find expected string in status output:\n%s", stdout)
 	}
 
-	stdout, stderr, err = cluster.Cultctl(m, "--strict-host-key-checking=false", "journal", "--sudo", "hello.service")
+	stdout, stderr, err = cluster.Flockctl(m, "--strict-host-key-checking=false", "journal", "--sudo", "hello.service")
 	if err != nil {
 		t.Errorf("Failure occurred while calling flockctl journal: %v\nstdout: %v\nstderr: %v", err, stdout, stderr)
 	}
@@ -286,7 +286,7 @@ func TestUnitCat(t *testing.T) {
 	fileBody := strings.TrimSpace(string(fileBuf))
 
 	// submit a unit and assert it shows up
-	stdout, stderr, err := cluster.Cultctl(m, "submit", unitFile)
+	stdout, stderr, err := cluster.Flockctl(m, "submit", unitFile)
 	if err != nil {
 		t.Fatalf("Unable to submit flock unit:\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
@@ -297,7 +297,7 @@ func TestUnitCat(t *testing.T) {
 	}
 
 	// cat the unit file and compare it with the original unit body
-	stdout, stderr, err = cluster.Cultctl(m, "cat", path.Base(unitFile))
+	stdout, stderr, err = cluster.Flockctl(m, "cat", path.Base(unitFile))
 	if err != nil {
 		t.Fatalf("Unable to submit flock unit:\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
@@ -329,7 +329,7 @@ func TestUnitStatus(t *testing.T) {
 
 	// Load a unit and print out status.
 	// Without loading a unit, it's impossible to run flockctl status
-	stdout, stderr, err := cluster.Cultctl(m, "load", unitFile)
+	stdout, stderr, err := cluster.Flockctl(m, "load", unitFile)
 	if err != nil {
 		t.Fatalf("Unable to load a flock unit:\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
@@ -340,7 +340,7 @@ func TestUnitStatus(t *testing.T) {
 		t.Fatalf("Failed to run list-units: %v", err)
 	}
 
-	stdout, stderr, err = cluster.Cultctl(m,
+	stdout, stderr, err = cluster.Flockctl(m,
 		"--strict-host-key-checking=false", "status", path.Base(unitFile))
 	if !strings.Contains(stdout, "Loaded: loaded") {
 		t.Errorf("Could not find expected string in status output:\nstdout: %s\nstderr:\nerr: %s",
@@ -371,7 +371,7 @@ func TestListUnitFilesOrder(t *testing.T) {
 	var units []string
 	for i := 1; i <= 20; i++ {
 		unit := fmt.Sprintf("fixtures/units/hello@%02d.service", i)
-		stdout, stderr, err := cluster.Cultctl(m, "submit", unit)
+		stdout, stderr, err := cluster.Flockctl(m, "submit", unit)
 		if err != nil {
 			t.Fatalf("Failed to submit a batch of units: \nstdout: %s\nstder: %s\nerr: %v", stdout, stderr, err)
 		}
@@ -384,7 +384,7 @@ func TestListUnitFilesOrder(t *testing.T) {
 		t.Fatalf("Failed to run list-unit-files: %v", err)
 	}
 
-	stdout, stderr, err := cluster.Cultctl(m, "list-unit-files", "--no-legend", "--fields", "unit")
+	stdout, stderr, err := cluster.Flockctl(m, "list-unit-files", "--no-legend", "--fields", "unit")
 	if err != nil {
 		t.Fatalf("Failed to run list-unit-files:\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
@@ -489,7 +489,7 @@ func replaceUnitCommon(t *testing.T, cmd string, numRUnits int) error {
 			}
 
 			// retrieve content of hello.service, and append to bodiesOrig[]
-			bodyCur, stderr, err := cluster.Cultctl(m, "cat", helloFilename)
+			bodyCur, stderr, err := cluster.Flockctl(m, "cat", helloFilename)
 			if err != nil {
 				return nil, fmt.Errorf("Failed to run cat %s: %v\nstderr: %s", helloFilename, err, stderr)
 			}
@@ -497,7 +497,7 @@ func replaceUnitCommon(t *testing.T, cmd string, numRUnits int) error {
 
 			// generate a new service derived by fixtures, and store it under /tmp
 			curHelloService := path.Join("/tmp", helloFilename)
-			err = util.GenNewCultService(curHelloService, fxtHelloService, "sleep 2", "sleep 1")
+			err = util.GenNewFlockService(curHelloService, fxtHelloService, "sleep 2", "sleep 1")
 			if err != nil {
 				return nil, fmt.Errorf("Failed to generate a temp flock service: %v", err)
 			}
@@ -510,7 +510,7 @@ func replaceUnitCommon(t *testing.T, cmd string, numRUnits int) error {
 			curHelloService := path.Join("/tmp", helloFilename)
 
 			// replace the unit and assert it shows up
-			if stdout, stderr, err := cluster.Cultctl(m, cmd, "--replace", curHelloService); err != nil {
+			if stdout, stderr, err := cluster.Flockctl(m, cmd, "--replace", curHelloService); err != nil {
 				return fmt.Errorf("Unable to replace flock unit: %v\nstdout: %s\nstderr: %s", err, stdout, stderr)
 			}
 			if err := waitForNUnitsCmd(cluster, m, cmd, numUnits); err != nil {
@@ -519,7 +519,7 @@ func replaceUnitCommon(t *testing.T, cmd string, numRUnits int) error {
 
 			// retrieve content of hello.service, and compare it with the
 			// correspondent entry in bodiesOrig[]
-			bodyCur, stderr, err := cluster.Cultctl(m, "cat", helloFilename)
+			bodyCur, stderr, err := cluster.Flockctl(m, "cat", helloFilename)
 			if err != nil {
 				return fmt.Errorf("Failed to run cat %s: %v\nstderr: %s", helloFilename, err, stderr)
 			}
@@ -582,7 +582,7 @@ func launchUnitsCmd(cluster platform.Cluster, m platform.Member, cmd string, num
 		unitFiles = append(unitFiles, path.Base(unitFile))
 	}
 
-	if stdout, stderr, err := cluster.Cultctl(m, args...); err != nil {
+	if stdout, stderr, err := cluster.Flockctl(m, args...); err != nil {
 		return nil,
 			fmt.Errorf("Unable to %s batch of units: \nstdout: %s\nstderr: %s\nerr: %v",
 				cmd, stdout, stderr, err)
@@ -597,7 +597,7 @@ func launchUnitsCmd(cluster platform.Cluster, m platform.Member, cmd string, num
 
 func cleanUnits(cl platform.Cluster, m platform.Member, cmd string, ufs []string, nu int) (err error) {
 	for i := 0; i < nu; i++ {
-		if stdout, stderr, err := cl.Cultctl(m, cmd, ufs[i]); err != nil {
+		if stdout, stderr, err := cl.Flockctl(m, cmd, ufs[i]); err != nil {
 			return fmt.Errorf("Failed to %s unit: %v\nstdout: %s\nstderr: %s", cmd, err, stdout, stderr)
 		}
 	}

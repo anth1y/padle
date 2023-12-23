@@ -48,7 +48,7 @@ Restart an entire directory of units with glob matching, without waiting:
 }
 
 func init() {
-	cmdCult.AddCommand(cmdRestart)
+	cmdFlock.AddCommand(cmdRestart)
 
 	cmdRestart.Flags().IntVar(&sharedFlags.BlockAttempts, "block-attempts", 0, "Wait until the units are stopped/started, performing up to N attempts before giving up. A value of 0 indicates no limit. Does not apply to global units.")
 }

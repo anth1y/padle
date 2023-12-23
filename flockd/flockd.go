@@ -36,16 +36,16 @@ import (
 
 const (
 	DefaultConfigFile = "/etc/flock/flock.conf"
-	CultdDescription  = "flockd is the server component of flock, a simple orchestration system for scheduling systemd units in a cluster."
+	FlockdDescription = "flockd is the server component of flock, a simple orchestration system for scheduling systemd units in a cluster."
 )
 
 func Main() {
 	userset := flag.NewFlagSet("flock", flag.ExitOnError)
 	printVersion := userset.Bool("version", false, "Print the version and exit")
-	cfgPath := userset.String("config", "", fmt.Sprintf("Path to config file. Cult will look for a config at %s by default.", DefaultConfigFile))
+	cfgPath := userset.String("config", "", fmt.Sprintf("Path to config file. Flock will look for a config at %s by default.", DefaultConfigFile))
 
 	userset.Usage = func() {
-		fmt.Fprintf(os.Stderr, "%s\nUsage of %s:\n", CultdDescription, os.Args[0])
+		fmt.Fprintf(os.Stderr, "%s\nUsage of %s:\n", FlockdDescription, os.Args[0])
 		userset.PrintDefaults()
 	}
 
@@ -76,7 +76,7 @@ func Main() {
 
 	cfgset := flag.NewFlagSet("flock", flag.ExitOnError)
 	cfgset.Int("verbosity", 0, "Logging level")
-	cfgset.Var(&pkg.StringSlice{"http://127.0.0.1:2379", "http://127.0.0.1:4001"}, "etcd_servers", "List of etcd endpoints")
+	cfgset.Var(&pkg.StringSlice{"http://127.0.0.1:2379", "http://127.0.0.1:2380"}, "etcd_servers", "List of etcd endpoints")
 	cfgset.String("etcd_username", "", "username for secure etcd communication")
 	cfgset.String("etcd_password", "", "password for secure etcd communication")
 	cfgset.String("etcd_keyfile", "", "SSL key file used to secure etcd communication")
@@ -186,7 +186,7 @@ func Main() {
 }
 
 func getConfig(flagset *flag.FlagSet, userCfgFile string) (*config.Config, error) {
-	opts := globalconf.Options{EnvPrefix: "FLEET_"}
+	opts := globalconf.Options{EnvPrefix: "FLOCK_"}
 
 	if userCfgFile != "" {
 		// Fail hard if a user-provided config is not usable

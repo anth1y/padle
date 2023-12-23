@@ -24,7 +24,7 @@ import (
 )
 
 func TestClientVersionFlag(t *testing.T) {
-	stdout, stderr, err := util.RunCultctl("version")
+	stdout, stderr, err := util.RunFlockctl("version")
 	if err != nil {
 		t.Fatalf("Unexpected error while executing flockctl:\nstdout: %s\nstderr: %s\nerr: %v",
 			stdout, stderr, err)
@@ -36,7 +36,7 @@ func TestClientVersionFlag(t *testing.T) {
 }
 
 func TestClientVersionHelpOutput(t *testing.T) {
-	stdout, stderr, err := util.RunCultctl("help")
+	stdout, stderr, err := util.RunFlockctl("help")
 	if err != nil {
 		t.Fatalf("Unexpected error while executing flockctl:\nstdout: %s\nstderr: %s\nerr: %v",
 			stdout, stderr, err)
@@ -52,9 +52,9 @@ func TestClientHelpFlag(t *testing.T) {
 	var stdout, stderr string
 	for i, tt := range []string{"--help", "-h", "help", ""} {
 		if tt == "" {
-			stdout, stderr, err = util.RunCultctl()
+			stdout, stderr, err = util.RunFlockctl()
 		} else {
-			stdout, stderr, err = util.RunCultctl(tt)
+			stdout, stderr, err = util.RunFlockctl(tt)
 		}
 
 		if err != nil {

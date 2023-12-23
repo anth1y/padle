@@ -3,9 +3,9 @@ FROM alpine:latest
 ADD flockd /usr/local/bin/
 ADD flockctl /usr/local/bin/
 
-ARG CULT_IMG_VER
-ENV CULT_IMG_VER ${CULT_IMG_VER:-v0.13}
-RUN echo $CULT_IMG_VER
+ARG FLOCK_IMG_VER
+ENV FLOCK_IMG_VER ${FLOCK_IMG_VER:-v0.13}
+RUN echo $FLOCK_IMG_VER
 
 # Define default command.
 CMD ["/usr/local/bin/flockd"]

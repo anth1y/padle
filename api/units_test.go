@@ -448,7 +448,7 @@ func TestUnitsSetDesiredState(t *testing.T) {
 
 func makeConflictUO(name string) *schema.UnitOption {
 	return &schema.UnitOption{
-		Section: "X-Cult",
+		Section: "X-Flock",
 		Name:    "Conflicts",
 		Value:   name,
 	}
@@ -456,7 +456,7 @@ func makeConflictUO(name string) *schema.UnitOption {
 
 func makeReplaceUO(name string) *schema.UnitOption {
 	return &schema.UnitOption{
-		Section: "X-Cult",
+		Section: "X-Flock",
 		Name:    "Replaces",
 		Value:   name,
 	}
@@ -464,7 +464,7 @@ func makeReplaceUO(name string) *schema.UnitOption {
 
 func makePeerUO(name string) *schema.UnitOption {
 	return &schema.UnitOption{
-		Section: "X-Cult",
+		Section: "X-Flock",
 		Name:    "MachineOf",
 		Value:   name,
 	}
@@ -472,7 +472,7 @@ func makePeerUO(name string) *schema.UnitOption {
 
 func makeIDUO(name string) *schema.UnitOption {
 	return &schema.UnitOption{
-		Section: "X-Cult",
+		Section: "X-Flock",
 		Name:    "MachineID",
 		Value:   name,
 	}
@@ -643,7 +643,7 @@ func TestValidateOptions(t *testing.T) {
 		{
 			[]*schema.UnitOption{
 				&schema.UnitOption{
-					Section: "X-Cult",
+					Section: "X-Flock",
 					Name:    "Global",
 					Value:   "true",
 				},
@@ -654,7 +654,7 @@ func TestValidateOptions(t *testing.T) {
 		{
 			[]*schema.UnitOption{
 				&schema.UnitOption{
-					Section: "X-Cult",
+					Section: "X-Flock",
 					Name:    "Global",
 					Value:   "true",
 				},
@@ -665,7 +665,7 @@ func TestValidateOptions(t *testing.T) {
 		{
 			[]*schema.UnitOption{
 				&schema.UnitOption{
-					Section: "X-Cult",
+					Section: "X-Flock",
 					Name:    "Global",
 					Value:   "true",
 				},
@@ -677,7 +677,7 @@ func TestValidateOptions(t *testing.T) {
 		{
 			[]*schema.UnitOption{
 				&schema.UnitOption{
-					Section: "X-Cult",
+					Section: "X-Flock",
 					Name:    "Global",
 					Value:   "true",
 				},
@@ -690,7 +690,7 @@ func TestValidateOptions(t *testing.T) {
 		{
 			[]*schema.UnitOption{
 				&schema.UnitOption{
-					Section: "X-Cult",
+					Section: "X-Flock",
 					Name:    "Global",
 					Value:   "true",
 				},
@@ -702,7 +702,7 @@ func TestValidateOptions(t *testing.T) {
 			[]*schema.UnitOption{
 				makeIDUO("abcdefghi"),
 				&schema.UnitOption{
-					Section: "X-Cult",
+					Section: "X-Flock",
 					Name:    "Global",
 					Value:   "true",
 				},
@@ -713,7 +713,7 @@ func TestValidateOptions(t *testing.T) {
 		{
 			[]*schema.UnitOption{
 				&schema.UnitOption{
-					Section: "X-Cult",
+					Section: "X-Flock",
 					Name:    "Global",
 					Value:   "true",
 				},

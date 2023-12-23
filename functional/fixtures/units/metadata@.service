@@ -1,5 +1,5 @@
 [Service]
 ExecStart=/bin/bash -c "while true; do echo Hello, World %i!; sleep 1; done"
 
-[X-Cult]
+[X-Flock]
 MachineMetadata=hostname=%i

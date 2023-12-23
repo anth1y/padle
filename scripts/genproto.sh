@@ -26,13 +26,13 @@ export GOBIN=${PWD}/bin
 export PATH="${GOBIN}:${PATH}"
 
 PROJ_ROOT="${GOPATH}/src/github.com/RocketryLabs"
-CULT_ROOT="${PROJ_ROOT}/flock"
+FLOCK_ROOT="${PROJ_ROOT}/flock"
 GOGOPROTO_ROOT="${GOPATH}/src/github.com/gogo/protobuf"
 GOGOPROTO_PATH="${GOGOPROTO_ROOT}:${GOGOPROTO_ROOT}/protobuf"
 
-rm -f "${CULT_ROOT}"
+rm -f "${FLOCK_ROOT}"
 mkdir -p "${OS_ROOT}"
-ln -s "${PWD}" "${CULT_ROOT}"
+ln -s "${PWD}" "${FLOCK_ROOT}"
 
 # Ensure we have the right version of protoc-gen-gogo by building it every time.
 go install google.golang.org/protobuf/cmd/protoc-gen-go@latest

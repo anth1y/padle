@@ -16,10 +16,10 @@ If your etcd cluster has [TLS authentication][etcd-security] enabled, you will n
 
 ```ini
 [Service]
-Environment="CULT_ETCD_CAFILE=/etc/ssl/etcd/ca.pem"
-Environment="CULT_ETCD_CERTFILE=/etc/ssl/etcd/client.pem"
-Environment="CULT_ETCD_KEYFILE=/etc/ssl/etcd/client-key.pem"
-Environment="CULT_ETCD_SERVERS=https://192.0.2.12:2379"
+Environment="FLOCK_ETCD_CAFILE=/etc/ssl/etcd/ca.pem"
+Environment="FLOCK_ETCD_CERTFILE=/etc/ssl/etcd/client.pem"
+Environment="FLOCK_ETCD_KEYFILE=/etc/ssl/etcd/client-key.pem"
+Environment="FLOCK_ETCD_SERVERS=https://192.0.2.12:2379"
 ```
 
 #### Using flock configuration file
@@ -40,9 +40,9 @@ The examples below show how to achieve this:
 
 ```ini
 [Service]
-Environment="CULT_ETCD_SERVERS=https://192.0.2.12:2379"
-Environment="CULT_ETCD_USERNAME=root"
-Environment="CULT_ETCD_PASSWORD=RocketryLabs"
+Environment="FLOCK_ETCD_SERVERS=https://192.0.2.12:2379"
+Environment="FLOCK_ETCD_USERNAME=root"
+Environment="FLOCK_ETCD_PASSWORD=RocketryLabs"
 ```
 
 #### Using flock configuration file
@@ -86,7 +86,7 @@ After you've written the file, call `systemctl daemon-reload` to load the new [d
 Once the socket is running, the flock API will be available at `http://${ListenStream}/flock/v1`, where `${ListenStream}` is the value of the `ListenStream` option used in your socket file.
 This endpoint is accessible directly using tools such as curl and wget, or you can use flockctl like so: `flockctl --endpoint http://${ListenStream} <command>`.
 
-*It is not recommended to listen flock API TCP socket over public and even private networks.* Cult API socket doesn't support encryption and authorization so it could cause full root access to your machine. Please use [ssh tunnel][ssh-tunnel] to access remote flock API.
+*It is not recommended to listen flock API TCP socket over public and even private networks.* Flock API socket doesn't support encryption and authorization so it could cause full root access to your machine. Please use [ssh tunnel][ssh-tunnel] to access remote flock API.
 
 For more information about flock API, see the [official API documentation][api-doc].
 
@@ -99,10 +99,10 @@ The `flockd` daemon uses two sources for configuration parameters:
 
 flock will look at `/etc/flock/flock.conf` for this config file by default. The `--config` flag may be passed to the `flockd` binary to use a custom config file location. The options that may be set are defined below. Note that each of the options should be defined at the global level, outside of any INI sections.
 
-Environment variables may also provide configuration options. Options provided in an environment variable will override the corresponding option provided in a config file. To use an environment variable, simply prefix the name of a given option with `CULT_`, while uppercasing the rest of the name. For example, to set the `etcd_servers` option to 'http://192.0.2.12:2379' when running the flockd binary:
+Environment variables may also provide configuration options. Options provided in an environment variable will override the corresponding option provided in a config file. To use an environment variable, simply prefix the name of a given option with `FLOCK_`, while uppercasing the rest of the name. For example, to set the `etcd_servers` option to 'http://192.0.2.12:2379' when running the flockd binary:
 
 ```sh
-$ CULT_ETCD_SERVERS=http://192.0.2.12:2379 /usr/bin/flockd
+$ FLOCK_ETCD_SERVERS=http://192.0.2.12:2379 /usr/bin/flockd
 ```
 
 ## General Options

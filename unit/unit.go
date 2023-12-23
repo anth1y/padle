@@ -51,8 +51,8 @@ func mapOptions(opts []*unit.UnitOption) map[string]map[string][]string {
 		}
 
 		var vals []string
-		if opt.Section == "X-Cult" {
-			// The go-systemd parser does not know that our X-Cult options support
+		if opt.Section == "X-Flock" {
+			// The go-systemd parser does not know that our X-Flock options support
 			// multivalue options, so we have to manually parse them here
 			vals = parseMultivalueLine(opt.Value)
 		} else {

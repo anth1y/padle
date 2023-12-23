@@ -36,7 +36,7 @@ Destroyed units are impossible to start unless re-submitted.`,
 }
 
 func init() {
-	cmdCult.AddCommand(cmdDestroy)
+	cmdFlock.AddCommand(cmdDestroy)
 
 	cmdDestroy.Flags().IntVar(&sharedFlags.BlockAttempts, "block-attempts", 0, "Wait until the units are destroyed, performing up to N attempts before giving up. A value of 0 indicates no limit. Does not apply to global units.")
 	cmdDestroy.Flags().BoolVar(&sharedFlags.NoBlock, "no-block", false, "Do not wait until the units are destroyed before exiting. Always the case for global units.")

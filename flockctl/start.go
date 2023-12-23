@@ -47,7 +47,7 @@ Machine metadata is located in the flock configuration file.`,
 }
 
 func init() {
-	cmdCult.AddCommand(cmdStart)
+	cmdFlock.AddCommand(cmdStart)
 
 	cmdStart.Flags().BoolVar(&sharedFlags.Sign, "sign", false, "DEPRECATED - this option cannot be used")
 	cmdStart.Flags().IntVar(&sharedFlags.BlockAttempts, "block-attempts", 0, "Wait until the units are launched, performing up to N attempts before giving up. A value of 0 indicates no limit. Does not apply to global units.")

@@ -26,7 +26,7 @@ import (
 
 const (
 	flockAPIPort = 54728
-	CultTTL      = "3s"
+	FlockTTL     = "3s"
 	cloudConfig  = `#cloud-config
 
 write_files:
@@ -36,8 +36,8 @@ write_files:
     etcd_servers=[{{printf "%q" .EtcdEndpoint}}]
     etcd_key_prefix={{.EtcdKeyPrefix}}
     public_ip={{.IP}}
-    agent_ttl={{.CultAgentTTL}}
-    {{.CultExtra}}
+    agent_ttl={{.FlockAgentTTL}}
+    {{.FlockExtra}}
 
 ssh_authorized_keys:
  - {{printf "%q" .PublicKey}}
@@ -56,7 +56,7 @@ RocketryLabs:
     command: start
     content: |
      [Socket]
-     ListenStream={{printf "%d" .CultAPIPort}}
+     ListenStream={{printf "%d" .FlockAPIPort}}
      Service=flock.service
   - name: flock.service
     command: start
@@ -76,18 +76,18 @@ var (
 type configValues struct {
 	IP            string
 	PublicKey     string
-	Cultd         string
+	Flockd        string
 	EtcdEndpoint  string
 	EtcdKeyPrefix string
-	CultAPIPort   int
-	CultAgentTTL  string
-	CultExtra     string
+	FlockAPIPort  int
+	FlockAgentTTL string
+	FlockExtra    string
 }
 
 func init() {
-	flockdBinPath = os.Getenv("FLEETD_BIN")
+	flockdBinPath = os.Getenv("FLOCKD_BIN")
 	if flockdBinPath == "" {
-		fmt.Println("FLEETD_BIN environment variable must be set")
+		fmt.Println("FLOCKD_BIN environment variable must be set")
 		os.Exit(1)
 	} else if _, err := os.Stat(flockdBinPath); err != nil {
 		fmt.Printf("%v\n", err)
@@ -117,9 +117,9 @@ func BuildCloudConfig(dst io.Writer, ip, etcdEndpoint, etcdKeyPrefix string) err
 		PublicKey:     string(key),
 		EtcdEndpoint:  etcdEndpoint,
 		EtcdKeyPrefix: etcdKeyPrefix,
-		CultAPIPort:   flockAPIPort,
-		CultAgentTTL:  CultTTL,
-		CultExtra:     os.Getenv("FLEETD_TEST_ENV"),
+		FlockAPIPort:  flockAPIPort,
+		FlockAgentTTL: FlockTTL,
+		FlockExtra:    os.Getenv("FLOCKD_TEST_ENV"),
 	}
 
 	return configTemplate.Execute(dst, &values)

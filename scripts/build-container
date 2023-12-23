@@ -28,4 +28,4 @@ cp ${BINARYDIR}/flockd ${BINARYDIR}/flockctl ${IMAGEDIR}
 cp ./Dockerfile ${IMAGEDIR}/Dockerfile
 
 # need to pick a registry
-docker build -t /rocketrylabs/flock:${VERSION} --build-arg CULT_IMG_VER=${VERSION} ${IMAGEDIR}
+docker build -t /rocketrylabs/flock:${VERSION} --build-arg FLOCK_IMG_VER=${VERSION} ${IMAGEDIR}

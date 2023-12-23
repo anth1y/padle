@@ -65,7 +65,7 @@ flockctl list-machines --full`,
 }
 
 func init() {
-	cmdCult.AddCommand(cmdListMachines)
+	cmdFlock.AddCommand(cmdListMachines)
 
 	cmdListMachines.Flags().BoolVar(&sharedFlags.Full, "full", false, "Do not ellipsize fields on output")
 	cmdListMachines.Flags().BoolVar(&sharedFlags.Full, "l", false, "Shorthand for --full")

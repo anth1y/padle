@@ -47,7 +47,7 @@ func init() {
 
 type flockfunc func(args ...string) (string, string, error)
 
-func RunCultctl(args ...string) (string, string, error) {
+func RunFlockctl(args ...string) (string, string, error) {
 	log.Printf("%s %s", flockctlBinPath, strings.Join(args, " "))
 	var stdoutBytes, stderrBytes bytes.Buffer
 	cmd := exec.Command(flockctlBinPath, args...)
@@ -57,7 +57,7 @@ func RunCultctl(args ...string) (string, string, error) {
 	return stdoutBytes.String(), stderrBytes.String(), err
 }
 
-func RunCultctlWithInput(input string, args ...string) (string, string, error) {
+func RunFlockctlWithInput(input string, args ...string) (string, string, error) {
 	log.Printf("%s %s", flockctlBinPath, strings.Join(args, " "))
 	var stdoutBytes, stderrBytes bytes.Buffer
 	cmd := exec.Command(flockctlBinPath, args...)
@@ -191,10 +191,10 @@ func CopyFile(newFile, oldFile string) error {
 	return nil
 }
 
-// GenNewCultService() is a helper for generating a temporary flock service
+// GenNewFlockService() is a helper for generating a temporary flock service
 // that reads from oldFile, replaces oldVal with newVal, and stores the result
 // to newFile.
-func GenNewCultService(newFile, oldFile, newVal, oldVal string) error {
+func GenNewFlockService(newFile, oldFile, newVal, oldVal string) error {
 	input, err := ioutil.ReadFile(oldFile)
 	if err != nil {
 		return err
