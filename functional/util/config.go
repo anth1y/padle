@@ -26,7 +26,7 @@ import (
 
 const (
 	flockAPIPort = 54728
-	FlockTTL      = "3s"
+	FlockTTL     = "3s"
 	cloudConfig  = `#cloud-config
 
 write_files:
@@ -76,18 +76,18 @@ var (
 type configValues struct {
 	IP            string
 	PublicKey     string
-	Flockd         string
+	Flockd        string
 	EtcdEndpoint  string
 	EtcdKeyPrefix string
-	FlockAPIPort   int
-	FlockAgentTTL  string
-	FlockExtra     string
+	FlockAPIPort  int
+	FlockAgentTTL string
+	FlockExtra    string
 }
 
 func init() {
-	flockdBinPath = os.Getenv("FLEETD_BIN")
+	flockdBinPath = os.Getenv("FLOCKD_BIN")
 	if flockdBinPath == "" {
-		fmt.Println("FLEETD_BIN environment variable must be set")
+		fmt.Println("FLOCKD_BIN environment variable must be set")
 		os.Exit(1)
 	} else if _, err := os.Stat(flockdBinPath); err != nil {
 		fmt.Printf("%v\n", err)
@@ -117,9 +117,9 @@ func BuildCloudConfig(dst io.Writer, ip, etcdEndpoint, etcdKeyPrefix string) err
 		PublicKey:     string(key),
 		EtcdEndpoint:  etcdEndpoint,
 		EtcdKeyPrefix: etcdKeyPrefix,
-		FlockAPIPort:   flockAPIPort,
-		FlockAgentTTL:  FlockTTL,
-		FlockExtra:     os.Getenv("FLEETD_TEST_ENV"),
+		FlockAPIPort:  flockAPIPort,
+		FlockAgentTTL: FlockTTL,
+		FlockExtra:    os.Getenv("FLOCKD_TEST_ENV"),
 	}
 
 	return configTemplate.Execute(dst, &values)
