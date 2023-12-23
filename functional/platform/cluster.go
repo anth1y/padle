@@ -35,9 +35,9 @@ type Cluster interface {
 	Destroy(t *testing.T) error
 
 	// client operations
-	Cultctl(m Member, args ...string) (string, string, error)
-	CultctlWithInput(m Member, input string, args ...string) (string, string, error)
-	CultctlWithEnv(m Member, args ...string) (string, string, error)
+	Flockctl(m Member, args ...string) (string, string, error)
+	FlockctlWithInput(m Member, input string, args ...string) (string, string, error)
+	FlockctlWithEnv(m Member, args ...string) (string, string, error)
 	WaitForNUnits(Member, int) (map[string][]util.UnitState, error)
 	WaitForNActiveUnits(Member, int) (map[string][]util.UnitState, error)
 	WaitForNUnitFiles(Member, int) (map[string][]util.UnitFileState, error)

@@ -1,4 +1,4 @@
-## Cult - a distributed init system
+## flock - a distributed init system
 
 flock ties together [systemd][coreos-systemd] and [etcd][etcd] into a simple distributed init system. Think of it as an extension of systemd that operates at the cluster level instead of the machine level.
 

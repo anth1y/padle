@@ -124,19 +124,19 @@ func handleEndpointFlag(m Member, useEnv bool, args *[]string) {
 	}
 }
 
-func (nc *nspawnCluster) Cultctl(m Member, args ...string) (string, string, error) {
+func (nc *nspawnCluster) Flockctl(m Member, args ...string) (string, string, error) {
 	handleEndpointFlag(m, false, &args)
-	return util.RunCultctl(args...)
+	return util.RunFlockctl(args...)
 }
 
-func (nc *nspawnCluster) CultctlWithInput(m Member, input string, args ...string) (string, string, error) {
+func (nc *nspawnCluster) FlockctlWithInput(m Member, input string, args ...string) (string, string, error) {
 	handleEndpointFlag(m, false, &args)
-	return util.RunCultctlWithInput(input, args...)
+	return util.RunFlockctlWithInput(input, args...)
 }
 
-func (nc *nspawnCluster) CultctlWithEnv(m Member, args ...string) (string, string, error) {
+func (nc *nspawnCluster) FlockctlWithEnv(m Member, args ...string) (string, string, error) {
 	handleEndpointFlag(m, true, &args)
-	return util.RunCultctl(args...)
+	return util.RunFlockctl(args...)
 }
 
 // WaitForNUnits runs flockctl list-units to verify the actual number of units
@@ -146,7 +146,7 @@ func (nc *nspawnCluster) WaitForNUnits(m Member, expectedUnits int) (map[string]
 	var nUnits int
 	retStates := make(map[string][]util.UnitState)
 	checkListUnits := func() bool {
-		outListUnits, _, err := nc.Cultctl(m, "list-units", "--no-legend", "--full", "--fields", "unit,active,machine")
+		outListUnits, _, err := nc.Flockctl(m, "list-units", "--no-legend", "--full", "--fields", "unit,active,machine")
 		if err != nil {
 			return false
 		}
@@ -186,7 +186,7 @@ func (nc *nspawnCluster) WaitForNActiveUnits(m Member, count int) (map[string][]
 
 	timeout, err := util.WaitForState(
 		func() bool {
-			stdout, _, err := nc.Cultctl(m, "list-units", "--no-legend", "--full", "--fields", "unit,active,machine")
+			stdout, _, err := nc.Flockctl(m, "list-units", "--no-legend", "--full", "--fields", "unit,active,machine")
 			stdout = strings.TrimSpace(stdout)
 			if err != nil {
 				return false
@@ -225,7 +225,7 @@ func (nc *nspawnCluster) WaitForNUnitFiles(m Member, expectedUnits int) (map[str
 	retStates := make(map[string][]util.UnitFileState)
 
 	checkListUnitFiles := func() bool {
-		outListUnitFiles, _, err := nc.Cultctl(m, "list-unit-files", "--no-legend", "--full", "--fields", "unit,dstate,state")
+		outListUnitFiles, _, err := nc.Flockctl(m, "list-unit-files", "--no-legend", "--full", "--fields", "unit,dstate,state")
 		if err != nil {
 			return false
 		}
@@ -272,7 +272,7 @@ loop:
 		case <-alarm:
 			return machines, fmt.Errorf("failed to find %d machines within %v", count, timeout)
 		case <-ticker:
-			stdout, _, err := nc.Cultctl(m, "list-machines", "--no-legend", "--full", "--fields", "machine")
+			stdout, _, err := nc.Flockctl(m, "list-machines", "--no-legend", "--full", "--fields", "machine")
 			if err != nil {
 				continue
 			}

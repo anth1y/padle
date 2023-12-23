@@ -21,6 +21,6 @@ export VERSION=$(git describe --dirty)
 export GLDFLAGS="-X github.com/RocketryLabs/flock/version.Version=${VERSION}"
 eval $(go env)
 export PATH="${GOROOT}/bin:${PATH}"
-export CULTD_BIN="${CDIR}/bin/flockd"
-export CULTCTL_BIN="${CDIR}/bin/flockctl"
-export CULTD_TEST_ENV="enable_grpc=false"
+export FLOCKD_BIN="${CDIR}/bin/flockd"
+export FLOCKCTL_BIN="${CDIR}/bin/flockctl"
+export FLOCKD_TEST_ENV="enable_grpc=false"

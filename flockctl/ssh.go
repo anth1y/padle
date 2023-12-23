@@ -67,7 +67,7 @@ This command does not work with global units.`,
 }
 
 func init() {
-	cmdCult.AddCommand(cmdSSH)
+	cmdFlock.AddCommand(cmdSSH)
 
 	cmdSSH.Flags().StringVar(&flagMachine, "machine", "", "Open SSH connection to a specific machine.")
 	cmdSSH.Flags().StringVar(&flagUnit, "unit", "", "Open SSH connection to machine running provided unit.")

@@ -36,16 +36,16 @@ import (
 
 const (
 	DefaultConfigFile = "/etc/flock/flock.conf"
-	CultdDescription  = "flockd is the server component of flock, a simple orchestration system for scheduling systemd units in a cluster."
+	FlockdDescription  = "flockd is the server component of flock, a simple orchestration system for scheduling systemd units in a cluster."
 )
 
 func Main() {
 	userset := flag.NewFlagSet("flock", flag.ExitOnError)
 	printVersion := userset.Bool("version", false, "Print the version and exit")
-	cfgPath := userset.String("config", "", fmt.Sprintf("Path to config file. Cult will look for a config at %s by default.", DefaultConfigFile))
+	cfgPath := userset.String("config", "", fmt.Sprintf("Path to config file. Flock will look for a config at %s by default.", DefaultConfigFile))
 
 	userset.Usage = func() {
-		fmt.Fprintf(os.Stderr, "%s\nUsage of %s:\n", CultdDescription, os.Args[0])
+		fmt.Fprintf(os.Stderr, "%s\nUsage of %s:\n", FlockdDescription, os.Args[0])
 		userset.PrintDefaults()
 	}
 

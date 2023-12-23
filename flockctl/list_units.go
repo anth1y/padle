@@ -97,7 +97,7 @@ flockctl list-units --fields=unit,machine`,
 }
 
 func init() {
-	cmdCult.AddCommand(cmdListUnits)
+	cmdFlock.AddCommand(cmdListUnits)
 
 	cmdListUnits.Flags().BoolVar(&sharedFlags.Full, "full", false, "Do not ellipsize fields on output")
 	cmdListUnits.Flags().BoolVar(&sharedFlags.Full, "l", false, "Shorthand for --full")

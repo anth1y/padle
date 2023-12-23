@@ -16,12 +16,12 @@ if ! command -v docker >/dev/null; then
     exit 1
 fi
 
-CULT_ROOT=$(dirname "${BASH_SOURCE}")/..
+FLOCK_ROOT=$(dirname "${BASH_SOURCE}")/..
 
 # build-aci is located in the top src directory until v0.13.0,
 # while it's under ./scripts/ since v0.1.0.
 
-pushd ${CULT_ROOT} >/dev/null
+pushd ${FLOCK_ROOT} >/dev/null
 	echo Building flock binaries...
 	./scripts/build-binary ${VERSION}
 	echo Building container image...

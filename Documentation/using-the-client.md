@@ -14,13 +14,13 @@ flock provides a command-line tool called `flockctl`. The commands provided by
 flockctl --endpoint http://<IP:PORT> list-units
 ```
 
-Alternatively, `--endpoint` can be provided through the `CULTCTL_ENDPOINT` environment variable:
+Alternatively, `--endpoint` can be provided through the `FLOCKCTL_ENDPOINT` environment variable:
 
 ```sh
-CULTCTL_ENDPOINT=http://<IP:[PORT]> flockctl list-units
+FLOCKCTL_ENDPOINT=http://<IP:[PORT]> flockctl list-units
 ```
 
-*It is not recommended to listen flock API TCP socket over public and even private networks.* Cult API socket doesn't support encryption and authorization so it could cause full root access to your machine. Please use [ssh tunnel][ssh-tunnel] to access remote flock API.
+*It is not recommended to listen flock API TCP socket over public and even private networks.* Flock API socket doesn't support encryption and authorization so it could cause full root access to your machine. Please use [ssh tunnel][ssh-tunnel] to access remote flock API.
 
 ### Using etcd Authentication
 
@@ -36,10 +36,10 @@ If you prefer to execute flockctl from an external host (i.e. your laptop), the 
 flockctl --tunnel <IP[:PORT]> list-units
 ```
 
-One can also provide `--tunnel` through the environment variable `CULTCTL_TUNNEL`:
+One can also provide `--tunnel` through the environment variable `FLOCKCTL_TUNNEL`:
 
 ```sh
-CULTCTL_TUNNEL=<IP[:PORT]> flockctl list-units
+FLOCKCTL_TUNNEL=<IP[:PORT]> flockctl list-units
 ```
 
 When using `--tunnel` and `--endpoint` together, it is important to note that all etcd requests will be made through the SSH tunnel.
@@ -54,7 +54,7 @@ flockctl --ssh-username=elroy list-units
 Or
 
 ```sh
-CULTCTL_SSH_USERNAME=elroy flockctl list-units
+FLOCKCTL_SSH_USERNAME=elroy flockctl list-units
 ```
 
 Note: Custom users are not by default part of the `systemd-journal` group which will cause you to see `No journal files were found.`
@@ -289,12 +289,12 @@ $ ssh-add -l
 2048 31:c3:50:2b:44:f9:7f:28:6b:62:96:37:c7:c1:b5:c2 id_rsa (RSA)
 ```
 
-To verify the ssh-agent and remote hosts are properly configured, simply connect directly to a host in the flock cluster using `ssh`. Configure `flockctl` to tunnel through that host by setting the `--tunnel` flag or exporting the `CULTCTL_TUNNEL` environment variable:
+To verify the ssh-agent and remote hosts are properly configured, simply connect directly to a host in the flock cluster using `ssh`. Configure `flockctl` to tunnel through that host by setting the `--tunnel` flag or exporting the `FLOCKCTL_TUNNEL` environment variable:
 
 ```sh
 $ flockctl --tunnel 192.0.2.14:2222 list-units
 ...
-$ CULTCTL_TUNNEL=192.0.2.14:2222 flockctl list-units
+$ FLOCKCTL_TUNNEL=192.0.2.14:2222 flockctl list-units
 ...
 ```
 
@@ -331,14 +331,14 @@ Now, let's get `flockctl` working with these parameters:
 ```sh
 $ vagrant ssh-config | sed -n "s/IdentityFile//gp" | xargs ssh-add
 Identity added: /Users/bcwaldon/.vagrant.d/insecure_private_key (/Users/bcwaldon/.vagrant.d/insecure_private_key)
-$ export CULTCTL_TUNNEL="$(vagrant ssh-config | sed -n "s/[ ]*HostName[ ]*//gp"):$(vagrant ssh-config | sed -n "s/[ ]*Port[ ]*//gp")"
-$ echo $CULTCTL_TUNNEL
+$ export FLOCKCTL_TUNNEL="$(vagrant ssh-config | sed -n "s/[ ]*HostName[ ]*//gp"):$(vagrant ssh-config | sed -n "s/[ ]*Port[ ]*//gp")"
+$ echo $FLOCKCTL_TUNNEL
 127.0.0.1:2222
 $ flockctl list-machines
 ...
 ```
 
-The `ssh-add` command need only be run once for all Vagrant hosts. You will have to set `CULTCTL_TUNNEL` specifically for each vagrant host with which you interact.
+The `ssh-add` command need only be run once for all Vagrant hosts. You will have to set `FLOCKCTL_TUNNEL` specifically for each vagrant host with which you interact.
 
 [deployment-and-configuration]: deployment-and-configuration.md
 [flock-releases]: https://github.com/RocketryLabs/flock/releases

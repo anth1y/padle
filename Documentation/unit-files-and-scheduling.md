@@ -3,7 +3,7 @@
 
 Unit files are the primary means of interacting with flock. They define what you want to do, and how flock should do it.
 
-flock will schedule any valid service, socket, path or timer systemd unit to a machine in the cluster, taking into account a few special properties in the `[X-Cult]` section. If you're new to using systemd unit files, check out the [Getting Started with systemd guide][systemd-guide].
+flock will schedule any valid service, socket, path or timer systemd unit to a machine in the cluster, taking into account a few special properties in the `[X-Flock]` section. If you're new to using systemd unit files, check out the [Getting Started with systemd guide][systemd-guide].
 
 ## Unit Requirements
 
@@ -38,7 +38,7 @@ In versions of flock <= 0.8.0, the following options are available. They are dep
 | `X-ConditionMachineMetadata` | _Deprecated in v0.8.0 in favor of `MachineMetadata`_ |
 | `X-Conflicts` | _Deprecated in v0.8.0 in favor of `Conflicts`_ |
 
-Take the following as an example of how your `[X-Cult]` section could be written:
+Take the following as an example of how your `[X-Flock]` section could be written:
 
 ```
 [Unit]
@@ -47,7 +47,7 @@ Description=Some Monitoring Service
 [Service]
 ExecStart=/bin/monitorme
 
-[X-Cult]
+[X-Flock]
 MachineMetadata=location=chicago
 Conflicts=monitor*
 ```
@@ -81,7 +81,7 @@ ExecStart=/bin/bash -c "while true; do echo my_discovery.service unit file; slee
 [Install]
 WantedBy=my.service
 
-[X-Cult]
+[X-Flock]
 MachineOf=my.service
 ```
 
@@ -91,7 +91,7 @@ If systemd can not enable the unit which has `[Install]` section, flock will int
 
 ## systemd specifiers
 
-When evaluating the `[X-Cult]` section, flock supports a subset of systemd's [specifiers][systemd specifiers] to perform variable substitution. The following specifiers are currently supported:
+When evaluating the `[X-Flock]` section, flock supports a subset of systemd's [specifiers][systemd specifiers] to perform variable substitution. The following specifiers are currently supported:
 
 
 | Specifier   | Description              |
@@ -106,7 +106,7 @@ For more information, refer to the official [systemd documentation][systemd spec
 
 # Unit Scheduling
 
-When working with units, flock distinguishes between two types of units: _non-global_ (the default) and _global_. (A global unit is one with `Global=true` in its `X-Cult` section, as mentioned above).
+When working with units, flock distinguishes between two types of units: _non-global_ (the default) and _global_. (A global unit is one with `Global=true` in its `X-Flock` section, as mentioned above).
 
 Non-global units are scheduled by the flock engine - the engine is responsible for deciding where they should be placed in the cluster. 
 
@@ -135,7 +135,7 @@ Read more about machine IDs in the [official systemd documentation][machine-id].
 The `MachineMetadata` option of a unit file allows you to set conditional metadata required for a machine to be elegible.
 
 ```ini
-[X-Cult]
+[X-Flock]
 MachineMetadata="region=us-east-1" "diskType=SSD"
 ```
 
@@ -148,7 +148,7 @@ region=us-east-1 AND diskType=SSD
 A single key may also be defined multiple times, in which case only one of the conditions needs to be met:
 
 ```ini
-[X-Cult]
+[X-Flock]
 MachineMetadata=region=us-east-1
 MachineMetadata=region=us-west-1
 ```
@@ -162,7 +162,7 @@ region=us-east-1 OR region=us-west-1
 If we combine two previous examples in one:
 
 ```ini
-[X-Cult]
+[X-Flock]
 MachineMetadata="region=us-east-1" "diskType=SSD"
 MachineMetadata=region=us-west-1
 ```
@@ -176,7 +176,7 @@ diskType=SSD AND (region=us-east-1 OR region=us-west-1)
 Grouping metadata pairs onto separate lines has no affect on the matching logic:
 
 ```ini
-[X-Cult]
+[X-Flock]
 MachineMetadata="region=us-east-1" "job=foo"
 MachineMetadata="region=us-west-1" "job=bar"
 ```
@@ -190,7 +190,7 @@ will be interpreted as:
 The previous example schedules at most one unit across your cluster, depending on the first satisfied requirement. If you add `Global=true`:
 
 ```ini
-[X-Cult]
+[X-Flock]
 Global=true
 MachineMetadata="region=us-east-1" "diskType=SSD"
 MachineMetadata=region=us-west-1
@@ -238,7 +238,7 @@ flock supports several [systemd specifiers][systemd-specifiers] to allow require
 For example, a Unit by the name `foo.service`, whose unit contains the following snippet:
 
 ```ini
-[X-Cult]
+[X-Flock]
 MachineOf=%p.socket
 ```
 

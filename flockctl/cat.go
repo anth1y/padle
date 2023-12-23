@@ -31,7 +31,7 @@ the correct version of a unit is running.`,
 }
 
 func init() {
-	cmdCult.AddCommand(cmdCat)
+	cmdFlock.AddCommand(cmdCat)
 }
 
 func runCatUnit(cCmd *cobra.Command, args []string) (exit int) {

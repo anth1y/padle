@@ -46,16 +46,16 @@ func newTestJobFromUnitContents(t *testing.T, name, contents string) *job.Job {
 	return j
 }
 
-func newNamedTestJobWithXCultValues(t *testing.T, name, metadata string) *job.Job {
+func newNamedTestJobWithXFlockValues(t *testing.T, name, metadata string) *job.Job {
 	contents := fmt.Sprintf(`
-[X-Cult]
+[X-Flock]
 %s
 `, metadata)
 	return newTestJobFromUnitContents(t, name, contents)
 }
 
-func newTestJobWithXCultValues(t *testing.T, metadata string) *job.Job {
-	return newNamedTestJobWithXCultValues(t, "pong.service", metadata)
+func newTestJobWithXFlockValues(t *testing.T, metadata string) *job.Job {
+	return newNamedTestJobWithXFlockValues(t, "pong.service", metadata)
 }
 
 func TestAgentLoadUnloadUnit(t *testing.T) {

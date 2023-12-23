@@ -24,7 +24,7 @@ import (
 )
 
 func flockUnit(t *testing.T, opts ...string) unit.UnitFile {
-	contents := "[X-Cult]"
+	contents := "[X-Flock]"
 	for _, v := range opts {
 		contents = fmt.Sprintf("%s\n%s", contents, v)
 	}

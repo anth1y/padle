@@ -26,7 +26,7 @@ import (
 )
 
 func newUnitWithMetadata(t *testing.T, metadata string) unit.UnitFile {
-	contents := fmt.Sprintf("[X-Cult]\nMachineMetadata=%s", metadata)
+	contents := fmt.Sprintf("[X-Flock]\nMachineMetadata=%s", metadata)
 	u, err := unit.NewUnitFile(contents)
 	if err != nil {
 		t.Fatalf("error creating unit from %q: %v", contents, err)
