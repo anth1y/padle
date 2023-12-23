@@ -112,7 +112,7 @@ func (r *EtcdRegistry) statesByMUSKey() (map[MUSKey]*unit.UnitState, error) {
 		Recursive: true,
 	}
 	res, err := r.kAPI.Get(context.Background(), key, opts)
-	if err != nil && !isEtcdError(err, etcd.ErrorCodeKeyNotFound) {
+	if err != nil && !isKeyNotFoundError(err) {
 		return nil, err
 	}
 	if res != nil {
@@ -144,7 +144,7 @@ func (r *EtcdRegistry) stateByMUSKey(uName string) (*unit.UnitState, error) {
 		Recursive: true,
 	}
 	res, err := r.kAPI.Get(context.Background(), key, opts)
-	if err != nil && !isEtcdError(err, etcd.ErrorCodeKeyNotFound) {
+	if err != nil && !isKeyNotFoundError(err) {
 		return nil, err
 	}
 	if res == nil {
@@ -178,7 +178,7 @@ func (r *EtcdRegistry) getUnitState(uName, machID string) (*unit.UnitState, erro
 	key := r.unitStatePath(machID, uName)
 	res, err := r.kAPI.Get(context.Background(), key, nil)
 	if err != nil {
-		if isEtcdError(err, etcd.ErrorCodeKeyNotFound) {
+		if isKeyNotFoundError(err) {
 			err = nil
 		}
 		return nil, err
@@ -222,7 +222,7 @@ func (r *EtcdRegistry) RemoveUnitState(jobName string) error {
 	// TODO(jonboulle): consider https://github.com/RocketryLabs/flock/issues/465
 	legacyKey := r.legacyUnitStatePath(jobName)
 	_, err := r.kAPI.Delete(context.Background(), legacyKey, nil)
-	if err != nil && !isEtcdError(err, etcd.ErrorCodeKeyNotFound) {
+	if err != nil && !isKeyNotFoundError(err) {
 		return err
 	}
 
@@ -232,7 +232,7 @@ func (r *EtcdRegistry) RemoveUnitState(jobName string) error {
 		Recursive: true,
 	}
 	_, err = r.kAPI.Delete(context.Background(), newKey, opts)
-	if err != nil && !isEtcdError(err, etcd.ErrorCodeKeyNotFound) {
+	if err != nil && !isKeyNotFoundError(err) {
 		return err
 	}
 	return nil

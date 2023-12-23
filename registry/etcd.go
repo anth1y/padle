@@ -17,6 +17,7 @@ package registry
 import (
 	"path"
 
+	"go.etcd.io/etcd/api/v3/v3rpc/rpctypes"
 	etcd "go.etcd.io/etcd/client/v3"
 )
 
@@ -39,9 +40,8 @@ func (r *EtcdRegistry) prefixed(p ...string) string {
 	return path.Join(r.keyPrefix, path.Join(p...))
 }
 
-func isEtcdError(err error, code int) bool {
-	eerr, ok := err.(etcd.Error)
-	return ok && eerr.Code == code
+func isKeyNotFoundError(err error) bool {
+	return err == rpctypes.ErrEmptyKey
 }
 
 func (r *EtcdRegistry) IsRegistryReady() bool {

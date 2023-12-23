@@ -39,7 +39,7 @@ func (r *EtcdRegistry) Machines() (machines []machine.MachineState, err error) {
 
 	resp, err := r.kAPI.Get(context.Background(), key, opts)
 	if err != nil {
-		if isEtcdError(err, etcd.ErrorCodeKeyNotFound) {
+		if isKeyNotFoundError(err) {
 			err = nil
 		}
 		return
@@ -139,7 +139,7 @@ func (r *EtcdRegistry) DeleteMachineMetadata(machID string, key string) error {
 func (r *EtcdRegistry) RemoveMachineState(machID string) error {
 	key := r.prefixed(machinePrefix, machID, "object")
 	_, err := r.kAPI.Delete(context.Background(), key, nil)
-	if isEtcdError(err, etcd.ErrorCodeKeyNotFound) {
+	if isKeyNotFoundError(err) {
 		err = nil
 	}
 	return err
