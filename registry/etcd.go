@@ -17,21 +17,21 @@ package registry
 import (
 	"path"
 
-	etcd "go.etcd.io/etcd/client/v2"
+	etcd "go.etcd.io/etcd/client/v3"
 )
 
 const DefaultKeyPrefix = "/_RocketryLabs.com/flock/"
 
-func NewEtcdRegistry(kAPI etcd.KeysAPI, keyPrefix string) *EtcdRegistry {
+func NewEtcdRegistry(etcdClient etcd.Client, keyPrefix string) *EtcdRegistry {
 	return &EtcdRegistry{
-		kAPI:      kAPI,
+		client:    etcdClient,
 		keyPrefix: keyPrefix,
 	}
 }
 
 // EtcdRegistry fulfils the Registry interface and uses etcd as a backend
 type EtcdRegistry struct {
-	kAPI      etcd.KeysAPI
+	client    etcd.Client
 	keyPrefix string
 }
 
