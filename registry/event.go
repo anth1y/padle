@@ -19,7 +19,7 @@ import (
 	"strings"
 	"time"
 
-	etcd "go.etcd.io/etcd/client/v2"
+	etcd "go.etcd.io/etcd/client/v3"
 	"golang.org/x/net/context"
 
 	"github.com/RocketryLabs/flock/log"
@@ -34,11 +34,11 @@ const (
 )
 
 type etcdEventStream struct {
-	kAPI       etcd.KeysAPI
+	client     etcd.Client
 	rootPrefix string
 }
 
-func NewEtcdEventStream(kAPI etcd.KeysAPI, rootPrefix string) pkg.EventStream {
+func NewEtcdEventStream(kAPI etcd.Client, rootPrefix string) pkg.EventStream {
 	return &etcdEventStream{kAPI, rootPrefix}
 }
 
@@ -53,7 +53,7 @@ func (es *etcdEventStream) Next(stop chan struct{}) chan pkg.Event {
 			default:
 			}
 
-			res := watch(es.kAPI, path.Join(es.rootPrefix, jobPrefix), stop)
+			res := watch(es.client, path.Join(es.rootPrefix, jobPrefix), stop)
 			if ev, ok := parse(res, es.rootPrefix); ok {
 				evchan <- ev
 				return
@@ -65,7 +65,7 @@ func (es *etcdEventStream) Next(stop chan struct{}) chan pkg.Event {
 	return evchan
 }
 
-func parse(res *etcd.Response, prefix string) (ev pkg.Event, ok bool) {
+func parse(res *etcd.WatchResponse, prefix string) (ev pkg.Event, ok bool) {
 	if res == nil || res.Node == nil {
 		return
 	}
@@ -86,25 +86,28 @@ func parse(res *etcd.Response, prefix string) (ev pkg.Event, ok bool) {
 	return
 }
 
-func watch(kAPI etcd.KeysAPI, key string, stop chan struct{}) (res *etcd.Response) {
+func watch(client etcd.Client, key string, stop chan struct{}) (res *etcd.WatchResponse) {
 	for res == nil {
 		select {
 		case <-stop:
 			log.Debugf("Gracefully closing etcd watch loop: key=%s", key)
 			return
 		default:
-			opts := &etcd.WatcherOptions{
-				AfterIndex: 0,
-				Recursive:  true,
-			}
-			watcher := kAPI.Watcher(key, opts)
+			// TODO: it doesn't seem like there is an equivalent to `Recursive` (which also watches for changes
+			// in the children) in the new v3 API.
+			// opts := &etcd.OpOption{
+			// 	AfterIndex: 0,
+			// 	Recursive:  true,
+			// }
+			watcher := client.Watcher.Watch(context.Background(), key)
+			// watcher := client.Watcher(key, opts)
 			log.Debugf("Creating etcd watcher: %s", key)
 
-			var err error
-			res, err = watcher.Next(context.Background())
-			if err != nil {
-				log.Errorf("etcd watcher %v returned error: %v", key, err)
+			received, open := <-watcher //watcher.Next(context.Background())
+			if !open {
+				log.Errorf("etcd watch channel has been prematurely closed")
 			}
+			res = &received
 		}
 
 		// Let's not slam the etcd server in the event that we know

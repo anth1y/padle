@@ -18,7 +18,7 @@ import (
 	"reflect"
 	"testing"
 
-	etcd "go.etcd.io/etcd/client/v2"
+	etcd "go.etcd.io/etcd/client/v3"
 
 	"github.com/RocketryLabs/flock/pkg"
 )
