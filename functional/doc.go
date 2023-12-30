@@ -1,4 +1,4 @@
-// Copyright 2015 The cult Authors
+// Copyright 2015 The flock Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-// Cult functional test suite
+// Flock functional test suite
 //
 // These test files must be executed as described in README.md, they are not
 // plain old Go unit tests. ;-)

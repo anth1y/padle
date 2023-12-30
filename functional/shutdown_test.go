@@ -1,4 +1,4 @@
-// Copyright 2016 The cult Authors
+// Copyright 2016 The flock Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -18,10 +18,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/RocketryLabs/cult/functional/platform"
+	"github.com/RocketryLabs/flock/functional/platform"
 )
 
-// Check clean shutdown of cultd under normal circumstances
+// Check clean shutdown of flockd under normal circumstances
 func TestShutdown(t *testing.T) {
 	cluster, err := platform.NewNspawnCluster("smoke")
 	if err != nil {
@@ -38,24 +38,24 @@ func TestShutdown(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	// Stop the cult process.
-	stdout, stderr, err := cluster.MemberCommand(m0, "sudo", "systemctl", "stop", "cult")
+	// Stop the flock process.
+	stdout, stderr, err := cluster.MemberCommand(m0, "sudo", "systemctl", "stop", "flock")
 	if err != nil {
-		t.Fatalf("Failed to stop cult process.\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
+		t.Fatalf("Failed to stop flock process.\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
 
 	// Check expected state after stop.
-	stdout, stderr, err = cluster.MemberCommand(m0, "systemctl", "show", "--property=ActiveState", "cult")
+	stdout, stderr, err = cluster.MemberCommand(m0, "systemctl", "show", "--property=ActiveState", "flock")
 	if strings.TrimSpace(stdout) != "ActiveState=inactive" {
-		t.Fatalf("Cult unit not reported as inactive.\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
+		t.Fatalf("Flock unit not reported as inactive.\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
-	stdout, stderr, err = cluster.MemberCommand(m0, "systemctl", "show", "--property=Result", "cult")
+	stdout, stderr, err = cluster.MemberCommand(m0, "systemctl", "show", "--property=Result", "flock")
 	if strings.TrimSpace(stdout) != "Result=success" {
-		t.Fatalf("Result for cult unit not reported as success.\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
+		t.Fatalf("Result for flock unit not reported as success.\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
 }
 
-// Check clean shutdown of cultd while automatic restart (after failed health check) is in progress
+// Check clean shutdown of flockd while automatic restart (after failed health check) is in progress
 func TestShutdownVsMonitor(t *testing.T) {
 	cluster, err := platform.NewNspawnCluster("smoke")
 	if err != nil {
@@ -83,24 +83,24 @@ func TestShutdownVsMonitor(t *testing.T) {
 	// Wait for the monitor to trigger the restart.
 	//
 	// This will never complete, as long as there is no connectivity.
-	stdout, stderr, err = cluster.MemberCommand(m0, "sudo", "sh", "-c", `'until journalctl -u cult | grep -q "Server monitor triggered: Monitor timed out before successful heartbeat"; do sleep 1; done'`)
+	stdout, stderr, err = cluster.MemberCommand(m0, "sudo", "sh", "-c", `'until journalctl -u flock | grep -q "Server monitor triggered: Monitor timed out before successful heartbeat"; do sleep 1; done'`)
 	if err != nil {
 		t.Fatalf("Failed checking journal message:\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
 
-	// Stop cultd while the restart is still in progress.
-	stdout, stderr, err = cluster.MemberCommand(m0, "sudo", "systemctl", "stop", "cult")
+	// Stop flockd while the restart is still in progress.
+	stdout, stderr, err = cluster.MemberCommand(m0, "sudo", "systemctl", "stop", "flock")
 	if err != nil {
-		t.Fatalf("Failed stopping cult service:\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
+		t.Fatalf("Failed stopping flock service:\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
 
-	// Verify that cultd was shut down cleanly in spite of the concurrent restart.
-	stdout, stderr, err = cluster.MemberCommand(m0, "systemctl", "show", "--property=ActiveState", "cult")
+	// Verify that flockd was shut down cleanly in spite of the concurrent restart.
+	stdout, stderr, err = cluster.MemberCommand(m0, "systemctl", "show", "--property=ActiveState", "flock")
 	if strings.TrimSpace(stdout) != "ActiveState=inactive" {
-		t.Fatalf("Cult unit not reported as inactive:\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
+		t.Fatalf("Flock unit not reported as inactive:\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
-	stdout, stderr, err = cluster.MemberCommand(m0, "systemctl", "show", "--property=Result", "cult")
+	stdout, stderr, err = cluster.MemberCommand(m0, "systemctl", "show", "--property=Result", "flock")
 	if strings.TrimSpace(stdout) != "Result=success" {
-		t.Fatalf("Result for cult unit not reported as success:\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
+		t.Fatalf("Result for flock unit not reported as success:\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
 }

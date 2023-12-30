@@ -1,4 +1,4 @@
-// Copyright 2014-21 The cult Authors
+// Copyright 2014-21 The flock Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -19,14 +19,14 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/RocketryLabs/cult/agent"
-	"github.com/RocketryLabs/cult/job"
-	"github.com/RocketryLabs/cult/machine"
-	"github.com/RocketryLabs/cult/unit"
+	"github.com/RocketryLabs/flock/agent"
+	"github.com/RocketryLabs/flock/job"
+	"github.com/RocketryLabs/flock/machine"
+	"github.com/RocketryLabs/flock/unit"
 )
 
 func newUnitWithMetadata(t *testing.T, metadata string) unit.UnitFile {
-	contents := fmt.Sprintf("[X-Cult]\nMachineMetadata=%s", metadata)
+	contents := fmt.Sprintf("[X-Flock]\nMachineMetadata=%s", metadata)
 	u, err := unit.NewUnitFile(contents)
 	if err != nil {
 		t.Fatalf("error creating unit from %q: %v", contents, err)

@@ -1,4 +1,4 @@
-// Copyright 2014-21 The cult Authors
+// Copyright 2014-21 The flock Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -18,10 +18,10 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/RocketryLabs/cult/job"
-	"github.com/RocketryLabs/cult/machine"
-	"github.com/RocketryLabs/cult/registry"
-	"github.com/RocketryLabs/cult/unit"
+	"github.com/RocketryLabs/flock/job"
+	"github.com/RocketryLabs/flock/machine"
+	"github.com/RocketryLabs/flock/registry"
+	"github.com/RocketryLabs/flock/unit"
 )
 
 // Represents the hash of e.g. an empty unit
@@ -111,13 +111,13 @@ func TestDesiredAgentState(t *testing.T) {
 			[]job.Job{
 				job.Job{
 					Name: "global.service",
-					Unit: newUF(t, "[X-Cult]\nGlobal=true"),
+					Unit: newUF(t, "[X-Flock]\nGlobal=true"),
 				},
 			},
 			map[string]*job.Unit{
 				"global.service": &job.Unit{
 					Name: "global.service",
-					Unit: newUF(t, "[X-Cult]\nGlobal=true"),
+					Unit: newUF(t, "[X-Flock]\nGlobal=true"),
 				},
 			},
 		},
@@ -128,7 +128,7 @@ func TestDesiredAgentState(t *testing.T) {
 				job.Job{
 					Name: "global.mount",
 					Unit: newUF(t, `
-[X-Cult]
+[X-Flock]
 Global=true
 MachineMetadata=dog=woof`),
 				},
@@ -137,7 +137,7 @@ MachineMetadata=dog=woof`),
 				"global.mount": &job.Unit{
 					Name: "global.mount",
 					Unit: newUF(t, `
-[X-Cult]
+[X-Flock]
 Global=true
 MachineMetadata=dog=woof`),
 				},
@@ -150,7 +150,7 @@ MachineMetadata=dog=woof`),
 				job.Job{
 					Name: "global.mount",
 					Unit: newUF(t, `
-[X-Cult]
+[X-Flock]
 Global=true
 MachineMetadata=dog=woof`),
 				},
@@ -163,7 +163,7 @@ MachineMetadata=dog=woof`),
 				job.Job{
 					Name: "global.mount",
 					Unit: newUF(t, `
-[X-Cult]
+[X-Flock]
 Global=true
 MachineMetadata=dog=woof`),
 				},
@@ -185,12 +185,12 @@ MachineMetadata=dog=woof`),
 				},
 				job.Job{
 					Name: "global.service",
-					Unit: newUF(t, "[X-Cult]\nGlobal=true"),
+					Unit: newUF(t, "[X-Flock]\nGlobal=true"),
 				},
 				job.Job{
 					Name: "global.mount",
 					Unit: newUF(t, `
-[X-Cult]
+[X-Flock]
 Global=true
 MachineMetadata=dog=woof`),
 				},
@@ -202,7 +202,7 @@ MachineMetadata=dog=woof`),
 				},
 				"global.service": &job.Unit{
 					Name: "global.service",
-					Unit: newUF(t, "[X-Cult]\nGlobal=true"),
+					Unit: newUF(t, "[X-Flock]\nGlobal=true"),
 				},
 			},
 		},
@@ -220,12 +220,12 @@ MachineMetadata=dog=woof`),
 				},
 				job.Job{
 					Name: "global.service",
-					Unit: newUF(t, "[X-Cult]\nGlobal=true"),
+					Unit: newUF(t, "[X-Flock]\nGlobal=true"),
 				},
 				job.Job{
 					Name: "global.mount",
 					Unit: newUF(t, `
-[X-Cult]
+[X-Flock]
 Global=true
 MachineMetadata=dog=woof`),
 				},
@@ -237,12 +237,12 @@ MachineMetadata=dog=woof`),
 				},
 				"global.service": &job.Unit{
 					Name: "global.service",
-					Unit: newUF(t, "[X-Cult]\nGlobal=true"),
+					Unit: newUF(t, "[X-Flock]\nGlobal=true"),
 				},
 				"global.mount": &job.Unit{
 					Name: "global.mount",
 					Unit: newUF(t, `
-[X-Cult]
+[X-Flock]
 Global=true
 MachineMetadata=dog=woof`),
 				},
@@ -288,21 +288,21 @@ func TestAbleToRun(t *testing.T) {
 		// match MachineID
 		{
 			dState: NewAgentState(&machine.MachineState{ID: "XYZ"}),
-			job:    newTestJobWithXCultValues(t, "MachineID=XYZ"),
+			job:    newTestJobWithXFlockValues(t, "MachineID=XYZ"),
 			want:   job.JobActionSchedule,
 		},
 
 		// mismatch MachineID
 		{
 			dState: NewAgentState(&machine.MachineState{ID: "123"}),
-			job:    newTestJobWithXCultValues(t, "MachineID=XYZ"),
+			job:    newTestJobWithXFlockValues(t, "MachineID=XYZ"),
 			want:   job.JobActionUnschedule,
 		},
 
 		// match MachineMetadata
 		{
 			dState: NewAgentState(&machine.MachineState{ID: "123", Metadata: map[string]string{"region": "us-west"}}),
-			job:    newTestJobWithXCultValues(t, "MachineMetadata=region=us-west"),
+			job:    newTestJobWithXFlockValues(t, "MachineMetadata=region=us-west"),
 			want:   job.JobActionSchedule,
 		},
 
@@ -316,7 +316,7 @@ func TestAbleToRun(t *testing.T) {
 		// mismatch MachineMetadata
 		{
 			dState: NewAgentState(&machine.MachineState{ID: "123", Metadata: map[string]string{"region": "us-west"}}),
-			job:    newTestJobWithXCultValues(t, "MachineMetadata=region=us-east"),
+			job:    newTestJobWithXFlockValues(t, "MachineMetadata=region=us-east"),
 			want:   job.JobActionUnschedule,
 		},
 
@@ -328,7 +328,7 @@ func TestAbleToRun(t *testing.T) {
 					"pong.service": &job.Unit{Name: "pong.service"},
 				},
 			},
-			job:  newTestJobWithXCultValues(t, "MachineOf=pong.service"),
+			job:  newTestJobWithXFlockValues(t, "MachineOf=pong.service"),
 			want: job.JobActionSchedule,
 		},
 
@@ -341,14 +341,14 @@ func TestAbleToRun(t *testing.T) {
 					"pong.service": &job.Unit{Name: "pong.service"},
 				},
 			},
-			job:  newTestJobWithXCultValues(t, "MachineOf=pong.service\nMachineOf=ping.service"),
+			job:  newTestJobWithXFlockValues(t, "MachineOf=pong.service\nMachineOf=ping.service"),
 			want: job.JobActionSchedule,
 		},
 
 		// peer not scheduled locally
 		{
 			dState: NewAgentState(&machine.MachineState{ID: "123"}),
-			job:    newTestJobWithXCultValues(t, "MachineOf=ping.service"),
+			job:    newTestJobWithXFlockValues(t, "MachineOf=ping.service"),
 			want:   job.JobActionUnschedule,
 		},
 
@@ -360,7 +360,7 @@ func TestAbleToRun(t *testing.T) {
 					"ping.service": &job.Unit{Name: "ping.service"},
 				},
 			},
-			job:  newTestJobWithXCultValues(t, "MachineOf=pong.service\nMachineOf=ping.service"),
+			job:  newTestJobWithXFlockValues(t, "MachineOf=pong.service\nMachineOf=ping.service"),
 			want: job.JobActionUnschedule,
 		},
 
@@ -372,7 +372,7 @@ func TestAbleToRun(t *testing.T) {
 					"ping.service": &job.Unit{Name: "ping.service"},
 				},
 			},
-			job:  newTestJobWithXCultValues(t, "Conflicts=pong.service"),
+			job:  newTestJobWithXFlockValues(t, "Conflicts=pong.service"),
 			want: job.JobActionSchedule,
 		},
 
@@ -384,7 +384,7 @@ func TestAbleToRun(t *testing.T) {
 					"ping.service": &job.Unit{Name: "ping.service"},
 				},
 			},
-			job:  newTestJobWithXCultValues(t, "Conflicts=ping.service"),
+			job:  newTestJobWithXFlockValues(t, "Conflicts=ping.service"),
 			want: job.JobActionUnschedule,
 		},
 
@@ -396,7 +396,7 @@ func TestAbleToRun(t *testing.T) {
 					"ping.service": &job.Unit{Name: "ping.service"},
 				},
 			},
-			job:  newTestJobWithXCultValues(t, "Conflicts=pong.service\nConflicts=ping.service"),
+			job:  newTestJobWithXFlockValues(t, "Conflicts=pong.service\nConflicts=ping.service"),
 			want: job.JobActionUnschedule,
 		},
 
@@ -408,7 +408,7 @@ func TestAbleToRun(t *testing.T) {
 					"ping.service": &job.Unit{Name: "ping.service"},
 				},
 			},
-			job:  newTestJobWithXCultValues(t, "Conflicts=pong.service ping.service"),
+			job:  newTestJobWithXFlockValues(t, "Conflicts=pong.service ping.service"),
 			want: job.JobActionUnschedule,
 		},
 
@@ -420,7 +420,7 @@ func TestAbleToRun(t *testing.T) {
 					"ping.service": &job.Unit{Name: "ping.service"},
 				},
 			},
-			job:  newTestJobWithXCultValues(t, "Replaces=pong.service"),
+			job:  newTestJobWithXFlockValues(t, "Replaces=pong.service"),
 			want: job.JobActionSchedule,
 		},
 
@@ -432,7 +432,7 @@ func TestAbleToRun(t *testing.T) {
 					"ping.service": &job.Unit{Name: "ping.service"},
 				},
 			},
-			job:  newTestJobWithXCultValues(t, "Replaces=ping.service"),
+			job:  newTestJobWithXFlockValues(t, "Replaces=ping.service"),
 			want: job.JobActionReschedule,
 		},
 	}
@@ -440,7 +440,7 @@ func TestAbleToRun(t *testing.T) {
 	for i, tt := range tests {
 		got, _ := tt.dState.AbleToRun(tt.job)
 		if got != tt.want {
-			t.Errorf("case %d: expected %t, got %t", i, tt.want, got)
+			t.Errorf("case %d: expected %v, got %v", i, tt.want, got)
 		}
 	}
 }

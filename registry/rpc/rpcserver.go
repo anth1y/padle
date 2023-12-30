@@ -1,4 +1,4 @@
-// Copyright 2016 The cult Authors
+// Copyright 2016 The flock Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -25,11 +25,11 @@ import (
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 
-	"github.com/RocketryLabs/cult/debug"
-	"github.com/RocketryLabs/cult/log"
-	"github.com/RocketryLabs/cult/machine"
-	pb "github.com/RocketryLabs/cult/protobuf"
-	"github.com/RocketryLabs/cult/registry"
+	"github.com/RocketryLabs/flock/debug"
+	"github.com/RocketryLabs/flock/log"
+	"github.com/RocketryLabs/flock/machine"
+	pb "github.com/RocketryLabs/flock/protobuf"
+	"github.com/RocketryLabs/flock/registry"
 )
 
 var debugRPCServer bool = false
@@ -94,7 +94,7 @@ func NewRPCServer(reg registry.Registry, addr string) (*rpcserver, error) {
 	s.hasNonGRPCAgents = false
 	for _, state := range machineStates {
 		if !state.Capabilities.Has(machine.CapGRPC) {
-			log.Info("Cult cluster has non gRPC agents!. Enabled unit state storage into etcd!")
+			log.Info("Flock cluster has non gRPC agents!. Enabled unit state storage into etcd!")
 			s.hasNonGRPCAgents = true
 			break
 		}
@@ -173,7 +173,7 @@ func (s *rpcserver) GetUnits(ctx context.Context, filter *pb.UnitFilter) (*pb.Un
 	units := make([]pb.Unit, 0)
 	units = append(units, s.localRegistry.Units()...)
 
-	// Check if there are etcd cult-based agents in the cluster to share the state
+	// Check if there are etcd flock-based agents in the cluster to share the state
 	if s.hasNonGRPCAgents {
 		log.Debug("Merging etcd with inmemory units in GetUnits()")
 		etcdUnits, err := s.etcdRegistry.Units()
@@ -231,7 +231,7 @@ func (s *rpcserver) GetUnitStates(ctx context.Context, filter *pb.UnitStateFilte
 		}
 	}
 
-	return &pb.UnitStates{states}, nil
+	return &pb.UnitStates{UnitStates: states}, nil
 }
 
 func (s *rpcserver) ClearUnitHeartbeat(ctx context.Context, name *pb.UnitName) (*pb.GenericReply, error) {
@@ -281,7 +281,7 @@ func (s *rpcserver) RemoveUnitState(ctx context.Context, name *pb.UnitName) (*pb
 		defer debug.Exit_(debug.Enter_(name.Name))
 	}
 
-	// Check if there are etcd cult-based agents in the cluster to share the state
+	// Check if there are etcd flock-based agents in the cluster to share the state
 	if s.hasNonGRPCAgents {
 		s.etcdRegistry.RemoveUnitState(name.Name)
 	}
@@ -295,7 +295,7 @@ func (s *rpcserver) SaveUnitState(ctx context.Context, req *pb.SaveUnitStateRequ
 		defer debug.Exit_(debug.Enter_(req))
 	}
 
-	// Check if there are etcd cult-based agents in the cluster to share the state
+	// Check if there are etcd flock-based agents in the cluster to share the state
 	if s.hasNonGRPCAgents {
 		unitState := rpcUnitStateToExtUnitState(req.State)
 		s.etcdRegistry.SaveUnitState(req.Name, unitState, time.Duration(req.TTL)*time.Second)

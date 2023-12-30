@@ -1,4 +1,4 @@
-// Copyright 2014-21 The cult Authors
+// Copyright 2014-21 The flock Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -19,11 +19,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/RocketryLabs/cult/functional/platform"
-	"github.com/RocketryLabs/cult/functional/util"
+	"github.com/RocketryLabs/flock/functional/platform"
+	"github.com/RocketryLabs/flock/functional/util"
 )
 
-// Simulate the shutdown of a single cult node
+// Simulate the shutdown of a single flock node
 func TestNodeShutdown(t *testing.T) {
 	cluster, err := platform.NewNspawnCluster("smoke")
 	if err != nil {
@@ -43,7 +43,7 @@ func TestNodeShutdown(t *testing.T) {
 
 	// Start a unit and ensure it comes up quickly
 	unit := fmt.Sprintf("fixtures/units/pin@%s.service", machines[0])
-	stdout, stderr, err := cluster.Cultctl(m0, "start", unit)
+	stdout, stderr, err := cluster.Flockctl(m0, "start", unit)
 	if err != nil {
 		t.Errorf("Failed starting unit: \nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
@@ -61,9 +61,9 @@ func TestNodeShutdown(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	// Stop the cult process on the first member
-	if stdout, stderr, err = cluster.MemberCommand(m0, "sudo", "systemctl", "stop", "cult"); err != nil {
-		t.Fatalf("Failed stopping cult service:\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
+	// Stop the flock process on the first member
+	if stdout, stderr, err = cluster.MemberCommand(m0, "sudo", "systemctl", "stop", "flock"); err != nil {
+		t.Fatalf("Failed stopping flock service:\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
 
 	// The first member should quickly remove itself from the published
@@ -115,20 +115,20 @@ func TestDetectMachineId(t *testing.T) {
 
 	machineIdFile := "/etc/machine-id"
 
-	// Restart cult service, and check if its systemd status is still active.
-	restartCultService := func(m platform.Member) error {
-		stdout, stderr, err := cluster.MemberCommand(m, "sudo", "systemctl", "restart", "cult.service")
+	// Restart flock service, and check if its systemd status is still active.
+	restartFlockService := func(m platform.Member) error {
+		stdout, stderr, err := cluster.MemberCommand(m, "sudo", "systemctl", "restart", "flock.service")
 		if err != nil {
-			return fmt.Errorf("Failed to restart cult service\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
+			return fmt.Errorf("Failed to restart flock service\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 		}
 
-		stdout, stderr, err = cluster.MemberCommand(m, "systemctl", "show", "--property=ActiveState", "cult")
+		stdout, stderr, err = cluster.MemberCommand(m, "systemctl", "show", "--property=ActiveState", "flock")
 		if strings.TrimSpace(stdout) != "ActiveState=active" {
-			return fmt.Errorf("Cult unit not reported as active:\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
+			return fmt.Errorf("Flock unit not reported as active:\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 		}
-		stdout, stderr, err = cluster.MemberCommand(m, "systemctl", "show", "--property=Result", "cult")
+		stdout, stderr, err = cluster.MemberCommand(m, "systemctl", "show", "--property=Result", "flock")
 		if strings.TrimSpace(stdout) != "Result=success" {
-			return fmt.Errorf("Result for cult unit not reported as success:\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
+			return fmt.Errorf("Result for flock unit not reported as success:\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 		}
 		return nil
 	}
@@ -148,17 +148,17 @@ func TestDetectMachineId(t *testing.T) {
 		t.Fatalf("Failed to replace machine-id\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
 
-	if err := restartCultService(m1); err != nil {
+	if err := restartFlockService(m1); err != nil {
 		t.Fatal(err)
 	}
 
-	// cultd should actually be running, but failing to list machines.
-	// So we should expect a specific error after running cultctl list-machines,
-	// like "googlapi: Error 503: cult server unable to communicate with etcd".
-	stdout, stderr, err = cluster.Cultctl(m1, "list-machines", "--no-legend")
+	// flockd should actually be running, but failing to list machines.
+	// So we should expect a specific error after running flockctl list-machines,
+	// like "googlapi: Error 503: flock server unable to communicate with etcd".
+	stdout, stderr, err = cluster.Flockctl(m1, "list-machines", "--no-legend")
 	if err != nil {
 		if !strings.Contains(err.Error(), "exit status 1") ||
-			!strings.Contains(stderr, "cult server unable to communicate with etcd") {
+			!strings.Contains(stderr, "flock server unable to communicate with etcd") {
 			t.Fatalf("m1: Failed to get list of machines. err: %v\nstdout: %s\nstderr: %s", err, stdout, stderr)
 		}
 		// If both conditions are satisfied, "exit status 1" and
@@ -169,19 +169,19 @@ func TestDetectMachineId(t *testing.T) {
 
 	// Trigger another test case of m0's ID getting different from m1's.
 	// Then it's expected that m0 and m1 would be working properly with distinct
-	// machine IDs, after having restarted cult.service both on m0 and m1.
+	// machine IDs, after having restarted flock.service both on m0 and m1.
 	stdout, stderr, err = cluster.MemberCommand(m0,
 		"echo", util.NewMachineID(), "|", "sudo", "tee", machineIdFile)
 	if err != nil {
 		t.Fatalf("m0: Failed to replace machine-id\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
 
-	// Restart cult service on m0, and see that it's still working.
-	if err := restartCultService(m0); err != nil {
+	// Restart flock service on m0, and see that it's still working.
+	if err := restartFlockService(m0); err != nil {
 		t.Fatal(err)
 	}
 
-	stdout, stderr, err = cluster.Cultctl(m0, "list-machines", "--no-legend")
+	stdout, stderr, err = cluster.Flockctl(m0, "list-machines", "--no-legend")
 	if err != nil {
 		t.Fatalf("m0: error: %v\nstdout: %s\nstderr: %s", err, stdout, stderr)
 	}

@@ -1,4 +1,4 @@
-// Copyright 2016 The cult Authors
+// Copyright 2016 The flock Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -19,8 +19,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/RocketryLabs/cult/functional/platform"
-	"github.com/RocketryLabs/cult/functional/util"
+	"github.com/RocketryLabs/flock/functional/platform"
+	"github.com/RocketryLabs/flock/functional/util"
 )
 
 // Load service and discovery units and test whether discovery unit adds itself as a dependency for the service.
@@ -43,13 +43,13 @@ func TestInstallUnit(t *testing.T) {
 	}
 
 	// Load unit files
-	stdout, stderr, err := cluster.Cultctl(m0, "load", "fixtures/units/hello.service", "fixtures/units/discovery.service")
+	stdout, stderr, err := cluster.Flockctl(m0, "load", "fixtures/units/hello.service", "fixtures/units/discovery.service")
 	if err != nil {
 		t.Fatalf("Failed loading unit files: \nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
 
 	checkState := func(match string) bool {
-		stdout, _, err := cluster.Cultctl(m0, "--strict-host-key-checking=false", "ssh", "discovery.service", "systemctl show --property=ActiveState discovery.service")
+		stdout, _, err := cluster.Flockctl(m0, "--strict-host-key-checking=false", "ssh", "discovery.service", "systemctl show --property=ActiveState discovery.service")
 		if err != nil {
 			t.Logf("Failed getting info using remote systemctl: %v", err)
 		}
@@ -64,7 +64,7 @@ func TestInstallUnit(t *testing.T) {
 	}
 
 	// Start hello.service unit
-	stdout, stderr, err = cluster.Cultctl(m0, "start", "fixtures/units/hello.service")
+	stdout, stderr, err = cluster.Flockctl(m0, "start", "fixtures/units/hello.service")
 	if err != nil {
 		t.Fatalf("Failed starting unit: \nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
@@ -76,7 +76,7 @@ func TestInstallUnit(t *testing.T) {
 	}
 
 	// Stop hello.service unit
-	stdout, stderr, err = cluster.Cultctl(m0, "stop", "fixtures/units/hello.service")
+	stdout, stderr, err = cluster.Flockctl(m0, "stop", "fixtures/units/hello.service")
 	if err != nil {
 		t.Fatalf("Failed stopping unit: \nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}

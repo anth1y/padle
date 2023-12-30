@@ -1,4 +1,4 @@
-// Copyright 2014-21 The cult Authors
+// Copyright 2014-21 The flock Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -17,19 +17,18 @@ package api
 import (
 	"net/http"
 
-	"github.com/RocketryLabs/cult/client"
-	"github.com/RocketryLabs/cult/log"
-	"github.com/RocketryLabs/cult/registry"
-	"github.com/RocketryLabs/cult/version"
-
-	"github.com/prometheus/client_golang/prometheus"
+	"github.com/RocketryLabs/flock/client"
+	"github.com/RocketryLabs/flock/log"
+	"github.com/RocketryLabs/flock/registry"
+	"github.com/RocketryLabs/flock/version"
+	"github.com/prometheus/client_golang/prometheus/promhttp"
 )
 
 func NewServeMux(reg registry.Registry, tokenLimit int) http.Handler {
 	sm := http.NewServeMux()
 	cAPI := &client.RegistryClient{Registry: reg}
 
-	for _, prefix := range []string{"/v1-alpha", "/cult/v1"} {
+	for _, prefix := range []string{"/v1-alpha", "/flock/v1"} {
 		wireUpDiscoveryResource(sm, prefix)
 
 		wireUpMachinesResource(sm, prefix, tokenLimit, cAPI)
@@ -39,7 +38,7 @@ func NewServeMux(reg registry.Registry, tokenLimit int) http.Handler {
 	}
 
 	sm.HandleFunc("/", baseHandler)
-	sm.Handle("/metrics", prometheus.Handler())
+	sm.Handle("/metrics", promhttp.Handler())
 
 	hdlr := http.Handler(sm)
 	hdlr = &loggingMiddleware{hdlr}
@@ -62,7 +61,7 @@ type serverInfoMiddleware struct {
 }
 
 func (si *serverInfoMiddleware) ServeHTTP(rw http.ResponseWriter, req *http.Request) {
-	rw.Header().Set("Server", "cultd/"+version.Version)
+	rw.Header().Set("Server", "flockd/"+version.Version)
 	si.next.ServeHTTP(rw, req)
 }
 

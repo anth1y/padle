@@ -1,4 +1,4 @@
-// Copyright 2014-21 The cult Authors
+// Copyright 2014-21 The flock Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -20,10 +20,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/RocketryLabs/cult/job"
-	"github.com/RocketryLabs/cult/machine"
-	"github.com/RocketryLabs/cult/registry"
-	"github.com/RocketryLabs/cult/unit"
+	"github.com/RocketryLabs/flock/job"
+	"github.com/RocketryLabs/flock/machine"
+	"github.com/RocketryLabs/flock/registry"
+	"github.com/RocketryLabs/flock/unit"
 )
 
 func newTestUnitFromUnitContents(t *testing.T, name, contents string) *job.Unit {
@@ -46,16 +46,16 @@ func newTestJobFromUnitContents(t *testing.T, name, contents string) *job.Job {
 	return j
 }
 
-func newNamedTestJobWithXCultValues(t *testing.T, name, metadata string) *job.Job {
+func newNamedTestJobWithXFlockValues(t *testing.T, name, metadata string) *job.Job {
 	contents := fmt.Sprintf(`
-[X-Cult]
+[X-Flock]
 %s
 `, metadata)
 	return newTestJobFromUnitContents(t, name, contents)
 }
 
-func newTestJobWithXCultValues(t *testing.T, metadata string) *job.Job {
-	return newNamedTestJobWithXCultValues(t, "pong.service", metadata)
+func newTestJobWithXFlockValues(t *testing.T, metadata string) *job.Job {
+	return newNamedTestJobWithXFlockValues(t, "pong.service", metadata)
 }
 
 func TestAgentLoadUnloadUnit(t *testing.T) {

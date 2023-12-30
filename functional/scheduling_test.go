@@ -1,4 +1,4 @@
-// Copyright 2014-21 The cult Authors
+// Copyright 2014-21 The flock Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -23,8 +23,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/RocketryLabs/cult/functional/platform"
-	"github.com/RocketryLabs/cult/functional/util"
+	"github.com/RocketryLabs/flock/functional/platform"
+	"github.com/RocketryLabs/flock/functional/util"
 )
 
 // Start three pairs of services, asserting each pair land on the same
@@ -47,10 +47,10 @@ func TestScheduleMachineOf(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	// Ensure we can SSH into each machine using cultctl
+	// Ensure we can SSH into each machine using flockctl
 	for _, machine := range machines {
-		if stdout, stderr, err := cluster.Cultctl(m0, "--strict-host-key-checking=false", "ssh", machine, "uptime"); err != nil {
-			t.Errorf("Unable to SSH into cult machine: \nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
+		if stdout, stderr, err := cluster.Flockctl(m0, "--strict-host-key-checking=false", "ssh", machine, "uptime"); err != nil {
+			t.Errorf("Unable to SSH into flock machine: \nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 		}
 	}
 
@@ -58,7 +58,7 @@ func TestScheduleMachineOf(t *testing.T) {
 	for i := 0; i < 3; i++ {
 		ping := fmt.Sprintf("fixtures/units/ping.%d.service", i)
 		pong := fmt.Sprintf("fixtures/units/pong.%d.service", i)
-		stdout, stderr, err := cluster.Cultctl(m0, "start", "--no-block", ping, pong)
+		stdout, stderr, err := cluster.Flockctl(m0, "start", "--no-block", ping, pong)
 		if err != nil {
 			t.Errorf("Failed starting units: \nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 		}
@@ -66,7 +66,7 @@ func TestScheduleMachineOf(t *testing.T) {
 
 	// All 6 services should be visible immediately and become ACTIVE
 	// shortly thereafter
-	stdout, stderr, err := cluster.Cultctl(m0, "list-unit-files", "--no-legend")
+	stdout, stderr, err := cluster.Flockctl(m0, "list-unit-files", "--no-legend")
 	if err != nil {
 		t.Fatalf("Failed to run list-unit-files:\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
@@ -113,8 +113,8 @@ func TestScheduleMachineOf(t *testing.T) {
 
 	// Ensure a pair of units migrate together when their host goes down
 	mach := states["ping.1.service"].Machine
-	if stdout, stderr, err = cluster.Cultctl(m0, "--strict-host-key-checking=false", "ssh", mach, "sudo", "systemctl", "stop", "cult"); err != nil {
-		t.Fatalf("Failed to stop cult service:\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
+	if stdout, stderr, err = cluster.Flockctl(m0, "--strict-host-key-checking=false", "ssh", mach, "sudo", "systemctl", "stop", "flock"); err != nil {
+		t.Fatalf("Failed to stop flock service:\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
 
 	var mN platform.Member
@@ -167,16 +167,16 @@ func TestScheduleConflicts(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	// Ensure we can SSH into each machine using cultctl
+	// Ensure we can SSH into each machine using flockctl
 	for _, machine := range machines {
-		if stdout, stderr, err := cluster.Cultctl(m0, "--strict-host-key-checking=false", "ssh", machine, "uptime"); err != nil {
-			t.Errorf("Unable to SSH into cult machine: \nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
+		if stdout, stderr, err := cluster.Flockctl(m0, "--strict-host-key-checking=false", "ssh", machine, "uptime"); err != nil {
+			t.Errorf("Unable to SSH into flock machine: \nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 		}
 	}
 
 	for i := 0; i < 5; i++ {
 		unit := fmt.Sprintf("fixtures/units/conflict.%d.service", i)
-		stdout, stderr, err := cluster.Cultctl(m0, "start", "--no-block", unit)
+		stdout, stderr, err := cluster.Flockctl(m0, "start", "--no-block", unit)
 		if err != nil {
 			t.Errorf("Failed starting unit %s: \nstdout: %s\nstderr: %s\nerr: %v", unit, stdout, stderr, err)
 		}
@@ -184,7 +184,7 @@ func TestScheduleConflicts(t *testing.T) {
 
 	// All 5 services should be visible immediately and 3 should become
 	// ACTIVE shortly thereafter
-	stdout, stderr, err := cluster.Cultctl(m0, "list-unit-files", "--no-legend")
+	stdout, stderr, err := cluster.Flockctl(m0, "list-unit-files", "--no-legend")
 	if err != nil {
 		t.Fatalf("Failed to run list-unit-files:\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
@@ -235,7 +235,7 @@ func TestScheduleOneWayConflict(t *testing.T) {
 
 	// Start a unit that conflicts with a yet-to-be-scheduled unit
 	name := "fixtures/units/conflicts-with-hello.service"
-	if stdout, stderr, err := cluster.Cultctl(m0, "start", "--no-block", name); err != nil {
+	if stdout, stderr, err := cluster.Flockctl(m0, "start", "--no-block", name); err != nil {
 		t.Fatalf("Failed starting unit %s: \nstdout: %s\nstderr: %s\nerr: %v", name, stdout, stderr, err)
 	}
 
@@ -250,13 +250,13 @@ func TestScheduleOneWayConflict(t *testing.T) {
 
 	// Start a unit that has not defined conflicts
 	name = "fixtures/units/hello.service"
-	if stdout, stderr, err := cluster.Cultctl(m0, "start", "--no-block", name); err != nil {
+	if stdout, stderr, err := cluster.Flockctl(m0, "start", "--no-block", name); err != nil {
 		t.Fatalf("Failed starting unit %s: \nstdout: %s\nstderr: %s\nerr: %v", name, stdout, stderr, err)
 	}
 
 	// Both units should show up, but only conflicts-with-hello.service
 	// should report ACTIVE
-	stdout, stderr, err := cluster.Cultctl(m0, "list-unit-files", "--no-legend")
+	stdout, stderr, err := cluster.Flockctl(m0, "list-unit-files", "--no-legend")
 	if err != nil {
 		t.Fatalf("Failed to run list-unit-files:\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
@@ -281,7 +281,7 @@ func TestScheduleOneWayConflict(t *testing.T) {
 
 	// Destroying the conflicting unit should allow the other to start
 	name = "conflicts-with-hello.service"
-	if stdout, stderr, err := cluster.Cultctl(m0, "destroy", name); err != nil {
+	if stdout, stderr, err := cluster.Flockctl(m0, "destroy", name); err != nil {
 		t.Fatalf("Failed destroying %s:\nstdout: %s\nstderr: %s\nerr: %v", name, stdout, stderr, err)
 	}
 
@@ -298,7 +298,7 @@ func TestScheduleOneWayConflict(t *testing.T) {
 	var stdoutBuf, stderrBuf string
 	timeout, err := util.WaitForState(
 		func() bool {
-			stdoutBuf, stderrBuf, err = cluster.Cultctl(m0, "list-units", "--no-legend", "--full", "--fields", "unit,active,machine")
+			stdoutBuf, stderrBuf, err = cluster.Flockctl(m0, "list-units", "--no-legend", "--full", "--fields", "unit,active,machine")
 			if err != nil {
 				return false
 			}
@@ -352,16 +352,16 @@ func TestScheduleMultipleConflicts(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	// Ensure we can SSH into each machine using cultctl
+	// Ensure we can SSH into each machine using flockctl
 	for _, machine := range machines {
-		if stdout, stderr, err := cluster.Cultctl(m0, "--strict-host-key-checking=false", "ssh", machine, "uptime"); err != nil {
-			t.Errorf("Unable to SSH into cult machine: \nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
+		if stdout, stderr, err := cluster.Flockctl(m0, "--strict-host-key-checking=false", "ssh", machine, "uptime"); err != nil {
+			t.Errorf("Unable to SSH into flock machine: \nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 		}
 	}
 
 	for i := 0; i < 3; i++ {
 		unit := fmt.Sprintf("fixtures/units/conflict.multiple.%d.service", i)
-		stdout, stderr, err := cluster.Cultctl(m0, "start", "--no-block", unit)
+		stdout, stderr, err := cluster.Flockctl(m0, "start", "--no-block", unit)
 		if err != nil {
 			t.Errorf("Failed starting unit %s: \nstdout: %s\nstderr: %s\nerr: %v", unit, stdout, stderr, err)
 		}
@@ -369,7 +369,7 @@ func TestScheduleMultipleConflicts(t *testing.T) {
 
 	// All 3 services should be visible immediately and 3 should become
 	// ACTIVE shortly thereafter
-	stdout, stderr, err := cluster.Cultctl(m0, "list-unit-files", "--no-legend")
+	stdout, stderr, err := cluster.Flockctl(m0, "list-unit-files", "--no-legend")
 	if err != nil {
 		t.Fatalf("Failed to run list-unit-files:\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
@@ -429,13 +429,13 @@ func TestScheduleReplace(t *testing.T) {
 		"fixtures/units/replace.2.service",
 		"fixtures/units/replace-kick0.service",
 	}
-	if stdout, stderr, err := cluster.Cultctl(m0, "start", "--no-block", uNames[0]); err != nil {
+	if stdout, stderr, err := cluster.Flockctl(m0, "start", "--no-block", uNames[0]); err != nil {
 		t.Fatalf("Failed starting unit %s: \nstdout: %s\nstderr: %s\nerr: %v", uNames[0], stdout, stderr, err)
 	}
-	if stdout, stderr, err := cluster.Cultctl(m1, "start", "--no-block", uNames[1]); err != nil {
+	if stdout, stderr, err := cluster.Flockctl(m1, "start", "--no-block", uNames[1]); err != nil {
 		t.Fatalf("Failed starting unit %s: \nstdout: %s\nstderr: %s\nerr: %v", uNames[1], stdout, stderr, err)
 	}
-	if stdout, stderr, err := cluster.Cultctl(m1, "start", "--no-block", uNames[2]); err != nil {
+	if stdout, stderr, err := cluster.Flockctl(m1, "start", "--no-block", uNames[2]); err != nil {
 		t.Fatalf("Failed starting unit %s: \nstdout: %s\nstderr: %s\nerr: %v", uNames[2], stdout, stderr, err)
 	}
 
@@ -453,7 +453,7 @@ func TestScheduleReplace(t *testing.T) {
 	// Start a unit replace-kick0.service that replaces replace.0.service
 	// Then the kick0 unit will be scheduled to m0, as m0 is least loaded than m1.
 	// So it's possible to trigger a situation where kick0 could kick the original unit 0.
-	if stdout, stderr, err := cluster.Cultctl(m0, "start", "--no-block", uNames[3]); err != nil {
+	if stdout, stderr, err := cluster.Flockctl(m0, "start", "--no-block", uNames[3]); err != nil {
 		t.Fatalf("Failed starting unit %s: \nstdout: %s\nstderr: %s\nerr: %v", uNames[3], stdout, stderr, err)
 	}
 
@@ -462,7 +462,7 @@ func TestScheduleReplace(t *testing.T) {
 	checkReplacedMachines := func() bool {
 		// Check that 4 units show up
 		nUnits := 4
-		stdout, stderr, err := cluster.Cultctl(m0, "list-unit-files", "--no-legend")
+		stdout, stderr, err := cluster.Flockctl(m0, "list-unit-files", "--no-legend")
 		if err != nil {
 			t.Logf("Failed to run list-unit-files:\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 			return false
@@ -543,21 +543,21 @@ func TestScheduleCircularReplace(t *testing.T) {
 		uNameBase[i] = path.Base(uName)
 	}
 	uName0tmp := path.Join("/tmp", uNameBase[0])
-	err = util.GenNewCultService(uName0tmp, uNames[1],
+	err = util.GenNewFlockService(uName0tmp, uNames[1],
 		"Replaces=replace-kick0.service", "Replaces=replace.0.service")
 	if err != nil {
-		t.Fatalf("Failed to generate a temp cult service: %v", err)
+		t.Fatalf("Failed to generate a temp flock service: %v", err)
 	}
 
 	// Start replace.0 unit that replaces replace-kick0.service,
-	// then cultctl list-unit-files should show only return 1 launched unit.
-	stdout, stderr, err := cluster.Cultctl(m0, "start", "--no-block", uName0tmp)
+	// then flockctl list-unit-files should show only return 1 launched unit.
+	stdout, stderr, err := cluster.Flockctl(m0, "start", "--no-block", uName0tmp)
 	if err != nil {
 		t.Fatalf("Failed starting unit %s: \nstdout: %s\nstderr: %s\nerr: %v",
 			uName0tmp, stdout, stderr, err)
 	}
 
-	stdout, stderr, err = cluster.Cultctl(m0, "list-unit-files", "--no-legend")
+	stdout, stderr, err = cluster.Flockctl(m0, "list-unit-files", "--no-legend")
 	if err != nil {
 		t.Fatalf("Failed to run list-unit-files:\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
@@ -576,10 +576,10 @@ func TestScheduleCircularReplace(t *testing.T) {
 
 	// Start replace-kick0 unit that replaces replace.0.service,
 	// and then check that only 1 unit is active
-	if stdout, stderr, err := cluster.Cultctl(m0, "start", "--no-block", uNames[1]); err != nil {
+	if stdout, stderr, err := cluster.Flockctl(m0, "start", "--no-block", uNames[1]); err != nil {
 		t.Fatalf("Failed starting unit %s: \nstdout: %s\nstderr: %s\nerr: %v", uNames[1], stdout, stderr, err)
 	}
-	stdout, stderr, err = cluster.Cultctl(m0, "list-unit-files", "--no-legend")
+	stdout, stderr, err = cluster.Flockctl(m0, "list-unit-files", "--no-legend")
 	if err != nil {
 		t.Fatalf("Failed to run list-unit-files:\nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
@@ -643,7 +643,7 @@ func TestScheduleConditionMachineID(t *testing.T) {
 [Service]
 ExecStart=/bin/bash -c "while true; do echo Hello, World!; sleep 1; done"
 
-[X-Cult]
+[X-Flock]
 MachineID=%s
 `
 		unitFile, err := util.TempUnit(fmt.Sprintf(contents, machine))
@@ -652,7 +652,7 @@ MachineID=%s
 		}
 		defer os.Remove(unitFile)
 
-		stdout, stderr, err := cluster.Cultctl(m0, "start", unitFile)
+		stdout, stderr, err := cluster.Flockctl(m0, "start", unitFile)
 		if err != nil {
 			t.Fatalf("Failed starting unit file %s: \nstdout: %s\nstderr: %s\nerr: %v", unitFile, stdout, stderr, err)
 		}
@@ -698,7 +698,7 @@ func TestScheduleGlobalUnits(t *testing.T) {
 	}
 
 	// Launch a couple of simple units
-	stdout, stderr, err := cluster.Cultctl(m0, "start", "--no-block", "fixtures/units/hello.service", "fixtures/units/goodbye.service")
+	stdout, stderr, err := cluster.Flockctl(m0, "start", "--no-block", "fixtures/units/hello.service", "fixtures/units/goodbye.service")
 	if err != nil {
 		t.Fatalf("Failed starting units: \nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
@@ -711,7 +711,7 @@ func TestScheduleGlobalUnits(t *testing.T) {
 
 	// Now add a global unit
 	globalLongPath := "fixtures/units/global.service"
-	stdout, stderr, err = cluster.Cultctl(m0, "start", "--no-block", globalLongPath)
+	stdout, stderr, err = cluster.Flockctl(m0, "start", "--no-block", globalLongPath)
 	if err != nil {
 		t.Fatalf("Failed starting unit: \nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
@@ -742,14 +742,14 @@ func TestScheduleGlobalUnits(t *testing.T) {
 		}
 	}
 
-	stdout, stderr, err = cluster.Cultctl(m0, "status", "--no-block", globalBase)
+	stdout, stderr, err = cluster.Flockctl(m0, "status", "--no-block", globalBase)
 	if err != nil {
 		t.Fatalf("Failed getting unit status: \nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
 
 	// restarting global units
 	cmd := "restart"
-	stdout, stderr, err = cluster.Cultctl(m0, cmd, globalBase)
+	stdout, stderr, err = cluster.Flockctl(m0, cmd, globalBase)
 	if err != nil {
 		t.Fatalf("Failed restarting global unit: \nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
@@ -787,7 +787,7 @@ func TestScheduleGlobalConflicts(t *testing.T) {
 	cfGlobal1 := "fixtures/units/conflict-global.1.service"
 
 	// Launch a global unit
-	stdout, stderr, err := cluster.Cultctl(m0, "start", "--no-block", cfGlobal0)
+	stdout, stderr, err := cluster.Flockctl(m0, "start", "--no-block", cfGlobal0)
 	if err != nil {
 		t.Fatalf("Failed starting units: \nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
@@ -799,7 +799,7 @@ func TestScheduleGlobalConflicts(t *testing.T) {
 	}
 
 	// Now add another global unit, which actually should not be started.
-	stdout, stderr, err = cluster.Cultctl(m0, "start", "--no-block", cfGlobal1)
+	stdout, stderr, err = cluster.Flockctl(m0, "start", "--no-block", cfGlobal1)
 	if err != nil {
 		t.Fatalf("Failed starting unit: \nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}

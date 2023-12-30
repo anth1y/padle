@@ -1,4 +1,4 @@
-// Copyright 2014-21 The cult Authors
+// Copyright 2014-21 The flock Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -195,7 +195,7 @@ ExecStop=echo "pong"
 # ignore me, too
 ExecStop=echo post
 
-[X-Cult]
+[X-Flock]
 MachineMetadata=foo=bar
 MachineMetadata=baz=qux
 `
@@ -208,7 +208,7 @@ MachineMetadata=baz=qux
 			"ExecStart": {`echo "ping";`},
 			"ExecStop":  {`echo "pong"`, "echo post"},
 		},
-		"X-Cult": {
+		"X-Flock": {
 			"MachineMetadata": {"foo=bar", "baz=qux"},
 		},
 	}

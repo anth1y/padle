@@ -10,12 +10,12 @@ RocketryLabs:
   units:
   - name: etcd2.service
     command: start
-  - name: home-core-cult.mount
+  - name: home-core-flock.mount
     command: start
     content: |
       [Mount]
-      What=cult
-      Where=/home/core/cult
+      What=flock
+      Where=/home/core/flock
       Type=9p
       Options=rw,trans=virtio,version=9p2000.L
   update:

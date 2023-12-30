@@ -1,4 +1,4 @@
-// Copyright 2014-21 The cult Authors
+// Copyright 2014-21 The flock Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -20,16 +20,16 @@ import (
 	etcd "go.etcd.io/etcd/client/v2"
 	"golang.org/x/net/context"
 
-	"github.com/RocketryLabs/cult/job"
-	"github.com/RocketryLabs/cult/unit"
+	"github.com/RocketryLabs/flock/job"
+	"github.com/RocketryLabs/flock/unit"
 )
 
 // determineJobState decides what the State field of a Job object should
 // be, based on three parameters:
-//  - heartbeat should be the machine ID that is known to have recently
-//    heartbeaten (see UnitHeartbeat) the Unit.
-//  - tgt should be the machine ID to which the Job is currently scheduled
-//  - us should be the most recent UnitState
+//   - heartbeat should be the machine ID that is known to have recently
+//     heartbeaten (see UnitHeartbeat) the Unit.
+//   - tgt should be the machine ID to which the Job is currently scheduled
+//   - us should be the most recent UnitState
 func determineJobState(heartbeat, tgt string, us *unit.UnitState) (state job.JobState) {
 	state = job.JobStateInactive
 

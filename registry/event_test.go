@@ -1,4 +1,4 @@
-// Copyright 2014-21 The cult Authors
+// Copyright 2014-21 The flock Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -18,9 +18,9 @@ import (
 	"reflect"
 	"testing"
 
-	etcd "go.etcd.io/etcd/client/v3"
+	etcd "go.etcd.io/etcd/client/v2"
 
-	"github.com/RocketryLabs/cult/pkg"
+	"github.com/RocketryLabs/flock/pkg"
 )
 
 func TestFilterEtcdEvents(t *testing.T) {
@@ -38,32 +38,32 @@ func TestFilterEtcdEvents(t *testing.T) {
 			ok: false,
 		},
 		{
-			in: "/cult",
+			in: "/flock",
 			ok: false,
 		},
 		{
-			in: "/cult/job",
+			in: "/flock/job",
 			ok: false,
 		},
 		{
-			in: "/cult/job/foo/object",
+			in: "/flock/job/foo/object",
 			ok: false,
 		},
 		{
-			in: "/cult/machine/asdf",
+			in: "/flock/machine/asdf",
 			ok: false,
 		},
 		{
-			in: "/cult/state/asdf",
+			in: "/flock/state/asdf",
 			ok: false,
 		},
 		{
-			in: "/cult/job/foobarbaz/target-state",
+			in: "/flock/job/foobarbaz/target-state",
 			ev: JobTargetStateChangeEvent,
 			ok: true,
 		},
 		{
-			in: "/cult/job/asdf/target",
+			in: "/flock/job/asdf/target",
 			ev: JobTargetChangeEvent,
 			ok: true,
 		},
@@ -71,7 +71,7 @@ func TestFilterEtcdEvents(t *testing.T) {
 
 	for i, tt := range tests {
 		for _, action := range []string{"set", "update", "create", "delete"} {
-			prefix := "/cult"
+			prefix := "/flock"
 
 			res := &etcd.Response{
 				Node: &etcd.Node{

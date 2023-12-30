@@ -1,4 +1,4 @@
-// Copyright 2015 The cult Authors
+// Copyright 2015 The flock Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -25,19 +25,19 @@ import (
 )
 
 const (
-	cultAPIPort = 54728
-	CultTTL     = "3s"
+	flockAPIPort = 54728
+	FlockTTL     = "3s"
 	cloudConfig  = `#cloud-config
 
 write_files:
- - path: /opt/cult/cult.conf
+ - path: /opt/flock/flock.conf
    content: |
     verbosity=2
     etcd_servers=[{{printf "%q" .EtcdEndpoint}}]
     etcd_key_prefix={{.EtcdKeyPrefix}}
     public_ip={{.IP}}
-    agent_ttl={{.CultAgentTTL}}
-    {{.CultExtra}}
+    agent_ttl={{.FlockAgentTTL}}
+    {{.FlockExtra}}
 
 ssh_authorized_keys:
  - {{printf "%q" .PublicKey}}
@@ -50,25 +50,25 @@ RocketryLabs:
       Name=host0
       [Network]
       Address={{.IP}}/16
-  - name: cult.socket
+  - name: flock.socket
     command: start
-  - name: cult-tcp.socket
+  - name: flock-tcp.socket
     command: start
     content: |
      [Socket]
-     ListenStream={{printf "%d" .CultAPIPort}}
-     Service=cult.service
-  - name: cult.service
+     ListenStream={{printf "%d" .FlockAPIPort}}
+     Service=flock.service
+  - name: flock.service
     command: start
     content: |
      [Service]
      Environment=FLEET_METADATA=hostname=%H
-     ExecStart=/opt/cult/cultd -config /opt/cult/cult.conf
+     ExecStart=/opt/flock/flockd -config /opt/flock/flock.conf
 `
 )
 
 var (
-	cultdBinPath  string
+	flockdBinPath  string
 	publicKeyPath  string
 	configTemplate *template.Template
 )
@@ -76,20 +76,20 @@ var (
 type configValues struct {
 	IP            string
 	PublicKey     string
-	Cultd        string
+	Flockd        string
 	EtcdEndpoint  string
 	EtcdKeyPrefix string
-	CultAPIPort  int
-	CultAgentTTL string
-	CultExtra    string
+	FlockAPIPort  int
+	FlockAgentTTL string
+	FlockExtra    string
 }
 
 func init() {
-	cultdBinPath = os.Getenv("FLEETD_BIN")
-	if cultdBinPath == "" {
-		fmt.Println("FLEETD_BIN environment variable must be set")
+	flockdBinPath = os.Getenv("FLOCKD_BIN")
+	if flockdBinPath == "" {
+		fmt.Println("FLOCKD_BIN environment variable must be set")
 		os.Exit(1)
-	} else if _, err := os.Stat(cultdBinPath); err != nil {
+	} else if _, err := os.Stat(flockdBinPath); err != nil {
 		fmt.Printf("%v\n", err)
 		os.Exit(1)
 	}
@@ -117,9 +117,9 @@ func BuildCloudConfig(dst io.Writer, ip, etcdEndpoint, etcdKeyPrefix string) err
 		PublicKey:     string(key),
 		EtcdEndpoint:  etcdEndpoint,
 		EtcdKeyPrefix: etcdKeyPrefix,
-		CultAPIPort:  cultAPIPort,
-		CultAgentTTL: CultTTL,
-		CultExtra:    os.Getenv("FLEETD_TEST_ENV"),
+		FlockAPIPort:  flockAPIPort,
+		FlockAgentTTL: FlockTTL,
+		FlockExtra:    os.Getenv("FLOCKD_TEST_ENV"),
 	}
 
 	return configTemplate.Execute(dst, &values)

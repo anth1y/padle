@@ -17,15 +17,15 @@ if [ -z "$VERSION" ]; then
 	fi
 fi
 
-BINARYDIR=${BINARYDIR:-release/cult-${VERSION}-linux-amd64}
+BINARYDIR=${BINARYDIR:-release/flock-${VERSION}-linux-amd64}
 BUILDDIR=${BUILDDIR:-release}
 
 IMAGEDIR=${BUILDDIR}/image-container
 
 mkdir -p ${IMAGEDIR} ${BINARYDIR}
-cp ${BINARYDIR}/cultd ${BINARYDIR}/cultctl ${IMAGEDIR}
+cp ${BINARYDIR}/flockd ${BINARYDIR}/flockctl ${IMAGEDIR}
 
 cp ./Dockerfile ${IMAGEDIR}/Dockerfile
 
 # need to pick a registry
-docker build -t /rocketrylabs/cult:${VERSION} --build-arg CULT_IMG_VER=${VERSION} ${IMAGEDIR}
+docker build -t /rocketrylabs/flock:${VERSION} --build-arg FLOCK_IMG_VER=${VERSION} ${IMAGEDIR}

@@ -1,4 +1,4 @@
-// Copyright 2014-21 The cult Authors
+// Copyright 2014-21 The flock Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -22,23 +22,23 @@ import (
 	"sync"
 	"time"
 
-	etcd "go.etcd.io/etcd/client/v3"
 	"github.com/coreos/go-systemd/v22/activation"
+	etcd "go.etcd.io/etcd/client/v2"
 
-	"github.com/RocketryLabs/cult/agent"
-	"github.com/RocketryLabs/cult/api"
-	"github.com/RocketryLabs/cult/config"
-	"github.com/RocketryLabs/cult/engine"
-	"github.com/RocketryLabs/cult/heart"
-	"github.com/RocketryLabs/cult/log"
-	"github.com/RocketryLabs/cult/machine"
-	"github.com/RocketryLabs/cult/pkg"
-	"github.com/RocketryLabs/cult/pkg/lease"
-	"github.com/RocketryLabs/cult/registry"
-	"github.com/RocketryLabs/cult/registry/rpc"
-	"github.com/RocketryLabs/cult/systemd"
-	"github.com/RocketryLabs/cult/unit"
-	"github.com/RocketryLabs/cult/version"
+	"github.com/RocketryLabs/flock/agent"
+	"github.com/RocketryLabs/flock/api"
+	"github.com/RocketryLabs/flock/config"
+	"github.com/RocketryLabs/flock/engine"
+	"github.com/RocketryLabs/flock/heart"
+	"github.com/RocketryLabs/flock/log"
+	"github.com/RocketryLabs/flock/machine"
+	"github.com/RocketryLabs/flock/pkg"
+	"github.com/RocketryLabs/flock/pkg/lease"
+	"github.com/RocketryLabs/flock/registry"
+	"github.com/RocketryLabs/flock/registry/rpc"
+	"github.com/RocketryLabs/flock/systemd"
+	"github.com/RocketryLabs/flock/unit"
+	"github.com/RocketryLabs/flock/version"
 )
 
 const (
@@ -149,7 +149,7 @@ func New(cfg config.Config, listeners []net.Listener) (*Server, error) {
 	}
 
 	if len(listeners) == 0 {
-		listeners, err = activation.Listeners(false)
+		listeners, err = activation.Listeners()
 		if err != nil {
 			return nil, err
 		}
@@ -164,17 +164,17 @@ func New(cfg config.Config, listeners []net.Listener) (*Server, error) {
 	eIval := time.Duration(cfg.EngineReconcileInterval*1000) * time.Millisecond
 
 	srv := Server{
-		agent:       a,
-		aReconciler: ar,
-		usGen:       gen,
-		usPub:       pub,
-		engine:      e,
-		mach:        mach,
-		hrt:         hrt,
-		mon:         mon,
-		api:         apiServer,
-		killc:       make(chan struct{}),
-		stopc:       nil,
+		agent:                   a,
+		aReconciler:             ar,
+		usGen:                   gen,
+		usPub:                   pub,
+		engine:                  e,
+		mach:                    mach,
+		hrt:                     hrt,
+		mon:                     mon,
+		api:                     apiServer,
+		killc:                   make(chan struct{}),
+		stopc:                   nil,
 		engineReconcileInterval: eIval,
 		disableEngine:           cfg.DisableEngine,
 		reconfigServer:          false,

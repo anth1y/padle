@@ -10,4 +10,4 @@ fi
 
 vagrant up
 ARGS=`for i in "$@"; do printf '%q ' "$i"; done`
-vagrant ssh core-01 -c "sudo ~/cult/functional/test $ARGS"
+vagrant ssh core-01 -c "sudo ~/flock/functional/test $ARGS"

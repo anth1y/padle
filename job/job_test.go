@@ -1,4 +1,4 @@
-// Copyright 2014-21 The cult Authors
+// Copyright 2014-21 The flock Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -19,8 +19,8 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/RocketryLabs/cult/pkg"
-	"github.com/RocketryLabs/cult/unit"
+	"github.com/RocketryLabs/flock/pkg"
+	"github.com/RocketryLabs/flock/unit"
 )
 
 func newUnit(t *testing.T, str string) *unit.UnitFile {
@@ -47,11 +47,11 @@ func TestJobPeers(t *testing.T) {
 		// no values should be fine
 		{``, []string{}},
 		// single value should be fine
-		{`[X-Cult]
+		{`[X-Flock]
 MachineOf="lol.service"
 `, []string{"lol.service"}},
 		// multiple values should be fine
-		{`[X-Cult]
+		{`[X-Flock]
 MachineOf="foo.service" "bar.service"
 `, []string{"foo.service", "bar.service"}},
 	}
@@ -74,21 +74,21 @@ func TestJobConflicts(t *testing.T) {
 		{`[Unit]
 Description=Testing
 
-[X-Cult]
+[X-Flock]
 Conflicts=*bar*
 `, []string{"*bar*"}},
 		{``, []string{}},
 		{`[Unit]
 Description=Testing
 
-[X-Cult]
+[X-Flock]
 Conflicts=*bar* *foo*
 `, []string{"*bar*", "*foo*"}},
 		{``, []string{}},
 		{`[Unit]
 Description=Testing
 
-[X-Cult]
+[X-Flock]
 Conflicts=*bar*
 Conflicts=*foo*
 `, []string{"*bar*", "*foo*"}},
@@ -112,7 +112,7 @@ func TestJobReplaces(t *testing.T) {
 		{`[Unit]
 Description=Testing
 
-[X-Cult]
+[X-Flock]
 Replaces=*bar*
 `, []string{"*bar*"}},
 	}
@@ -133,24 +133,24 @@ func TestParseRequirements(t *testing.T) {
 	}{
 		// No reqs should be fine
 		{``, map[string][]string{}},
-		{`[X-Cult]`, map[string][]string{}},
+		{`[X-Flock]`, map[string][]string{}},
 		// Simple req is fine
 		{
-			"[X-Cult]\nFoo=bar",
+			"[X-Flock]\nFoo=bar",
 			map[string][]string{"Foo": []string{"bar"}},
 		},
 		// Deprecated prefixes should be unmutated
 		{
-			"[X-Cult]\nX-Foo=bar",
+			"[X-Flock]\nX-Foo=bar",
 			map[string][]string{"X-Foo": []string{"bar"}},
 		},
 		{
-			"[X-Cult]\nX-ConditionFoo=bar",
+			"[X-Flock]\nX-ConditionFoo=bar",
 			map[string][]string{"X-ConditionFoo": []string{"bar"}},
 		},
 		// Multiple values are fine
 		{
-			`[X-Cult]
+			`[X-Flock]
 Foo=asdf
 Foo=qwer
 `,
@@ -158,7 +158,7 @@ Foo=qwer
 		},
 		// Multiple values with different prefixes
 		{
-			`[X-Cult]
+			`[X-Flock]
 Dog=Woof
 X-Dog=Yap
 X-ConditionDog=Howl
@@ -171,7 +171,7 @@ X-ConditionDog=Howl
 		},
 		// Multiple values stacking with the same key
 		{
-			`[X-Cult]
+			`[X-Flock]
 Foo=Bar
 Foo=Baz
 Ping=Pong
@@ -194,7 +194,7 @@ Ping=Pang
 
 func TestParseRequirementsInstanceUnit(t *testing.T) {
 	contents := `
-[X-Cult]
+[X-Flock]
 Foo=%n
 Bar=%N
 Baz=%p
@@ -260,13 +260,13 @@ func TestJobConditionMachineID(t *testing.T) {
 	}{
 		// No value provided
 		{
-			`[X-Cult]`,
+			`[X-Flock]`,
 			"",
 			false,
 		},
 		// Simplest case
 		{
-			`[X-Cult]
+			`[X-Flock]
 MachineID=123
 `,
 			"123",
@@ -276,7 +276,7 @@ MachineID=123
 		// First value wins
 		// TODO(bcwaldon): maybe the last one should win?
 		{
-			`[X-Cult]
+			`[X-Flock]
 MachineID="123" "456"
 `,
 			"123",
@@ -284,7 +284,7 @@ MachineID="123" "456"
 		},
 		// Ensure we fall back to the deprecated prefix
 		{
-			`[X-Cult]
+			`[X-Flock]
 X-ConditionMachineID="123" "456"
 `,
 			"123",
@@ -292,7 +292,7 @@ X-ConditionMachineID="123" "456"
 		},
 		// Fall back to the deprecated prefix only if the modern syntax is absent
 		{
-			`[X-Cult]
+			`[X-Flock]
 X-ConditionMachineID="456"
 MachineID="123"
 `,
@@ -300,7 +300,7 @@ MachineID="123"
 			true,
 		},
 		{
-			`[X-Cult]
+			`[X-Flock]
 MachineID="123"
 X-ConditionMachineID="456"
 `,
@@ -310,7 +310,7 @@ X-ConditionMachineID="456"
 
 		// Ensure we fall back to the legacy boot ID option
 		{
-			`[X-Cult]
+			`[X-Flock]
 X-ConditionMachineBootID=123
 `,
 			"123",
@@ -319,7 +319,7 @@ X-ConditionMachineBootID=123
 
 		// Fall back to legacy option only if non-boot ID is absent
 		{
-			`[X-Cult]
+			`[X-Flock]
 X-ConditionMachineBootID=123
 X-ConditionMachineID=456
 `,
@@ -327,7 +327,7 @@ X-ConditionMachineID=456
 			true,
 		},
 		{
-			`[X-Cult]
+			`[X-Flock]
 X-ConditionMachineBootID=123
 MachineID=456
 `,
@@ -357,12 +357,12 @@ func TestJobRequiredMetadata(t *testing.T) {
 	}{
 		// no metadata
 		{
-			`[X-Cult]`,
+			`[X-Flock]`,
 			map[string]pkg.Set{},
 		},
 		// simplest case - one key/value
 		{
-			`[X-Cult]
+			`[X-Flock]
 MachineMetadata=foo=bar`,
 			map[string]pkg.Set{
 				"foo": pkg.NewUnsafeSet("bar"),
@@ -370,7 +370,7 @@ MachineMetadata=foo=bar`,
 		},
 		// multiple different values for a key in one line
 		{
-			`[X-Cult]
+			`[X-Flock]
 MachineMetadata="foo=bar" "foo=baz"`,
 			map[string]pkg.Set{
 				"foo": pkg.NewUnsafeSet("bar", "baz"),
@@ -378,7 +378,7 @@ MachineMetadata="foo=bar" "foo=baz"`,
 		},
 		// multiple different values for a key in different lines
 		{
-			`[X-Cult]
+			`[X-Flock]
 MachineMetadata=foo=bar
 MachineMetadata=foo=baz
 MachineMetadata=foo=asdf`,
@@ -388,7 +388,7 @@ MachineMetadata=foo=asdf`,
 		},
 		// multiple different key-value pairs in a single line
 		{
-			`[X-Cult]
+			`[X-Flock]
 MachineMetadata="foo=bar" "duck=quack"`,
 			map[string]pkg.Set{
 				"foo":  pkg.NewUnsafeSet("bar"),
@@ -397,7 +397,7 @@ MachineMetadata="foo=bar" "duck=quack"`,
 		},
 		// multiple different key-value pairs in different lines
 		{
-			`[X-Cult]
+			`[X-Flock]
 MachineMetadata=foo=bar
 MachineMetadata=dog=woof
 MachineMetadata=cat=miaow`,
@@ -409,7 +409,7 @@ MachineMetadata=cat=miaow`,
 		},
 		// support deprecated prefixed syntax
 		{
-			`[X-Cult]
+			`[X-Flock]
 X-ConditionMachineMetadata=foo=bar`,
 			map[string]pkg.Set{
 				"foo": pkg.NewUnsafeSet("bar"),
@@ -417,7 +417,7 @@ X-ConditionMachineMetadata=foo=bar`,
 		},
 		// support deprecated prefixed syntax mixed with modern syntax
 		{
-			`[X-Cult]
+			`[X-Flock]
 MachineMetadata=foo=bar
 X-ConditionMachineMetadata=foo=asdf`,
 			map[string]pkg.Set{
@@ -426,23 +426,23 @@ X-ConditionMachineMetadata=foo=asdf`,
 		},
 		// bad fields just get ignored
 		{
-			`[X-Cult]
+			`[X-Flock]
 MachineMetadata=foo=`,
 			map[string]pkg.Set{},
 		},
 		{
-			`[X-Cult]
+			`[X-Flock]
 MachineMetadata==asdf`,
 			map[string]pkg.Set{},
 		},
 		{
-			`[X-Cult]
+			`[X-Flock]
 MachineMetadata=foo=asdf=WHAT`,
 			map[string]pkg.Set{},
 		},
 		// mix everything up
 		{
-			`[X-Cult]
+			`[X-Flock]
 MachineMetadata=ignored=
 MachineMetadata=oh=yeah
 MachineMetadata=whynot=zoidberg
@@ -535,26 +535,26 @@ func TestUnitIsGlobal(t *testing.T) {
 		// no relevant sections
 		{"foobarbaz", false},
 		{"[Service]\nExecStart=/bin/true", false},
-		{"[X-Cult]\nMachineOf=bar", false},
+		{"[X-Flock]\nMachineOf=bar", false},
 		{"Global=true", false},
 		// specified in wrong section
 		{"[Service]\nGlobal=true", false},
 		// bad values
-		{"[X-Cult]\nMachineOf=bar\nGlobal=false", false},
-		{"[X-Cult]\nMachineOf=bar\nGlobal=what", false},
-		{"[X-Cult]\nX-Global=true", false},
-		{"[X-Cult]\nX-ConditionGlobal=true", false},
+		{"[X-Flock]\nMachineOf=bar\nGlobal=false", false},
+		{"[X-Flock]\nMachineOf=bar\nGlobal=what", false},
+		{"[X-Flock]\nX-Global=true", false},
+		{"[X-Flock]\nX-ConditionGlobal=true", false},
 		// correct specifications
-		{"[X-Cult]\nMachineOf=foo\nGlobal=true", true},
-		{"[X-Cult]\nMachineOf=foo\nGlobal=True", true},
-		{"[X-Cult]\nMachineOf=foo\nGlobal=Yes", true},
-		{"[X-Cult]\nMachineOf=foo\nGlobal=On", true},
-		{"[X-Cult]\nMachineOf=foo\nGlobal=1", true},
-		{"[X-Cult]\nMachineOf=foo\nGlobal=t", true},
-		{"[X-Cult]\nMachineOf=foo\nGlobal=12", false},
+		{"[X-Flock]\nMachineOf=foo\nGlobal=true", true},
+		{"[X-Flock]\nMachineOf=foo\nGlobal=True", true},
+		{"[X-Flock]\nMachineOf=foo\nGlobal=Yes", true},
+		{"[X-Flock]\nMachineOf=foo\nGlobal=On", true},
+		{"[X-Flock]\nMachineOf=foo\nGlobal=1", true},
+		{"[X-Flock]\nMachineOf=foo\nGlobal=t", true},
+		{"[X-Flock]\nMachineOf=foo\nGlobal=12", false},
 		// multiple parameters - last wins
-		{"[X-Cult]\nGlobal=true\nGlobal=false", false},
-		{"[X-Cult]\nGlobal=false\nGlobal=true", true},
+		{"[X-Flock]\nGlobal=true\nGlobal=false", false},
+		{"[X-Flock]\nGlobal=false\nGlobal=true", true},
 	} {
 		u := Unit{
 			Unit: *newUnit(t, tt.contents),
@@ -608,7 +608,7 @@ func TestValidateRequirements(t *testing.T) {
 		"Replaces=foo",
 	}
 	for i, req := range tests {
-		contents := fmt.Sprintf("[X-Cult]\n%s", req)
+		contents := fmt.Sprintf("[X-Flock]\n%s", req)
 		j := NewJob("echo.service", *newUnit(t, contents))
 		if err := j.ValidateRequirements(); err != nil {
 			t.Errorf("case %d: unexpected non-nil error for req %q: %v", i, req, err)
@@ -629,7 +629,7 @@ func TestBadValidateRequirements(t *testing.T) {
 		"X-ConditionMetadata=foo=foo",
 	}
 	for i, req := range tests {
-		contents := fmt.Sprintf("[X-Cult]\n%s", req)
+		contents := fmt.Sprintf("[X-Flock]\n%s", req)
 		j := NewJob("echo.service", *newUnit(t, contents))
 		if err := j.ValidateRequirements(); err == nil {
 			t.Errorf("case %d: unexpected nil error for requirement: %q", i, req)

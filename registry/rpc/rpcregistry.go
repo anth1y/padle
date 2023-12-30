@@ -1,4 +1,4 @@
-// Copyright 2016 The cult Authors
+// Copyright 2016 The flock Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -24,12 +24,12 @@ import (
 	"golang.org/x/net/context"
 	"google.golang.org/grpc"
 
-	"github.com/RocketryLabs/cult/debug"
-	"github.com/RocketryLabs/cult/job"
-	"github.com/RocketryLabs/cult/log"
-	"github.com/RocketryLabs/cult/machine"
-	pb "github.com/RocketryLabs/cult/protobuf"
-	"github.com/RocketryLabs/cult/unit"
+	"github.com/RocketryLabs/flock/debug"
+	"github.com/RocketryLabs/flock/job"
+	"github.com/RocketryLabs/flock/log"
+	"github.com/RocketryLabs/flock/machine"
+	pb "github.com/RocketryLabs/flock/protobuf"
+	"github.com/RocketryLabs/flock/unit"
 )
 
 var DebugRPCRegistry bool = false
@@ -39,7 +39,7 @@ type RPCRegistry struct {
 	mu             *sync.Mutex
 	registryClient pb.RegistryClient
 	registryConn   *grpc.ClientConn
-	balancer       *simpleBalancer
+	// balancer       *simpleBalancer
 }
 
 func NewRPCRegistry(dialer func(string, time.Duration) (net.Conn, error)) *RPCRegistry {
@@ -60,18 +60,21 @@ func (r *RPCRegistry) getClient() pb.RegistryClient {
 
 func (r *RPCRegistry) Connect() {
 	// We want the connection operation to block and constantly reconnect using grpc backoff
-	log.Info("Starting gRPC connection to cult-engine...")
-	ep_engines := []string{":cult-engine:"}
-	r.balancer = newSimpleBalancer(ep_engines)
+	log.Info("Starting gRPC connection to flock-engine...")
+	ep_engines := []string{":flock-engine:"}
+	// TODO: consider adding back in a balancer in the future.
+	// r.balancer = newSimpleBalancer(ep_engines)
+	// resolver.Register()
+	// balancer.Register()
 	connection, err := grpc.Dial(ep_engines[0],
 		grpc.WithTimeout(12*time.Second), grpc.WithInsecure(),
-		grpc.WithDialer(r.dialer), grpc.WithBlock(), grpc.WithBalancer(r.balancer))
+		grpc.WithDialer(r.dialer), grpc.WithBlock())
 	if err != nil {
 		log.Fatalf("Unable to dial to registry: %s", err)
 	}
 	r.registryConn = connection
 	r.registryClient = pb.NewRegistryClient(r.registryConn)
-	log.Info("Connected succesfully to cult-engine via grpc!")
+	log.Info("Connected succesfully to flock-engine via grpc!")
 }
 
 func (r *RPCRegistry) Close() {
@@ -81,12 +84,13 @@ func (r *RPCRegistry) Close() {
 func (r *RPCRegistry) IsRegistryReady() bool {
 	if r.registryConn != nil {
 		hasConn := false
-		if r.balancer != nil {
-			select {
-			case <-r.balancer.readyc:
-				hasConn = true
-			}
-		}
+		// if r.balancer != nil {
+		// 	select {
+		// 	case <-r.balancer.readyc:
+		// 		// we would hit this point if balancer.readyc was closed (as it is when we call "Up()")
+		// 		hasConn = true
+		// 	}
+		// }
 
 		status, err := r.Status()
 		if err != nil {
@@ -120,7 +124,7 @@ func (r *RPCRegistry) ClearUnitHeartbeat(unitName string) {
 		defer debug.Exit_(debug.Enter_(unitName))
 	}
 
-	r.getClient().ClearUnitHeartbeat(r.ctx(), &pb.UnitName{unitName})
+	r.getClient().ClearUnitHeartbeat(r.ctx(), &pb.UnitName{Name: unitName})
 }
 
 func (r *RPCRegistry) CreateUnit(j *job.Unit) error {
@@ -138,7 +142,7 @@ func (r *RPCRegistry) DestroyUnit(unitName string) error {
 		defer debug.Exit_(debug.Enter_(unitName))
 	}
 
-	_, err := r.getClient().DestroyUnit(r.ctx(), &pb.UnitName{unitName})
+	_, err := r.getClient().DestroyUnit(r.ctx(), &pb.UnitName{Name: unitName})
 	return err
 }
 
@@ -160,7 +164,7 @@ func (r *RPCRegistry) RemoveMachineState(machID string) error {
 }
 
 func (r *RPCRegistry) RemoveUnitState(unitName string) error {
-	_, err := r.getClient().RemoveUnitState(r.ctx(), &pb.UnitName{unitName})
+	_, err := r.getClient().RemoveUnitState(r.ctx(), &pb.UnitName{Name: unitName})
 	return err
 }
 
@@ -267,7 +271,7 @@ func (r *RPCRegistry) ScheduledUnit(unitName string) (*job.ScheduledUnit, error)
 		defer debug.Exit_(debug.Enter_(unitName))
 	}
 
-	maybeSchedUnit, err := r.getClient().GetScheduledUnit(r.ctx(), &pb.UnitName{unitName})
+	maybeSchedUnit, err := r.getClient().GetScheduledUnit(r.ctx(), &pb.UnitName{Name: unitName})
 
 	if err != nil {
 		return nil, err
@@ -291,7 +295,7 @@ func (r *RPCRegistry) Unit(unitName string) (*job.Unit, error) {
 		defer debug.Exit_(debug.Enter_(unitName))
 	}
 
-	maybeUnit, err := r.getClient().GetUnit(r.ctx(), &pb.UnitName{unitName})
+	maybeUnit, err := r.getClient().GetUnit(r.ctx(), &pb.UnitName{Name: unitName})
 	if err != nil {
 		return nil, err
 	}
@@ -327,7 +331,7 @@ func (r *RPCRegistry) UnitState(unitName string) (*unit.UnitState, error) {
 		defer debug.Exit_(debug.Enter_(unitName))
 	}
 
-	state, err := r.getClient().GetUnitState(r.ctx(), &pb.UnitName{unitName})
+	state, err := r.getClient().GetUnitState(r.ctx(), &pb.UnitName{Name: unitName})
 	if err != nil {
 		return nil, err
 	}

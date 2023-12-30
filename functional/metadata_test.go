@@ -1,4 +1,4 @@
-// Copyright 2016 The cult Authors
+// Copyright 2016 The flock Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -20,8 +20,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/RocketryLabs/cult/functional/platform"
-	"github.com/RocketryLabs/cult/functional/util"
+	"github.com/RocketryLabs/flock/functional/platform"
+	"github.com/RocketryLabs/flock/functional/util"
 )
 
 // Start three machines and test template units based on machines Metadata
@@ -43,13 +43,13 @@ func TestTemplatesWithSpecifiersInMetadata(t *testing.T) {
 	}
 
 	// Submit one template
-	if stdout, stderr, err := cluster.Cultctl(m0, "submit", "fixtures/units/metadata@.service"); err != nil {
+	if stdout, stderr, err := cluster.Flockctl(m0, "submit", "fixtures/units/metadata@.service"); err != nil {
 		t.Fatalf("Unable to submit metadata@.service template: \nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
 
 	// Start units based on template in backward order
 	for i := len(members) - 1; i >= 0; i-- {
-		if stdout, stderr, err := cluster.Cultctl(m0, "start", fmt.Sprintf("fixtures/units/metadata@smoke%s.service", members[i].ID())); err != nil {
+		if stdout, stderr, err := cluster.Flockctl(m0, "start", fmt.Sprintf("fixtures/units/metadata@smoke%s.service", members[i].ID())); err != nil {
 			t.Fatalf("Unable to start template based unit: \nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 		}
 	}
@@ -59,7 +59,7 @@ func TestTemplatesWithSpecifiersInMetadata(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	stdout, stderr, err := cluster.Cultctl(m0, "list-units", "--no-legend", "--full", "--fields", "unit,active,machine")
+	stdout, stderr, err := cluster.Flockctl(m0, "list-units", "--no-legend", "--full", "--fields", "unit,active,machine")
 	if err != nil {
 		t.Fatalf("Unable to get submitted units: \nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	}
@@ -86,7 +86,7 @@ func TestTemplatesWithSpecifiersInMetadata(t *testing.T) {
 		}
 	}
 
-	if stdout, stderr, err := cluster.Cultctl(m0, "start", "--block-attempts=20", "fixtures/units/metadata@invalid.service"); err == nil {
+	if stdout, stderr, err := cluster.Flockctl(m0, "start", "--block-attempts=20", "fixtures/units/metadata@invalid.service"); err == nil {
 		t.Fatalf("metadata@invalid unit should not be scheduled: \nstdout: %s\nstderr: %s", stdout, stderr)
 	}
 }

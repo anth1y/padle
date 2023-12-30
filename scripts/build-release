@@ -45,12 +45,12 @@ if [ "$GOOS" == "" ]; then
 	usage
 fi
 
-build cult ${VER}
+build flock ${VER}
 
-TARGET="cult-${VER}-${GOOS}-${GOARCH}"
+TARGET="flock-${VER}-${GOOS}-${GOARCH}"
 mkdir ${TARGET}
 
-package cult ${TARGET}
+package flock ${TARGET}
 
 if [ ${GOOS} == "linux" ]; then
 	tar cvvfz ${TARGET}.tar.gz ${TARGET}

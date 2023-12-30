@@ -1,4 +1,4 @@
-// Copyright 2014-21 The cult Authors
+// Copyright 2014-21 The flock Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -24,7 +24,7 @@ import (
 
 	gossh "golang.org/x/crypto/ssh"
 	gosshagent "golang.org/x/crypto/ssh/agent"
-	"golang.org/x/crypto/ssh/terminal"
+	"golang.org/x/term"
 )
 
 type SSHForwardingClient struct {
@@ -81,22 +81,22 @@ func makeSession(client *SSHForwardingClient) (session *gossh.Session, finalize 
 	}
 
 	fd := int(os.Stdin.Fd())
-	if terminal.IsTerminal(fd) {
+	if term.IsTerminal(fd) {
 
 		var termWidth, termHeight int
-		var oldState *terminal.State
+		var oldState *term.State
 
-		oldState, err = terminal.MakeRaw(fd)
+		oldState, err = term.MakeRaw(fd)
 		if err != nil {
 			return
 		}
 
 		finalize = func() {
 			session.Close()
-			terminal.Restore(fd, oldState)
+			term.Restore(fd, oldState)
 		}
 
-		termWidth, termHeight, err = terminal.GetSize(fd)
+		termWidth, termHeight, err = term.GetSize(fd)
 
 		if err != nil {
 			return
@@ -160,7 +160,7 @@ func Shell(client *SSHForwardingClient) error {
 func SSHAgentClient() (gosshagent.Agent, error) {
 	sock := os.Getenv("SSH_AUTH_SOCK")
 	if sock == "" {
-		return nil, errors.New("SSH_AUTH_SOCK environment variable is not set. Verify ssh-agent is running. See https://github.com/RocketryLabs/cult/blob/master/Documentation/using-the-client.md for help.")
+		return nil, errors.New("SSH_AUTH_SOCK environment variable is not set. Verify ssh-agent is running. See https://github.com/RocketryLabs/flock/blob/master/Documentation/using-the-client.md for help.")
 	}
 
 	agent, err := net.Dial("unix", sock)

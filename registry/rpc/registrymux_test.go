@@ -1,4 +1,4 @@
-// Copyright 2016 The cult Authors
+// Copyright 2016 The flock Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -20,15 +20,15 @@ import (
 	"syscall"
 	"testing"
 
-	etcd "go.etcd.io/etcd/client/v3"
+	etcd "go.etcd.io/etcd/client/v2"
 	"golang.org/x/net/context"
 
-	"github.com/RocketryLabs/cult/job"
-	"github.com/RocketryLabs/cult/machine"
-	"github.com/RocketryLabs/cult/pkg/lease"
-	"github.com/RocketryLabs/cult/registry"
-	"github.com/RocketryLabs/cult/systemd"
-	"github.com/RocketryLabs/cult/unit"
+	"github.com/RocketryLabs/flock/job"
+	"github.com/RocketryLabs/flock/machine"
+	"github.com/RocketryLabs/flock/pkg/lease"
+	"github.com/RocketryLabs/flock/registry"
+	"github.com/RocketryLabs/flock/systemd"
+	"github.com/RocketryLabs/flock/unit"
 )
 
 type action struct {
@@ -84,7 +84,7 @@ func (t *testEtcdKeysAPI) next() (r *etcd.Response, e error) {
 }
 
 func TestRegistryMuxUnitManagement(t *testing.T) {
-	uDir, err := ioutil.TempDir("", "cult-")
+	uDir, err := ioutil.TempDir("", "flock-")
 	if err != nil {
 		t.Fatalf("failed creating tempdir: %v", err)
 	}
@@ -109,9 +109,9 @@ func TestRegistryMuxUnitManagement(t *testing.T) {
 
 	mach := machine.NewCoreOSMachine(*state, mgr)
 	e := &testEtcdKeysAPI{}
-	etcdReg := registry.NewEtcdRegistry(e, "/cult/")
+	etcdReg := registry.NewEtcdRegistry(e, "/flock/")
 
-	lManager := lease.NewEtcdLeaseManager(e, "/cult/")
+	lManager := lease.NewEtcdLeaseManager(e, "/flock/")
 	reg := NewRegistryMux(etcdReg, mach, lManager)
 
 	contents := `

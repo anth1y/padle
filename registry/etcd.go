@@ -1,4 +1,4 @@
-// Copyright 2015 The cult Authors
+// Copyright 2015 The flock Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -20,7 +20,7 @@ import (
 	etcd "go.etcd.io/etcd/client/v2"
 )
 
-const DefaultKeyPrefix = "/_RocketryLabs.com/cult/"
+const DefaultKeyPrefix = "/_RocketryLabs.com/flock/"
 
 func NewEtcdRegistry(kAPI etcd.KeysAPI, keyPrefix string) *EtcdRegistry {
 	return &EtcdRegistry{

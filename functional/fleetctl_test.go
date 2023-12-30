@@ -1,4 +1,4 @@
-// Copyright 2014-21 The cult Authors
+// Copyright 2014-21 The flock Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -19,26 +19,26 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/RocketryLabs/cult/functional/util"
-	"github.com/RocketryLabs/cult/version"
+	"github.com/RocketryLabs/flock/functional/util"
+	"github.com/RocketryLabs/flock/version"
 )
 
 func TestClientVersionFlag(t *testing.T) {
-	stdout, stderr, err := util.RunCultctl("version")
+	stdout, stderr, err := util.RunFlockctl("version")
 	if err != nil {
-		t.Fatalf("Unexpected error while executing cultctl:\nstdout: %s\nstderr: %s\nerr: %v",
+		t.Fatalf("Unexpected error while executing flockctl:\nstdout: %s\nstderr: %s\nerr: %v",
 			stdout, stderr, err)
 	}
 
-	if strings.TrimSpace(stdout) != fmt.Sprintf("cultctl version %s", version.Version) {
-		t.Fatalf("Received unexpected output for `cultctl --version`: '%s'", stdout)
+	if strings.TrimSpace(stdout) != fmt.Sprintf("flockctl version %s", version.Version) {
+		t.Fatalf("Received unexpected output for `flockctl --version`: '%s'", stdout)
 	}
 }
 
 func TestClientVersionHelpOutput(t *testing.T) {
-	stdout, stderr, err := util.RunCultctl("help")
+	stdout, stderr, err := util.RunFlockctl("help")
 	if err != nil {
-		t.Fatalf("Unexpected error while executing cultctl:\nstdout: %s\nstderr: %s\nerr: %v",
+		t.Fatalf("Unexpected error while executing flockctl:\nstdout: %s\nstderr: %s\nerr: %v",
 			stdout, stderr, err)
 	}
 
@@ -52,9 +52,9 @@ func TestClientHelpFlag(t *testing.T) {
 	var stdout, stderr string
 	for i, tt := range []string{"--help", "-h", "help", ""} {
 		if tt == "" {
-			stdout, stderr, err = util.RunCultctl()
+			stdout, stderr, err = util.RunFlockctl()
 		} else {
-			stdout, stderr, err = util.RunCultctl(tt)
+			stdout, stderr, err = util.RunFlockctl(tt)
 		}
 
 		if err != nil {

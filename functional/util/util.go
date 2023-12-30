@@ -1,4 +1,4 @@
-// Copyright 2014-21 The cult Authors
+// Copyright 2014-21 The flock Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -27,14 +27,14 @@ import (
 	"github.com/pborman/uuid"
 )
 
-var cultctlBinPath string
+var flockctlBinPath string
 
 func init() {
-	cultctlBinPath = os.Getenv("FLEETCTL_BIN")
-	if cultctlBinPath == "" {
+	flockctlBinPath = os.Getenv("FLEETCTL_BIN")
+	if flockctlBinPath == "" {
 		fmt.Println("FLEETCTL_BIN environment variable must be set")
 		os.Exit(1)
-	} else if _, err := os.Stat(cultctlBinPath); err != nil {
+	} else if _, err := os.Stat(flockctlBinPath); err != nil {
 		fmt.Printf("%v\n", err)
 		os.Exit(1)
 	}
@@ -45,22 +45,22 @@ func init() {
 	}
 }
 
-type cultfunc func(args ...string) (string, string, error)
+type flockfunc func(args ...string) (string, string, error)
 
-func RunCultctl(args ...string) (string, string, error) {
-	log.Printf("%s %s", cultctlBinPath, strings.Join(args, " "))
+func RunFlockctl(args ...string) (string, string, error) {
+	log.Printf("%s %s", flockctlBinPath, strings.Join(args, " "))
 	var stdoutBytes, stderrBytes bytes.Buffer
-	cmd := exec.Command(cultctlBinPath, args...)
+	cmd := exec.Command(flockctlBinPath, args...)
 	cmd.Stdout = &stdoutBytes
 	cmd.Stderr = &stderrBytes
 	err := cmd.Run()
 	return stdoutBytes.String(), stderrBytes.String(), err
 }
 
-func RunCultctlWithInput(input string, args ...string) (string, string, error) {
-	log.Printf("%s %s", cultctlBinPath, strings.Join(args, " "))
+func RunFlockctlWithInput(input string, args ...string) (string, string, error) {
+	log.Printf("%s %s", flockctlBinPath, strings.Join(args, " "))
 	var stdoutBytes, stderrBytes bytes.Buffer
-	cmd := exec.Command(cultctlBinPath, args...)
+	cmd := exec.Command(flockctlBinPath, args...)
 	cmd.Stdout = &stdoutBytes
 	cmd.Stderr = &stderrBytes
 	stdin, err := cmd.StdinPipe()
@@ -138,7 +138,7 @@ func FilterActiveUnits(states []UnitState) (filtered []UnitState) {
 // tempUnit creates a local unit file with the given contents, returning
 // the name of the file
 func TempUnit(contents string) (string, error) {
-	tmp, err := ioutil.TempFile(os.TempDir(), "cult-test-unit-")
+	tmp, err := ioutil.TempFile(os.TempDir(), "flock-test-unit-")
 	if err != nil {
 		return "", err
 	}
@@ -191,10 +191,10 @@ func CopyFile(newFile, oldFile string) error {
 	return nil
 }
 
-// GenNewCultService() is a helper for generating a temporary cult service
+// GenNewFlockService() is a helper for generating a temporary flock service
 // that reads from oldFile, replaces oldVal with newVal, and stores the result
 // to newFile.
-func GenNewCultService(newFile, oldFile, newVal, oldVal string) error {
+func GenNewFlockService(newFile, oldFile, newVal, oldVal string) error {
 	input, err := ioutil.ReadFile(oldFile)
 	if err != nil {
 		return err

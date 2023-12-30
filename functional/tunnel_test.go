@@ -1,4 +1,4 @@
-// Copyright 2016 The cult Authors
+// Copyright 2016 The flock Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -22,7 +22,7 @@ import (
 	"syscall"
 	"testing"
 
-	"github.com/RocketryLabs/cult/functional/platform"
+	"github.com/RocketryLabs/flock/functional/platform"
 )
 
 // Start three units using ssh tunnel
@@ -53,7 +53,7 @@ func TestTunnelScheduleBatchUnits(t *testing.T) {
 	khFile := tmp.Name()
 
 	// Launch one unit
-	if stdout, stderr, err := cluster.CultctlWithInput(m0, "yes",
+	if stdout, stderr, err := cluster.FlockctlWithInput(m0, "yes",
 		fmt.Sprintf("--tunnel=%s", m0.IP()),
 		"--strict-host-key-checking=true",
 		fmt.Sprintf("--known-hosts-file=%s", khFile),
@@ -76,7 +76,7 @@ func TestTunnelScheduleBatchUnits(t *testing.T) {
 	}
 
 	// Launch a batch of units
-	if stdout, stderr, err := cluster.Cultctl(m0, args...); err != nil {
+	if stdout, stderr, err := cluster.Flockctl(m0, args...); err != nil {
 		t.Fatalf("Unable to submit batch of units using ssh tunnel: \nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
 	} else if strings.Contains(stderr, "Error") {
 		t.Fatalf("Failed to correctly submit batch of units using ssh tunnel: \nstdout: %s\nstderr: %s\nerr: %v", stdout, stderr, err)
