@@ -15,6 +15,7 @@
 package pkg
 
 import (
+	"context"
 	"testing"
 	"time"
 
@@ -25,7 +26,7 @@ type fakeEventStream struct {
 	ret chan Event
 }
 
-func (f *fakeEventStream) Next(chan struct{}) chan Event {
+func (f *fakeEventStream) EventChan(context.Context) chan Event {
 	return f.ret
 }
 

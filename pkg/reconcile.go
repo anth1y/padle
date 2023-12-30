@@ -15,6 +15,7 @@
 package pkg
 
 import (
+	"context"
 	"time"
 
 	"github.com/jonboulle/clockwork"
@@ -26,9 +27,9 @@ type Event string
 
 // EventStream generates a channel which will emit an event as soon as one of
 // interest occurs. Any background operation associated with the channel
-// should be terminated when stop is closed.
+// should be terminated when the context is cancelled.
 type EventStream interface {
-	Next(stop chan struct{}) chan Event
+	EventChan(context.Context) chan Event
 }
 
 type PeriodicReconciler interface {
@@ -55,17 +56,20 @@ type reconciler struct {
 
 func (r *reconciler) Run(stop <-chan struct{}) {
 	trigger := make(chan struct{})
+
+	evStreamCtx, evStreamCancel := context.WithCancel(context.Background())
+	eventChan := r.eStream.EventChan(evStreamCtx)
+
 	go func() {
-		abort := make(chan struct{})
 		for {
 			if r.eStream == nil {
 				return
 			}
 			select {
 			case <-stop:
-				close(abort)
+				evStreamCancel()
 				return
-			case <-r.eStream.Next(abort):
+			case <-eventChan:
 				trigger <- struct{}{}
 			}
 		}
