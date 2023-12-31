@@ -1,0 +1,25 @@
+{
+	"variables":{
+		"do_token": "{{env `packer_do_token`}}"
+	},
+	"builders": [{
+	"type": "digitalocean",
+	"api_token": "{{user `do_token`}}",
+	"image": "ubuntu-20-04-x64",
+	"region": "sfo2",
+	"size": "s-1vcpu-1gb",
+	"ssh_username": "root",
+	"droplet_name": "flock-sfo2-dev",
+	"snapshot_name": "flock-sfo2-dev-{{timestamp}}"	
+	}],
+	"provisioners": [ {
+	  "type": "shell",
+	  "inline": [
+	   "apt update",
+     "apt install -y wget",
+      "wget -c https://go.dev/dl/go1.21.5.linux-amd64.tar.gz -O - | tar -xz -C /usr/local/",
+	  "wget -c https://github.com/etcd-io/etcd/releases/download/v3.5.11/etcd-v3.5.11-linux-amd64.tar.gz -O - | tar -xz -C /usr/local/bin/"
+	  ]
+	}
+  ]
+}
