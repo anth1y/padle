@@ -1,11 +1,11 @@
 # Packer DigitalOcean Image Creation
 
-# Pre-reqs
+## Pre-reqs
 
 * clone this repo
 * Install [packer](https://developer.hashicorp.com/packer/install)
 
-# Build your image
+## Build your image
 
 * `cd flock/packer`
 * Most of the description of our image is in builder.json:
@@ -15,3 +15,8 @@
   * `packer build builder.json`
 * Note that we're using json files but the future looks like hcl files. 
 * #NOTE at some point we might consider migrating to another image builder 
+
+## Current images
+
+* you can see current images by navigating to this [page](https://cloud.digitalocean.com/images/snapshots/droplets?i=2b4d9e)
+* or utilizing `doctl compute image list` 
