@@ -20,3 +20,10 @@
 
 * you can see current images by navigating to this [page](https://cloud.digitalocean.com/images/snapshots/droplets?i=2b4d9e)
 * or utilizing `doctl compute image list` 
+
+## Deleting images
+
+* Install [doctl](https://docs.digitalocean.com/reference/doctl/how-to/install/) or use the Digital Ocean console
+* `doctl compute image list`
+* Select the image id that you want to delete in the id column
+* `doctl compute image delete $id_number`
