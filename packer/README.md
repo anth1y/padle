@@ -4,6 +4,7 @@
 
 * clone this repo
 * Install [packer](https://developer.hashicorp.com/packer/install)
+* Add `packer_do_token` to your environment 
 
 ## Build your image
 
@@ -13,6 +14,8 @@
 * To create the image:
   * `packer init .`
   * `packer build builder.json`
+* You'll need the image ID `--> digitalocean: A snapshot was created: 'flock-sfo2-dev-1704569315' (ID: 147671355) in regions 'sfo2'`
+* copy the image ID over to terraform in `instances.tf`
 * Note that we're using json files but the future looks like hcl files. 
 * #NOTE at some point we might consider migrating to another image builder 
 
