@@ -4,7 +4,7 @@ resource "digitalocean_vpc" "flock_sfo2_vpc" {
 }
 
 resource "digitalocean_droplet" "flock-sfo2-dev" {
-  image  = "147671355"
+  image  = "147690568"
   name   = "flock-sfo2-dev"
   size   = "s-1vcpu-1gb"
   region = "sfo2"
