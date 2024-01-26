@@ -52,7 +52,8 @@ After you have machines configured (check `flockctl list-machines`), get to work
 
 ### Building
 
-flock must be built with Go 1.10+ on a Linux machine. Simply run `./build` and then copy the binaries out of `bin/` directory onto each of your machines. The tests can similarly be run by simply invoking `./test`.
+flock must be built with Go 1.10+ on a Linux machine. Simply run `.scripts/build` and then copy the binaries out of `bin/` directory onto each of your machines. The tests can similarly be run by simply invoking `./test`.
+
 
 If you're on a machine without Go 1.10+ but you have Docker installed, run `./build-docker` to compile the binaries instead.
 
