@@ -6,11 +6,11 @@ HOME=$(getent passwd "${USER_ID}" | cut -d: -f6)
 export GOROOT=${HOME}/go
 export PATH=${HOME}/go/bin:${PATH}
 
-gover=1.7.3
+gover=1.22.0
 gotar=go${gover}.linux-amd64.tar.gz
 if [ ! -f ${HOME}/${gotar} ]; then
   # Remove unfinished archive when you press Ctrl+C
   trap "rm -f ${HOME}/${gotar}" INT TERM
-  wget --no-verbose https://storage.googleapis.com/golang/${gotar} -P ${HOME}
+  wget --no-verbose $https://go.dev/dl/go{gotar} -P ${HOME}
 fi
 tar -xf ${HOME}/${gotar} -C ${HOME}
