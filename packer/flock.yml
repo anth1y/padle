@@ -1,0 +1,29 @@
+---
+- hosts: all
+  become: yes
+  become_user: root
+  become_method: sudo
+  tasks:
+    - name: Install wget
+      apt:
+        name: wget
+        state: latest
+    - name: Install git
+      apt: git
+      state: latest      
+    - name: Install Flock
+      ansible.builtin.git:
+        repo: https://github.com/RocketryLabs/flock
+        dest: /var/tmp/flock
+    - name: Build Flock
+      shell:
+      args:
+        chdir: /var/tmp/flock
+        cmd: ./scripts/build
+    - name: Move Flock
+      shell:
+        args:
+        cmd: cp ./bin/flock* /usr/local/bin/
+    - name: Run FlockD
+      shell: |
+        /usr/local/bin/flockd
