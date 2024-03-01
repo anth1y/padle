@@ -1,29 +1,31 @@
 ---
-- hosts: flock-sfo2* 
-  become: yes
-  become_user: root
-  become_method: sudo
+- name: Install all Flock things
+  hosts: flock-sfo2*
+  remote_user: root
+
   tasks:
-    - name: Install wget
-      apt:
-        name: wget
-        state: latest
-    - name: Install git
-      apt: git
-      state: latest      
-    - name: Install Flock
+    - name: Install apt packages
+      ansible.builtin.apt:
+        pkg:
+        - git
+        - wget
+          
+    - name: Clone Flock
       ansible.builtin.git:
-        repo: https://github.com/RocketryLabs/flock
+        repo:  'https://github.com/RocketryLabs/flock.git'
         dest: /var/tmp/flock
+
     - name: Build Flock
       shell:
       args:
         chdir: /var/tmp/flock
         cmd: ./scripts/build
+
     - name: Move Flock
       shell:
         args:
         cmd: cp ./bin/flock* /usr/local/bin/
+          
     - name: Run FlockD
       shell: |
         /usr/local/bin/flockd

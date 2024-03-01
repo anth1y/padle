@@ -1,19 +1,18 @@
 ---
-- hosts:
-  become: yes
-  become_user: root
-  become_method: sudo
+- name: Install etcd
+  hosts: db-etcd-sfo2*
+  remote_user: root
+
   tasks:
-    - name: Install etcd
-      unarchive:
-        remote_src: yes
-        src: https://github.com/etcd-io/etcd/releases/download/v2.3.5/etcd-v2.3.5-linux-amd64.tar.gz
+    - name: Clone and untar etcd
+      ansible.builtin.unarchive:
+        remote_src: true
+        src: 'https://github.com/etcd-io/etcd/releases/download/v2.3.5/etcd-v2.3.5-linux-amd64.tar.gz'
         dest: /var/tmp
-        creates: /var/tmp/etcd-v2.3.5-linux-amd64  
-     - name: Move ETCD Binaries
-       shell:
-       args:
-         chdir: /var/tmp/etcd-v2.3.5-linux-amd64 
-         cmd: mv etcd* /usr/local/bin/
-           
-      
+        creates: /var/tmp/etcd-v2.3.5-linux-amd64
+
+    - name: Move ETCD Binaries
+      ansible.builtin.shell:
+      args:
+        chdir: /var/tmp/etcd-v2.3.5-linux-amd64
+        cmd: mv etcd* /usr/local/bin/

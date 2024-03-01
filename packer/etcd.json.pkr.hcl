@@ -15,7 +15,23 @@
 # views them; you can change their type later on. Read the variables type
 # constraints documentation
 # https://www.packer.io/docs/templates/hcl_templates/variables#type-constraints for more info.
-variable "do_token" {}
+packer {
+  required_plugins {
+    digitalocean = {
+      version = ">= 1.0.4"
+      source  = "github.com/digitalocean/digitalocean"
+    }
+    ansible = {
+      version = ">= 1.1.1"
+      source  = "github.com/hashicorp/ansible"
+    }
+  }
+}
+
+variable "do_token" {
+  type = string
+  default = env("DO_TOKEN")
+}
 # "timestamp" template function replacement
 locals { timestamp = regex_replace(timestamp(), "[- TZ:]", "") }
 
@@ -39,9 +55,9 @@ source "digitalocean" "etcd_host" {
 build {
   sources = ["source.digitalocean.etcd_host"]
   provisioner "shell" {
-    script = "ansible/install_ansible.sh"
+    script = "./ansible/install_ansible.sh"
   }
-  provisioner "ansible"  {
-     playbook_file = "./ansible/etcd.yml"
-   }
+  provisioner "ansible-local" {
+    playbook_file = "./ansible/etcd.yml"
+  }
 }
