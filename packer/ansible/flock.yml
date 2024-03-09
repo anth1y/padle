@@ -1,7 +1,7 @@
 ---
 - name: Install all Flock things
-  hosts: flock-sfo2*
-  remote_user: root
+  hosts: 127.0.0.1
+  connection: local
 
   tasks:
     - name: Install apt packages
@@ -9,10 +9,9 @@
         pkg:
         - git
         - wget
-          
     - name: Clone Flock
       ansible.builtin.git:
-        repo:  'https://github.com/RocketryLabs/flock.git'
+        repo: 'https://github.com/RocketryLabs/flock.git'
         dest: /var/tmp/flock
 
     - name: Build Flock
@@ -25,7 +24,6 @@
       shell:
         args:
         cmd: cp ./bin/flock* /usr/local/bin/
-          
     - name: Run FlockD
       shell: |
         /usr/local/bin/flockd
