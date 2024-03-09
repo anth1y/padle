@@ -2,28 +2,31 @@
 - name: Install all Flock things
   hosts: 127.0.0.1
   connection: local
+  roles:
+    - role: gantsign.golang
+      golang_version: '1.22.0'
+      golang_install_dir: '/usr/local/{{ golang_version }}'
 
   tasks:
     - name: Install apt packages
+      ansible.builtin.apt:
         pkg:
-        - git
-        - wget
-        
+          - git
+          - wget
     - name: Clone Flock
-      shell:
-        args:
-          cmd: git clone 'https://{{ github_token }}@github.com/RocketryLabs/flock.git'
+      ansible.builtin.shell: |
+         git clone 'https://{{ github_token }}@github.com/RocketryLabs/flock.git' /var/tmp/flock
 
     - name: Build Flock
-      shell:
+      ansible.builtin.shell:
       args:
         chdir: /var/tmp/flock
         cmd: ./scripts/build
 
     - name: Move Flock
-      shell:
+      ansible.builtin.shell:
         args:
         cmd: cp ./bin/flock* /usr/local/bin/
     - name: Run FlockD
-      shell: |
+      ansible.builtin.shell: |
         /usr/local/bin/flockd

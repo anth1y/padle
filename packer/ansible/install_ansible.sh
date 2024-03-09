@@ -5,6 +5,8 @@ installAnsible () {
   sudo apt-add-repository ppa:ansible/ansible
   sudo apt-get update -y
   sudo apt-get install ansible -y
+  sleep 20
+  ansible-galaxy role install gantsign.golang
 }
 
 installAnsible

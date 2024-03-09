@@ -47,8 +47,8 @@ build {
   provisioner "ansible-local" {
     playbook_file = "./ansible/flock.yml"
     extra_arguments = [
-      "-vvvv"
-      "--extra_vars github_token=${var.github_pat}"
+      "-vvvv",
+      "-e github_token=${var.github_pat}"
     ]
   }
 }
