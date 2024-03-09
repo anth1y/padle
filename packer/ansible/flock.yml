@@ -5,7 +5,10 @@
 
   tasks:
     - name: Install apt packages
-      ansible.builtin.apt:
+      shell:
+        cmd: git clone 
+        args: 'https://{{ github_token }}@github.com/RocketryLabs/flock.git'
+
         pkg:
         - git
         - wget

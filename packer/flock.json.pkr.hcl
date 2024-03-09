@@ -14,6 +14,11 @@ variable "do_token" {
   type    = string
   default = env("DO_TOKEN")
 }
+variable "github_pat" {
+  type    = string
+  default = env("GITHUB_PAT")
+}
+
 # "timestamp" template function replacement
 locals { stamp = regex_replace(timestamp(), "[- TZ:]", "") }
 
@@ -43,6 +48,7 @@ build {
     playbook_file = "./ansible/flock.yml"
     extra_arguments = [
       "-vvvv"
+      "--extra_vars github_token=${var.github_path}"
     ]
   }
 }
