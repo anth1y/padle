@@ -48,7 +48,7 @@ build {
     playbook_file = "./ansible/flock.yml"
     extra_arguments = [
       "-vvvv"
-      "--extra_vars github_token=${var.github_path}"
+      "--extra_vars github_token=${var.github_pat}"
     ]
   }
 }
