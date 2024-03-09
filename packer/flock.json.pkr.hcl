@@ -11,7 +11,7 @@ packer {
   }
 }
 variable "do_token" {
-  type = string
+  type    = string
   default = env("DO_TOKEN")
 }
 # "timestamp" template function replacement
@@ -41,5 +41,8 @@ build {
   }
   provisioner "ansible-local" {
     playbook_file = "./ansible/flock.yml"
+    extra_arguments = [
+      "-vvvv"
+    ]
   }
 }
