@@ -5,17 +5,14 @@
 
   tasks:
     - name: Install apt packages
-      shell:
-        cmd: git clone 
-        args: 'https://{{ github_token }}@github.com/RocketryLabs/flock.git'
-
         pkg:
         - git
         - wget
+        
     - name: Clone Flock
-      ansible.builtin.git:
-        repo: 'https://github.com/RocketryLabs/flock.git'
-        dest: /var/tmp/flock
+      shell:
+        args:
+          cmd: git clone 'https://{{ github_token }}@github.com/RocketryLabs/flock.git'
 
     - name: Build Flock
       shell:
