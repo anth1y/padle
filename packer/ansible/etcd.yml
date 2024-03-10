@@ -16,3 +16,14 @@
       args:
         chdir: /var/tmp/etcd-v2.3.5-linux-amd64
         cmd: mv etcd* /usr/local/bin/
+
+    - name: Move file to etcd service
+      ansible.builtin.copy:
+        src: packer/ansible/files/etcd.service
+        dest: /etc/systemd/system
+        mode: 0644
+
+    - name: Start etcd service
+      ansible.builtin.systemd_service:
+        state: started
+        name: etcd
