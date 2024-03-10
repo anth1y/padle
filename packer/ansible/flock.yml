@@ -30,6 +30,6 @@
       args:
         chdir: /var/tmp/flock
         cmd: cp ./bin/flock* /usr/local/bin/
-    - name: Run FlockD
-      ansible.builtin.shell: |
-        /usr/local/bin/flockd
+    # - name: Run FlockD
+    #   ansible.builtin.shell: |
+    #     /usr/local/bin/flockd
