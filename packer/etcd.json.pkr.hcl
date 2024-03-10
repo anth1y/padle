@@ -42,5 +42,8 @@ build {
   }
   provisioner "ansible-local" {
     playbook_file = "./ansible/etcd.yml"
+    extra_arguments = [
+      "-vvvv",
+    ]
   }
 }

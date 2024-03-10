@@ -35,4 +35,4 @@
       ansible.builtin.shell:
       args:
         chdir: /var/tmp/flock/
-        cmd: cp systemd/flockd.service  /etc/systemd/system/
+        cmd: cp packer/ansible/files/flockd.service  /etc/systemd/system/
