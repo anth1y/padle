@@ -11,7 +11,7 @@
           - wget
     - name: Install Golang
       community.general.snap:
-        name: golang
+        name: go
         classic: true
         channel: 1.20/stable
 
@@ -27,7 +27,8 @@
 
     - name: Move Flock
       ansible.builtin.shell:
-        args:
+      args:
+        chdir: /var/tmp/flock
         cmd: cp ./bin/flock* /usr/local/bin/
     - name: Run FlockD
       ansible.builtin.shell: |
