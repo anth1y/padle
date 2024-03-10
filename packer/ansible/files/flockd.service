@@ -4,7 +4,7 @@ After=network.target
 
 [Service]
 Type=simple
-ExecStart=/path/to/flockd
+ExecStart=/usr/local/bin/flockd
 Restart=on-failure
 
 [Install]
