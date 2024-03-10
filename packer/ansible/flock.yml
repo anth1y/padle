@@ -30,6 +30,12 @@
       args:
         chdir: /var/tmp/flock
         cmd: cp ./bin/flock* /usr/local/bin/
+    
+    - name: move flock.conf
+      ansible.builtin.shell:
+      args:
+        chdir: /var/tmp/flock/
+        cmd: cp ./flock.conf.sample /etc/flock/flock.conf
 
     - name: Add flock.service file
       ansible.builtin.shell:
