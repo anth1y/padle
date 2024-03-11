@@ -20,4 +20,5 @@
     - name: Start etcd service
       ansible.builtin.systemd_service:
         state: started
+        enabled: true
         name: etcd
