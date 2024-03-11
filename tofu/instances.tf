@@ -18,7 +18,7 @@ resource "digitalocean_droplet" "flock-sfo2-dev" {
 }
 
 resource "digitalocean_droplet" "db-etcd-sfo2-dev" {
-  image  = "151756379"
+  image  = "151778149"
   name   = "db-etcd-sfo2-dev"
   count  = 3
   size   = "s-2vcpu-4gb"
