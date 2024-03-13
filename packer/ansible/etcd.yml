@@ -16,3 +16,9 @@
       args:
         chdir: /var/tmp/etcd-v2.3.5-linux-amd64
         cmd: mv etcd* /usr/local/bin/
+
+    - name: Start etcd service
+      ansible.builtin.systemd_service:
+        state: started
+        enabled: true
+        name: etcd

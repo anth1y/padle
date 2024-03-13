@@ -44,6 +44,10 @@ build {
   provisioner "shell" {
     script = "./ansible/install_ansible.sh"
   }
+  provisioner "file" {
+    source = "ansible/files/flock.conf"
+    destination = "/etc/flock/flock.conf"
+  }
   provisioner "ansible-local" {
     playbook_file = "./ansible/flock.yml"
     extra_arguments = [

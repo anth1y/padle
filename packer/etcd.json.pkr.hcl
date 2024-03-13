@@ -40,6 +40,10 @@ build {
   provisioner "shell" {
     script = "./ansible/install_ansible.sh"
   }
+  provisioner "file" {
+    source = "ansible/files/etcd.service"
+    destination = "/etc/systemd/system/etcd.service"
+  }
   provisioner "ansible-local" {
     playbook_file = "./ansible/etcd.yml"
     extra_arguments = [
