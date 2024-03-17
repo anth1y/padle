@@ -6,10 +6,10 @@ terraform {
     }
   }
   backend "s3" {
-    endpoint = "flock-bucket.sfo3.digitaloceanspaces.com"
+    endpoint = "sfo3.digitaloceanspaces.com"
     key = "terraform.tfstate"
     bucket = "flock-bucket"
-    region = "sfo3"
+    region = "ap-southeast-1"
     skip_credentials_validation = true
     skip_metadata_api_check     = true
   }

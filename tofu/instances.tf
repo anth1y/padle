@@ -22,7 +22,7 @@ resource "random_string" "lower" {
   length = 5
   upper = false
   lower = true
-  number = true
+  numeric = true
   special = false
 }
 
@@ -46,8 +46,8 @@ resource "digitalocean_domain" "default" {
 }
 
 resource "digitalocean_record" "db_etcd_sfo2_dev" {
+  count = 3
   domain = digitalocean_domain.default.id
   type = "A"
-  name = "${digitalocean_droplet.db_etcd_sfo2.name}" 
-
+  name = "${digitalocean_droplet.db_etcd_sfo2[count.index].name}" 
 }
