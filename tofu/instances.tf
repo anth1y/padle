@@ -26,7 +26,7 @@ resource "random_string" "lower" {
   special = false
 }
 
-resource "digitalocean_droplet" "db_etcd_sfo2" {
+resource "digitalocean_droplet" "db_etcd_sfo2_dev" {
   image  = "151778767"
   name   = "db-etcd-sfo2-${random_string.lower.result}"
   count  = 3
@@ -49,5 +49,5 @@ resource "digitalocean_record" "db_etcd_sfo2_dev" {
   count = 3
   domain = digitalocean_domain.default.id
   type = "A"
-  name = "${digitalocean_droplet.db_etcd_sfo2[count.index].name}" 
+  name = "${digitalocean_droplet.db_etcd_sfo2_dev.name}" 
 }
