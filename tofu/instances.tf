@@ -17,18 +17,9 @@ resource "digitalocean_droplet" "flock-sfo2" {
 
 }
 
-
-resource "random_string" "lower" {
-  length = 5
-  upper = false
-  lower = true
-  numeric = true
-  special = false
-}
-
 resource "digitalocean_droplet" "db_etcd_sfo2_dev" {
   image  = "151778767"
-  name   = "db-etcd-sfo2-${random_string.lower.result}"
+  name   = "db-etcd-sfo2-dev"
   count  = 3
   size   = "s-2vcpu-4gb"
   region = "sfo2"
@@ -41,13 +32,12 @@ resource "digitalocean_droplet" "db_etcd_sfo2_dev" {
 
 }
 
-resource "digitalocean_domain" "default" {
-  name = "flock.software"
-}
+
 
 resource "digitalocean_record" "db_etcd_sfo2_dev" {
+  value = digitalocean_droplet.db_etcd_sfo2_dev[count.index].ipv4_address_private
   count = 3
-  domain = digitalocean_domain.default.id
+  domain = "flock.software"
   type = "A"
-  name = "${digitalocean_droplet.db_etcd_sfo2_dev.name}" 
+  name = "${digitalocean_droplet.db_etcd_sfo2_dev[count.index].name}" 
 }
