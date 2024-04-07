@@ -22,3 +22,9 @@
         state: started
         enabled: true
         name: etcd
+        no_block: true
+
+    - name: DEBUGGING
+      ansible.builtin.shell:
+      args:
+        cmd: journalctl -xeu etcd.service
