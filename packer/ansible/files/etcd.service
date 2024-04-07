@@ -1,11 +1,28 @@
+# stolen from https://devopscube.com/setup-etcd-cluster-linux/
 [Unit]
-Description=Etcd Service
-After=network.target
-
+Description=Etcd service
+Documentation=https://github.com/coreos/etcd
+ 
 [Service]
-Type=simple
-ExecStart=/usr/local/bin/etcd
+Environment="ETCD_HOST_IP=$(ip addr show eth0 | grep "inet\b" | awk '{print $2}' | cut -d/ -f1)"
+Environment="ETCD_NAME=$(hostname -s)"
+User=etcd
+Type=notify
+ExecStart=/usr/local/bin/etcd \\
+ --name ${ETCD_NAME} \\
+ --data-dir /var/lib/etcd \\
+ --initial-advertise-peer-urls http://${ETCD_HOST_IP}:2380 \\
+ --listen-peer-urls http://${ETCD_HOST_IP}:2380 \\
+ --listen-client-urls http://${ETCD_HOST_IP}:2379,http://127.0.0.1:2379 \\
+ --advertise-client-urls http://${ETCD_HOST_IP}:2379 \\
+ --initial-cluster-token etcd-cluster-1 \\
+ --initial-cluster etcd-1=http://db-etcd-sfo2-dev-1:2380,etcd-2=http://db-etcd-sfo2-dev-1:2380,etcd-3=http://db-etcd-sfo2-dev-1:2380 \\
+ --initial-cluster-state new \\
+ --heartbeat-interval 1000 \\
+ --election-timeout 5000
 Restart=on-failure
-
+RestartSec=5
+ 
 [Install]
 WantedBy=multi-user.target
+EOF
