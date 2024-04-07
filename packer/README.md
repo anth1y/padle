@@ -12,8 +12,8 @@
 * Most of the description of our image is in builder.json:
   * all the commands and installing all the deps of flock
 * To create the image:
-  * `packer init .`
-  * `packer build -var=do_token=$token *.hcl`
+  * `packer init <etcd/flock.json.pkr.hcl>`
+  * `packer build -var=do_token=$token <etcd/flock.json.pkr.hcl>`
 * PLAY CLOSE ATTENTION TO THE LOG OUTPUT FROM ABOVE
 * You'll need the image ID `--> digitalocean: A snapshot was created: 'flock-sfo2-dev-1704569315' (ID: 147671355) in regions 'sfo2'`
 * copy the image ID over to terraform in `instances.tf`
