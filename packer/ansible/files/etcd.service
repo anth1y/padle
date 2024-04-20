@@ -10,7 +10,7 @@ Environment="ETCD_NAME=$(hostname -s)"
 Type=notify
 ExecStart=/usr/local/bin/etcd \
  --name ${ETCD_NAME} \
- --data-dir /var/lib/etcd \
+ --data-dir=/var/lib/etcd \
  --initial-advertise-peer-urls http://${ETCD_HOST_IP}:2380 \
  --listen-peer-urls http://${ETCD_HOST_IP}:2380 \
  --listen-client-urls http://${ETCD_HOST_IP}:2379,http://127.0.0.1:2379 \
