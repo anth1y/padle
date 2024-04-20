@@ -44,6 +44,10 @@ build {
     source = "ansible/files/etcd.service"
     destination = "/etc/systemd/system/etcd.service"
   }
+  provisioner "file" {
+    source = "ansible/files/etcd.profile"
+    destination = "/etc/profile.d/etcd.profile"
+  }
   provisioner "ansible-local" {
     playbook_file = "./ansible/etcd.yml"
     extra_arguments = [
