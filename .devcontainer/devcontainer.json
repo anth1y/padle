@@ -9,5 +9,7 @@
 				"golang.go"
 			]
 		}
-	}
+	},
+
+	"postStartCommand": "bash /path/to/your/script.sh"
 }
