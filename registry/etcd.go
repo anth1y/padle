@@ -17,21 +17,22 @@ package registry
 import (
 	"path"
 
-	etcd "go.etcd.io/etcd/client/v2"
+	"go.etcd.io/etcd/api/v3/v3rpc/rpctypes"
+	etcd "go.etcd.io/etcd/client/v3"
 )
 
 const DefaultKeyPrefix = "/_RocketryLabs.com/flock/"
 
-func NewEtcdRegistry(kAPI etcd.KeysAPI, keyPrefix string) *EtcdRegistry {
+func NewEtcdRegistry(etcdClient etcd.Client, keyPrefix string) *EtcdRegistry {
 	return &EtcdRegistry{
-		kAPI:      kAPI,
+		client:    etcdClient,
 		keyPrefix: keyPrefix,
 	}
 }
 
 // EtcdRegistry fulfils the Registry interface and uses etcd as a backend
 type EtcdRegistry struct {
-	kAPI      etcd.KeysAPI
+	client    etcd.Client
 	keyPrefix string
 }
 
@@ -39,9 +40,8 @@ func (r *EtcdRegistry) prefixed(p ...string) string {
 	return path.Join(r.keyPrefix, path.Join(p...))
 }
 
-func isEtcdError(err error, code int) bool {
-	eerr, ok := err.(etcd.Error)
-	return ok && eerr.Code == code
+func isKeyNotFoundError(err error) bool {
+	return err == rpctypes.ErrEmptyKey
 }
 
 func (r *EtcdRegistry) IsRegistryReady() bool {

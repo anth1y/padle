@@ -41,7 +41,7 @@ func (r *EtcdRegistry) Schedule() ([]job.ScheduledUnit, error) {
 	}
 	res, err := r.kAPI.Get(context.Background(), key, opts)
 	if err != nil {
-		if isEtcdError(err, etcd.ErrorCodeKeyNotFound) {
+		if isKeyNotFoundError(err) {
 			err = nil
 		}
 		return nil, err
@@ -97,7 +97,7 @@ func (r *EtcdRegistry) Units() ([]job.Unit, error) {
 	}
 	res, err := r.kAPI.Get(context.Background(), key, opts)
 	if err != nil {
-		if isEtcdError(err, etcd.ErrorCodeKeyNotFound) {
+		if isKeyNotFoundError(err) {
 			err = nil
 		}
 		return nil, err
@@ -145,7 +145,7 @@ func (r *EtcdRegistry) Unit(name string) (*job.Unit, error) {
 	}
 	res, err := r.kAPI.Get(context.Background(), key, opts)
 	if err != nil {
-		if isEtcdError(err, etcd.ErrorCodeKeyNotFound) {
+		if isKeyNotFoundError(err) {
 			err = nil
 		}
 		return nil, err
@@ -195,7 +195,7 @@ func (r *EtcdRegistry) ScheduledUnit(name string) (*job.ScheduledUnit, error) {
 	}
 	res, err := r.kAPI.Get(context.Background(), key, opts)
 	if err != nil {
-		if isEtcdError(err, etcd.ErrorCodeKeyNotFound) {
+		if isKeyNotFoundError(err) {
 			err = nil
 		}
 		return nil, err
@@ -226,7 +226,7 @@ func (r *EtcdRegistry) UnscheduleUnit(name, machID string) error {
 		PrevValue: machID,
 	}
 	_, err := r.kAPI.Delete(context.Background(), key, opts)
-	if isEtcdError(err, etcd.ErrorCodeKeyNotFound) {
+	if isKeyNotFoundError(err) {
 		err = nil
 	}
 
@@ -300,7 +300,7 @@ func (r *EtcdRegistry) DestroyUnit(name string) error {
 	}
 	_, err := r.kAPI.Delete(context.Background(), key, opts)
 	if err != nil {
-		if isEtcdError(err, etcd.ErrorCodeKeyNotFound) {
+		if isKeyNotFoundError(err) {
 			err = errors.New("job does not exist")
 		}
 

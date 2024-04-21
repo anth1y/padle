@@ -68,7 +68,7 @@ func (r *EtcdRegistry) getUnitByHash(hash unit.Hash) *unit.UnitFile {
 	start := time.Now()
 	resp, err := r.kAPI.Get(context.Background(), key, opts)
 	if err != nil {
-		if isEtcdError(err, etcd.ErrorCodeKeyNotFound) {
+		if isKeyNotFoundError(err) {
 			err = nil
 		}
 		metrics.ReportRegistryOpFailure(metrics.Get)

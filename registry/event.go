@@ -16,101 +16,34 @@ package registry
 
 import (
 	"path"
-	"strings"
-	"time"
 
-	etcd "go.etcd.io/etcd/client/v2"
+	etcd "go.etcd.io/etcd/client/v3"
 	"golang.org/x/net/context"
 
-	"github.com/RocketryLabs/flock/log"
 	"github.com/RocketryLabs/flock/pkg"
 )
 
-const (
-	// Occurs when any Job's target is touched
-	JobTargetChangeEvent = pkg.Event("JobTargetChangeEvent")
-	// Occurs when any Job's target state is touched
-	JobTargetStateChangeEvent = pkg.Event("JobTargetStateChangeEvent")
-)
-
 type etcdEventStream struct {
-	kAPI       etcd.KeysAPI
+	client     etcd.Client
 	rootPrefix string
 }
 
-func NewEtcdEventStream(kAPI etcd.KeysAPI, rootPrefix string) pkg.EventStream {
+func NewEtcdEventStream(kAPI etcd.Client, rootPrefix string) pkg.EventStream {
 	return &etcdEventStream{kAPI, rootPrefix}
 }
 
 // Next returns a channel which will emit an Event as soon as one of interest occurs
-func (es *etcdEventStream) Next(stop chan struct{}) chan pkg.Event {
+func (es *etcdEventStream) EventChan(ctx context.Context) chan pkg.Event {
+	key := path.Join(es.rootPrefix, jobPrefix)
+	watcher := es.client.Watcher.Watch(ctx, key)
+
 	evchan := make(chan pkg.Event)
 	go func() {
-		for {
-			select {
-			case <-stop:
-				return
-			default:
-			}
-
-			res := watch(es.kAPI, path.Join(es.rootPrefix, jobPrefix), stop)
-			if ev, ok := parse(res, es.rootPrefix); ok {
-				evchan <- ev
-				return
-			}
+		for _ = range watcher {
+			evchan <- "etcd_event"
 		}
-
+		close(evchan)
 	}()
 
 	return evchan
-}
-
-func parse(res *etcd.Response, prefix string) (ev pkg.Event, ok bool) {
-	if res == nil || res.Node == nil {
-		return
-	}
-
-	if !strings.HasPrefix(res.Node.Key, path.Join(prefix, jobPrefix)) {
-		return
-	}
-
-	switch path.Base(res.Node.Key) {
-	case "target-state":
-		ev = JobTargetStateChangeEvent
-		ok = true
-	case "target":
-		ev = JobTargetChangeEvent
-		ok = true
-	}
-
-	return
-}
-
-func watch(kAPI etcd.KeysAPI, key string, stop chan struct{}) (res *etcd.Response) {
-	for res == nil {
-		select {
-		case <-stop:
-			log.Debugf("Gracefully closing etcd watch loop: key=%s", key)
-			return
-		default:
-			opts := &etcd.WatcherOptions{
-				AfterIndex: 0,
-				Recursive:  true,
-			}
-			watcher := kAPI.Watcher(key, opts)
-			log.Debugf("Creating etcd watcher: %s", key)
-
-			var err error
-			res, err = watcher.Next(context.Background())
-			if err != nil {
-				log.Errorf("etcd watcher %v returned error: %v", key, err)
-			}
-		}
-
-		// Let's not slam the etcd server in the event that we know
-		// an unexpected error occurred.
-		time.Sleep(time.Second)
-	}
-
-	return
 }

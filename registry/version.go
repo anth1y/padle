@@ -28,7 +28,7 @@ import (
 func (r *EtcdRegistry) LatestDaemonVersion() (*semver.Version, error) {
 	machs, err := r.Machines()
 	if err != nil {
-		if isEtcdError(err, etcd.ErrorCodeKeyNotFound) {
+		if isKeyNotFoundError(err) {
 			err = nil
 		}
 		return nil, err
@@ -51,7 +51,7 @@ func (r *EtcdRegistry) EngineVersion() (int, error) {
 	if err != nil {
 		// no big deal, either the cluster is new or is just
 		// upgrading from old unversioned code
-		if isEtcdError(err, etcd.ErrorCodeKeyNotFound) {
+		if isKeyNotFoundError(err) {
 			err = nil
 		}
 		return 0, err
@@ -73,7 +73,7 @@ func (r *EtcdRegistry) UpdateEngineVersion(from, to int) error {
 	_, err := r.kAPI.Set(context.Background(), key, strTo, opts)
 	if err == nil {
 		return nil
-	} else if !isEtcdError(err, etcd.ErrorCodeKeyNotFound) {
+	} else if !isKeyNotFoundError(err) {
 		return err
 	}
 

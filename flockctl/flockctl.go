@@ -34,7 +34,7 @@ import (
 	"github.com/spf13/cobra"
 	"github.com/spf13/pflag"
 
-	etcd "go.etcd.io/etcd/client/v2"
+	etcd "go.etcd.io/etcd/client/v3"
 
 	"github.com/RocketryLabs/flock/api"
 	"github.com/RocketryLabs/flock/client"
@@ -435,23 +435,23 @@ func getEndpoint() string {
 }
 
 func getRegistryClient(cCmd *cobra.Command) (client.API, error) {
-	var dial func(string, string) (net.Conn, error)
-	SSHUserName, _ := cmdFlock.PersistentFlags().GetString("ssh-username")
-	tun := getTunnelFlag(cCmd)
-	if tun != "" {
-		sshClient, err := ssh.NewSSHClient(SSHUserName, tun, getChecker(cCmd), false, getSSHTimeoutFlag(cCmd))
-		if err != nil {
-			return nil, fmt.Errorf("failed initializing SSH client: %v", err)
-		}
+	// var dial func(string, string) (net.Conn, error)
+	// SSHUserName, _ := cmdFlock.PersistentFlags().GetString("ssh-username")
+	// tun := getTunnelFlag(cCmd)
+	// if tun != "" {
+		// sshClient, err := ssh.NewSSHClient(SSHUserName, tun, getChecker(cCmd), false, getSSHTimeoutFlag(cCmd))
+		// if err != nil {
+		// 	return nil, fmt.Errorf("failed initializing SSH client: %v", err)
+		// }
 
-		dial = func(network, addr string) (net.Conn, error) {
-			tcpaddr, err := net.ResolveTCPAddr(network, addr)
-			if err != nil {
-				return nil, err
-			}
-			return sshClient.DialTCP(network, nil, tcpaddr)
-		}
-	}
+		// dial = func(network, addr string) (net.Conn, error) {
+		// 	tcpaddr, err := net.ResolveTCPAddr(network, addr)
+		// 	if err != nil {
+		// 		return nil, err
+		// 	}
+		// 	return sshClient.DialTCP(network, nil, tcpaddr)
+		// }
+	// }
 
 	CAFile, _ := cmdFlock.PersistentFlags().GetString("ca-file")
 	CertFile, _ := cmdFlock.PersistentFlags().GetString("cert-file")
@@ -461,15 +461,16 @@ func getRegistryClient(cCmd *cobra.Command) (client.API, error) {
 		return nil, err
 	}
 
-	trans := &http.Transport{
-		Dial:            dial,
-		TLSClientConfig: tlsConfig,
-	}
+	// trans := &http.Transport{
+	// 	Dial:            dial,
+	// 	TLSClientConfig: tlsConfig,
+	// }
 
 	eCfg := etcd.Config{
-		Endpoints:               strings.Split(getEndpoint(), ","),
-		Transport:               trans,
-		HeaderTimeoutPerRequest: getRequestTimeoutFlag(cCmd),
+		Endpoints: strings.Split(getEndpoint(), ","),
+		// Transport:   trans,
+		TLS:         tlsConfig,
+		DialTimeout: getRequestTimeoutFlag(cCmd), // I believe DialTimeout is the same as the request timeout
 	}
 
 	eClient, err := etcd.New(eCfg)
@@ -478,8 +479,8 @@ func getRegistryClient(cCmd *cobra.Command) (client.API, error) {
 	}
 
 	etcdKeyPrefix, _ := cmdFlock.PersistentFlags().GetString("etcd-key-prefix")
-	kAPI := etcd.NewKeysAPI(eClient)
-	reg := registry.NewEtcdRegistry(kAPI, etcdKeyPrefix)
+	// kAPI := etcd.NewKeysAPI(eClient)
+	reg := registry.NewEtcdRegistry(eClient, etcdKeyPrefix)
 
 	if msg, ok := checkVersion(reg); !ok {
 		stderr(msg)
