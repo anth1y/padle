@@ -18,7 +18,7 @@ resource "digitalocean_droplet" "flock-sfo2" {
 }
 
 resource "digitalocean_droplet" "db_etcd_sfo2_dev" {
-  image  = "154525698"
+  image  = "154541293"
   name   = "db-etcd-sfo2-dev-${count.index}"
   count  = 3
   size   = "s-2vcpu-4gb"
@@ -27,11 +27,6 @@ resource "digitalocean_droplet" "db_etcd_sfo2_dev" {
     data.digitalocean_ssh_key.nells_key.id,
     data.digitalocean_ssh_key.anth1ys_key.id
   ]
-  provisioner "remote-exe" {
-    inline = [
-     "source /etc/profile.d/etcd.profile"
-    ]
-  }
   vpc_uuid = digitalocean_vpc.flock2_sfo2_vpc.id
 
 }
