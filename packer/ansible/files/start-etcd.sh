@@ -1,7 +1,6 @@
 #!/bin/bash
 
 source /etc/profile.d/etcd.profile
-echo "${ETCD_HOST_IP} ${ETCD_NAME} ${ETCD_NAME}" >> /etc/hosts
 
  /usr/local/bin/etcd  --name ${ETCD_NAME} \
    	 --data-dir=/var/lib/etcd  \
