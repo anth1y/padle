@@ -4,7 +4,7 @@ resource "digitalocean_vpc" "flock2_sfo2_vpc" {
 }
 
 resource "digitalocean_droplet" "flock-sfo2" {
-  image  = "151778748"
+  image  = "155958642"
   name   = "flock-sfo2-dev"
   size   = "s-1vcpu-1gb"
   region = "sfo2"
@@ -18,8 +18,8 @@ resource "digitalocean_droplet" "flock-sfo2" {
 }
 
 resource "digitalocean_droplet" "db_etcd_sfo2_dev" {
-  image  = "151778767"
-  name   = "db-etcd-sfo2-dev"
+  image  = "155958571"
+  name   = "db-etcd-sfo2-dev-${count.index}"
   count  = 3
   size   = "s-2vcpu-4gb"
   region = "sfo2"
@@ -27,7 +27,6 @@ resource "digitalocean_droplet" "db_etcd_sfo2_dev" {
     data.digitalocean_ssh_key.nells_key.id,
     data.digitalocean_ssh_key.anth1ys_key.id
   ]
-
   vpc_uuid = digitalocean_vpc.flock2_sfo2_vpc.id
 
 }
@@ -41,3 +40,5 @@ resource "digitalocean_record" "db_etcd_sfo2_dev" {
   type = "A"
   name = "${digitalocean_droplet.db_etcd_sfo2_dev[count.index].name}" 
 }
+
+
