@@ -2,7 +2,6 @@ bin/
 coverage/
 gopath/
 *.swp
-flock.conf
 tofu/.terraform*
 
 # Local .terraform directories
