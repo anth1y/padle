@@ -2,9 +2,10 @@
 [Unit]
 Description=Etcd service
 Documentation=https://github.com/coreos/etcd
+Wants=network-online.target
+After=network-online.target
  
 [Service]
-# TODO: finding the internal network IP by grepping for 10. is terrible.
 Type=notify
 ExecStart=/usr/local/bin/start-etcd.sh 
 Restart=on-failure
