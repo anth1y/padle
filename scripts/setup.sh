@@ -10,3 +10,6 @@ curl --proto '=https' --tlsv1.2 -fsSL https://get.opentofu.org/install-opentofu.
 chmod +x install-opentofu.sh
 ./install-opentofu.sh --install-method deb
 rm install-opentofu.sh
+
+sudo apt update
+sudo apt install -y protobuf-compiler
