@@ -11,6 +11,7 @@ import (
 
 	"github.com/RocketryLabs/flock/flockstor/protobuf/protobuf"
 	"google.golang.org/grpc"
+	"google.golang.org/grpc/credentials/insecure"
 )
 
 func helloHandler(w http.ResponseWriter, r *http.Request) {
@@ -27,8 +28,8 @@ func (s *server) SayHello(ctx context.Context, in *protobuf.HelloRequest) (*prot
 
 func main() {
 
-	port := flag.String("port", "8080", "port to listen on")
-	connectTo := flag.String("connect-to", "", "port to connect to another server on")
+	port := flag.Int("port", 8080, "port to listen on")
+	connectTo := flag.Int("connect-to", 8149, "port to connect to another server on")
 	flag.Parse()
 
 	// http.HandleFunc("/", helloHandler)
@@ -38,7 +39,7 @@ func main() {
 	// 	panic(err)
 	// }
 
-	lis, err := net.Listen("tcp", fmt.Sprintf(":%s", *port))
+	lis, err := net.Listen("tcp", fmt.Sprintf(":%d", *port))
 	if err != nil {
 		panic(err)
 	}
@@ -52,7 +53,7 @@ func main() {
 		}
 	}()
 
-	if *port != "" {
+	if *port != 0 {
 		connect(connectTo)
 	}
 
@@ -61,12 +62,11 @@ func main() {
 	}
 }
 
-func connect(port *string) {
-	// TODO: connect to something
-
-	// Set up a connection to the server.
-	fmt.Println("Connecting to server at port ", *port)
-	conn, err := grpc.Dial(fmt.Sprintf("localhost:%s", *port), grpc.WithInsecure(), grpc.WithBlock())
+func connect(port *int) {
+	requestURL := fmt.Sprintf("http://localhost:%d", port)
+	http.Get(requestURL)
+	fmt.Printf("Connecting to server at port %d", *port)
+	conn, err := grpc.NewClient(fmt.Sprintf("localhost:%d", *port), grpc.WithTransportCredentials(insecure.NewCredentials()))
 	if err != nil {
 		fmt.Printf("did not connect: %v", err)
 		os.Exit(1)
