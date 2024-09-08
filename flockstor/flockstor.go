@@ -85,7 +85,3 @@ func connect(port *int) {
 	}
 	fmt.Printf("Greeting: %s", r.GetReply())
 }
-
-func doSomething(x int) int {
-	return x + 1
-}
