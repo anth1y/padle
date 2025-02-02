@@ -14,16 +14,35 @@
 package main
 
 import (
+	"fmt"
 	"net"
 	"testing"
+	"time"
+	. "time"
 )
 
+func assertPortOpen(host string, port int, timeout time.Duration) bool {
+	address := fmt.Sprintf("%s:%d", host, port)
+	conn, err := net.DialTimeout("tcp", address, timeout)
+	if err != nil {
+		return false
+	}
+	_ = conn.Close()
+	return true
+}
 func TestConnect(t *testing.T) {
 	listener, err := net.Listen("tcp", "127.0.0.1:8080")
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer func() { _ = listener.Close() }()
+	defer listener.Close()
+	host := "127.0.0.1"
+	port := 8080
+	timeout := 1 * time.Second
+	if assertPortOpen(host, port, timeout) {
+		t.Log("Port is open")
+	} else {
+		t.Error("Port is not open")
 
-	t.Logf("bound to %q", listener.Addr())
+	}
 }
