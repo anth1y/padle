@@ -6,7 +6,7 @@
 
 # Provide a custom set of etcd endpoints. The default value is determined
 # by the underlying go-etcd library.
-etcd_servers=["http://flock-etcd1.flock.software:2379", "http://flock-etcd2.flock.software:2379", "http://flock-etcd3.flock.software:2379"]
+etcd_servers=["http://db-etcd-sfo2-dev.flock.software:2379"]
 
 # Amount of time in seconds to allow a single etcd request before considering it failed.
 # etcd_request_timeout=1.0
