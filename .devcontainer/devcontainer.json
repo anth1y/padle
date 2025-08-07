@@ -1,15 +1,11 @@
 {
-	"name": "GitHub Codespaces (Default)",
+  "name": "GitHub Codespaces (Default)",
 
-    "customizations": {
-		// Configure properties specific to VS Code.
-		"vscode": {
-			// Add the IDs of extensions you want installed when the container is created.
-			"extensions": [
-				"golang.go"
-			]
-		}
-	},
+  "customizations": {
+    "vscode": {
+      "extensions": ["golang.go"]
+    }
+  },
 
-	"postStartCommand": "bash /path/to/your/script.sh"
+  "postStartCommand": "bash /path/to/your/script.sh"
 }
