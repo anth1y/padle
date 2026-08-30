@@ -21,7 +21,7 @@
 // paddled binary, work in the `github.com/RocketryLabs/padle/padle` package.
 package main
 
-import "github.com/RocketryLabs/padle/padle"
+import padle "github.com/RocketryLabs/padle/padle"
 
 func main() {
 	padle.Main()
