@@ -1,4 +1,4 @@
-// Copyright 2014-21 The flock Authors
+// Copyright 2014-21 The padle Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -23,7 +23,7 @@ import (
 )
 
 func TestHashUnitFile(t *testing.T) {
-	f, err := ioutil.TempFile("", "flock-testing-")
+	f, err := ioutil.TempFile("", "padle-testing-")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -56,7 +56,7 @@ ExecStart=/usr/bin/sleep infinity
 }
 
 func TestHashUnitFileDirectory(t *testing.T) {
-	dir, err := ioutil.TempDir("", "flock-testing-")
+	dir, err := ioutil.TempDir("", "padle-testing-")
 	if err != nil {
 		t.Fatal(err)
 	}

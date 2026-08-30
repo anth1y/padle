@@ -18,9 +18,9 @@ fi
 export GOBIN="${CDIR}/bin"
 export GOPATH="${CDIR}/gopath"
 export VERSION=$(git describe --dirty)
-export GLDFLAGS="-X github.com/RocketryLabs/flock/version.Version=${VERSION}"
+export GLDFLAGS="-X github.com/RocketryLabs/padle/version.Version=${VERSION}"
 eval $(go env)
 export PATH="${GOROOT}/bin:${PATH}"
-export FLOCKD_BIN="${CDIR}/bin/flockd"
-export FLOCKCTL_BIN="${CDIR}/bin/flockctl"
-export FLOCKD_TEST_ENV="enable_grpc=false"
+export PADLED_BIN="${CDIR}/bin/padled"
+export PADLECTL_BIN="${CDIR}/bin/padlectl"
+export PADLE_TEST_ENV="enable_grpc=false"

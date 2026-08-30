@@ -1,4 +1,4 @@
-// Copyright 2016 The flock Authors
+// Copyright 2016 The padle Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -18,7 +18,7 @@ import (
 	"reflect"
 	"testing"
 
-	pb "github.com/RocketryLabs/flock/protobuf"
+	pb "github.com/RocketryLabs/padle/protobuf"
 )
 
 func TestUnitFileProtoBuf(t *testing.T) {

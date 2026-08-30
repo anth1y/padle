@@ -1,4 +1,4 @@
-// Copyright 2014-21 The flock Authors
+// Copyright 2014-21 The padle Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -18,8 +18,8 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/RocketryLabs/flock/log"
-	"github.com/RocketryLabs/flock/pkg"
+	"github.com/RocketryLabs/padle/log"
+	"github.com/RocketryLabs/padle/pkg"
 )
 
 type UnitStateHeartbeat struct {

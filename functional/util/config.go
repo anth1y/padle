@@ -85,9 +85,9 @@ type configValues struct {
 }
 
 func init() {
-	flockdBinPath = os.Getenv("FLOCKD_BIN")
+	flockdBinPath = os.Getenv("PADLED_BIN")
 	if flockdBinPath == "" {
-		fmt.Println("FLOCKD_BIN environment variable must be set")
+		fmt.Println("PADLED_BIN environment variable must be set")
 		os.Exit(1)
 	} else if _, err := os.Stat(flockdBinPath); err != nil {
 		fmt.Printf("%v\n", err)
@@ -119,7 +119,7 @@ func BuildCloudConfig(dst io.Writer, ip, etcdEndpoint, etcdKeyPrefix string) err
 		EtcdKeyPrefix: etcdKeyPrefix,
 		FlockAPIPort:  flockAPIPort,
 		FlockAgentTTL: FlockTTL,
-		FlockExtra:    os.Getenv("FLOCKD_TEST_ENV"),
+		FlockExtra:    os.Getenv("PADLED_TEST_ENV"),
 	}
 
 	return configTemplate.Execute(dst, &values)

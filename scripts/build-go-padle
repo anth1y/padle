@@ -1,0 +1,5 @@
+#!/bin/bash -e
+
+BASEPATH=$(cd "$(dirname "$0")/.." && pwd)
+
+docker run --rm -v "$BASEPATH":/opt/padle -u $(id -u):$(id -g) golang:1.17 /bin/bash -c "cd /opt/padle && ./scripts/build"

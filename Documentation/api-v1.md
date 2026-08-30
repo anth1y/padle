@@ -1,10 +1,10 @@
-# flock API v1
+# padle API v1
 
-The flock API allows you to manage the state of the cluster using JSON over HTTP.
+The padle API allows you to manage the state of the cluster using JSON over HTTP.
 
 ## Managing Units
 
-Create and modify Unit entities to communicate to flock the desired state of the cluster.
+Create and modify Unit entities to communicate to padle the desired state of the cluster.
 This simply declares what *should* be happening; the backend system still has to react to the changes in this desired state.
 The actual state of the system is communicated with UnitState entities.
 
@@ -32,7 +32,7 @@ The options and desiredState fields are required, and all other Unit fields will
 The base request looks like this:
 
 ```
-PUT /flock/v1/units/<name> HTTP/1.1
+PUT /padle/v1/units/<name> HTTP/1.1
 
 {"desiredState": <state>, "options": [<option>, ...]}
 ```
@@ -40,7 +40,7 @@ PUT /flock/v1/units/<name> HTTP/1.1
 For example, creating and launching a new unit "foo.service" could be done like so:
 
 ```
-PUT /flock/v1/units/foo.service HTTP/1.1
+PUT /padle/v1/units/foo.service HTTP/1.1
 
 {
   "desiredState": "launched",
@@ -68,7 +68,7 @@ Modify the desired state of an existing Unit by providing a partial entity.
 The only required field is desiredState:
 
 ```
-PUT /flock/v1/units/<name> HTTP/1.1
+PUT /padle/v1/units/<name> HTTP/1.1
 
 {"desiredState": <state>}
 ```
@@ -76,7 +76,7 @@ PUT /flock/v1/units/<name> HTTP/1.1
 For example, unloading an existing Unit called "bar.service" could look like this:
 
 ```
-PUT /flock/v1/units/bar.service HTTP/1.1
+PUT /padle/v1/units/bar.service HTTP/1.1
 
 {
   "desiredState": "inactive"
@@ -98,7 +98,7 @@ Explore a paginated collection of Unit entities.
 #### Request
 
 ```
-GET /flock/v1/units HTTP/1.1
+GET /padle/v1/units HTTP/1.1
 ```
 
 The request must not have a body.
@@ -114,7 +114,7 @@ View a particular Unit entity.
 #### Request
 
 ```
-GET /flock/v1/units/<name> HTTP/1.1
+GET /padle/v1/units/<name> HTTP/1.1
 ```
 
 The request must not have a body.
@@ -127,12 +127,12 @@ If the requested Unit does not exist, a `404 Not Found` will be returned.
 
 ### Destroy a Unit
 
-Completely remove a Unit from flock.
+Completely remove a Unit from padle.
 
 #### Request
 
 ```
-DELETE /flock/v1/units/<name> HTTP/1.1
+DELETE /padle/v1/units/<name> HTTP/1.1
 ```
 
 #### Response
@@ -143,7 +143,7 @@ If the indicated Unit does not exist, a `404 Not Found` will be returned.
 
 ## Current Unit State
 
-Whereas Unit entities represent the desired state of units known by flock, UnitStates represent the current states of units actually running in the cluster.
+Whereas Unit entities represent the desired state of units known by padle, UnitStates represent the current states of units actually running in the cluster.
 The information reported by UnitStates will not always align perfectly with the Units, as there is a delay between the declaration of desired state and the backend system making all of the necessary changes.
 
 ### UnitState Entity
@@ -162,7 +162,7 @@ Explore a paginated collection of UnitState entities.
 #### Request
 
 ```
-GET /flock/v1/state HTTP/1.1
+GET /padle/v1/state HTTP/1.1
 ```
 
 The request must not have a body.
@@ -193,7 +193,7 @@ Explore a paginated collection of Machine entities.
 #### Request
 
 ```
-GET /flock/v1/machines HTTP/1.1
+GET /padle/v1/machines HTTP/1.1
 ```
 
 The request must not have a body.
@@ -209,7 +209,7 @@ Add, change, or remove metadata from one or more machines.
 #### Request
 
 ```
-PATCH /flock/v1/machines HTTP/1.1
+PATCH /padle/v1/machines HTTP/1.1
 
 [
   { "op": "add", "path": "/<machine_id>/metadata/<name>", "value": <new value> },
@@ -228,8 +228,8 @@ Invalid operations, missing values, or improperly formatted paths will result in
 
 ## Capability Discovery
 
-The v1 flock API is described by a [discovery document][disco]. Users should generate their client bindings from this document using the appropriate language generator.
-This document is available in the [flock source][schema] and served directly from the API itself, at the `/discovery` endpoint.
+The v1 padle API is described by a [discovery document][disco]. Users should generate their client bindings from this document using the appropriate language generator.
+This document is available in the [padle source][schema] and served directly from the API itself, at the `/discovery` endpoint.
 Note that this discovery document intentionally ships with an unusable `rootUrl`; clients *must* initialize this as appropriate.
 
 An extremely simplified example client can be found [here][example].
@@ -250,7 +250,7 @@ If a paginated response does not contain a `nextPageToken` field, a client may s
 The following series of HTTP request/response pairs demonstrates how pagination works against a fictional resource:
 
 ```
-GET /flock/v1/cats HTTP/1.1
+GET /padle/v1/cats HTTP/1.1
 
 
 HTTP/1.1 200 OK
@@ -259,7 +259,7 @@ HTTP/1.1 200 OK
 ```
 
 ```
-GET /flock/v1/cats?nextPageToken=8fefec2c HTTP/1.1
+GET /padle/v1/cats?nextPageToken=8fefec2c HTTP/1.1
 
 
 HTTP/1.1 200 OK
@@ -268,7 +268,7 @@ HTTP/1.1 200 OK
 ```
 
 ```
-GET /flock/v1/cats?nextPageToken=cbb06916 HTTP/1.1
+GET /padle/v1/cats?nextPageToken=cbb06916 HTTP/1.1
 
 
 HTTP/1.1 200 OK

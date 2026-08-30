@@ -45,12 +45,12 @@ if [ "$GOOS" == "" ]; then
 	usage
 fi
 
-build flock ${VER}
+build padle ${VER}
 
-TARGET="flock-${VER}-${GOOS}-${GOARCH}"
+TARGET="padle-${VER}-${GOOS}-${GOARCH}"
 mkdir ${TARGET}
 
-package flock ${TARGET}
+package padle ${TARGET}
 
 if [ ${GOOS} == "linux" ]; then
 	tar cvvfz ${TARGET}.tar.gz ${TARGET}
