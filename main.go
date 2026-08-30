@@ -19,7 +19,6 @@
 //
 // This package should NOT be extended or modified in any way; to modify the
 // paddled binary, work in the `github.com/RocketryLabs/padle/paddle` package.
-package main
 
 import "github.com/RocketryLabs/padle/padle"
 
