@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # todo
-echo "YOU CAN ONLY RUN THIS FROM THE FLOCKSTOR FOLDER" 
+echo "YOU CAN ONLY RUN THIS FROM THE PADLESTOR FOLDER" 
 
 
 (go run . --port=8081)&
