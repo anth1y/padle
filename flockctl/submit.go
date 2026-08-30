@@ -1,4 +1,4 @@
-// Copyright 2014-21 The flock Authors
+// Copyright 2014-21 The padle Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -27,10 +27,10 @@ for validating units before they are started.
 This operation is idempotent; if a named unit already exists in the cluster, it will not be resubmitted.
 
 Submit a single unit:
-flockctl submit foo.service
+padlectl submit foo.service
 
 Submit a directory of units with glob matching:
-flockctl submit myservice/*`,
+padlectl submit myservice/*`,
 	Run: runWrapper(runSubmitUnit),
 }
 

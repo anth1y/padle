@@ -1,4 +1,4 @@
-// Copyright 2016 The flock Authors
+// Copyright 2016 The padle Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -12,17 +12,17 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-// Package main is a simple wrapper of the real flock entrypoint package
-// (located at github.com/RocketryLabs/flock/flockd) to ensure that flock is still
-// "go getable"; e.g. `go get github.com/RocketryLabs/flock` works as expected and
-// builds a binary in $GOBIN/flockd
+// Package main is a simple wrapper of the real padle entrypoint package
+// (located at github.com/RocketryLabs/padle/paddle) to ensure that padle is still
+// "go getable"; e.g. `go get github.com/RocketryLabs/padle` works as expected and
+// builds a binary in $GOBIN/paddled
 //
 // This package should NOT be extended or modified in any way; to modify the
-// flockd binary, work in the `github.com/RocketryLabs/flock/flockd` package.
+// paddled binary, work in the `github.com/RocketryLabs/padle/paddle` package.
 package main
 
-import "github.com/RocketryLabs/flock/flockd"
+import "github.com/RocketryLabs/padle/paddle"
 
 func main() {
-	flockd.Main()
+	paddle.Main()
 }

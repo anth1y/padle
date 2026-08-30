@@ -1,4 +1,4 @@
-// Copyright 2014-21 The flock Authors
+// Copyright 2014-21 The padle Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -19,7 +19,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/RocketryLabs/flock/job"
+	"github.com/RocketryLabs/padle/job"
 )
 
 var (
@@ -35,10 +35,10 @@ var cmdJournal = &cobra.Command{
 	Long: `Outputs the journal of a unit by connecting to the machine that the unit occupies.
 
 Read the last 10 lines:
-flockctl journal foo.service
+padlectl journal foo.service
 
 Read the last 100 lines:
-flockctl journal --lines 100 foo.service
+padlectl journal --lines 100 foo.service
 
 This command does not work with global units.`,
 	Run: runWrapper(runJournal),

@@ -1,4 +1,4 @@
-// Copyright 2016 The flock Authors
+// Copyright 2016 The padle Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -21,7 +21,7 @@ import (
 	"text/tabwriter"
 	"text/template"
 
-	"github.com/RocketryLabs/flock/version"
+	"github.com/RocketryLabs/padle/version"
 	"github.com/spf13/cobra"
 )
 

@@ -8,6 +8,6 @@ fi
 
 shift 1
 
-for machine in $(flockctl $@ list-machines --no-legend --full | awk '{ print $1;}'); do
-	flockctl $@ ssh $machine "update-ssh-keys -d $name -n"
+for machine in $(padlectl $@ list-machines --no-legend --full | awk '{ print $1;}'); do
+	padlectl $@ ssh $machine "update-ssh-keys -d $name -n"
 done

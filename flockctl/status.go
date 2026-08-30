@@ -1,4 +1,4 @@
-// Copyright 2014-21 The flock Authors
+// Copyright 2014-21 The padle Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -19,8 +19,8 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/RocketryLabs/flock/job"
-	"github.com/RocketryLabs/flock/schema"
+	"github.com/RocketryLabs/padle/job"
+	"github.com/RocketryLabs/padle/schema"
 )
 
 var cmdStatus = &cobra.Command{
@@ -31,10 +31,10 @@ Supports glob matching of units in the current working directory or matches
 previously started units.
 
 Show status of a single unit:
-	flockctl status foo.service
+	padlectl status foo.service
 
 Show status of an entire directory with glob matching:
-flockctl status myservice/*
+padlectl status myservice/*
 
 This command does not work with global units.`,
 	Run: runWrapper(runStatusUnit),

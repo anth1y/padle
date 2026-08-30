@@ -1,4 +1,4 @@
-// Copyright 2014-21 The flock Authors
+// Copyright 2014-21 The padle Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -21,8 +21,8 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/RocketryLabs/flock/machine"
-	"github.com/RocketryLabs/flock/schema"
+	"github.com/RocketryLabs/padle/machine"
+	"github.com/RocketryLabs/padle/schema"
 )
 
 const (
@@ -86,13 +86,13 @@ var cmdListUnits = &cobra.Command{
 	Long: `Lists the state of all units in the cluster loaded onto a machine.
 
 For easily parsable output, you can remove the column headers:
-flockctl list-units --no-legend
+padlectl list-units --no-legend
 
 Output the list without ellipses:
-flockctl list-units --full
+padlectl list-units --full
 
 Or, choose the columns to display:
-flockctl list-units --fields=unit,machine`,
+padlectl list-units --fields=unit,machine`,
 	Run: runWrapper(runListUnits),
 }
 

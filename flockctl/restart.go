@@ -1,4 +1,4 @@
-// Copyright 2016 The flock Authors
+// Copyright 2016 The padle Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -19,9 +19,9 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/RocketryLabs/flock/job"
-	"github.com/RocketryLabs/flock/log"
-	"github.com/RocketryLabs/flock/schema"
+	"github.com/RocketryLabs/padle/job"
+	"github.com/RocketryLabs/padle/log"
+	"github.com/RocketryLabs/padle/schema"
 )
 
 var cmdRestart = &cobra.Command{
@@ -34,16 +34,16 @@ completely for any custom restart directives (i.e. ExecStop options in the unit
 file).
 
 For units which are not global, restart operations are performed synchronously,
-which means flockctl will block until it detects that the unit(s) have
+which means padlectl will block until it detects that the unit(s) have
 transitioned to a stopped state and then back to a started state. This behaviour can be configured with the
 respective --block-attempts options. Restart operations on global
 units are always non-blocking.
 
 Restart a single unit:
-	flockctl restart foo.service
+	padlectl restart foo.service
 
 Restart an entire directory of units with glob matching, without waiting:
-	flockctl restart myservice/*`,
+	padlectl restart myservice/*`,
 	Run: runWrapper(runRestartUnit),
 }
 

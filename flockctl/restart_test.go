@@ -19,7 +19,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/RocketryLabs/flock/schema"
+	"github.com/RocketryLabs/padle/schema"
 )
 
 func checkRestartUnitState(unit schema.Unit, restartRet int, errchan chan error) {

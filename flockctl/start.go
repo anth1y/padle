@@ -1,4 +1,4 @@
-// Copyright 2014-21 The flock Authors
+// Copyright 2014-21 The padle Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -19,7 +19,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/RocketryLabs/flock/job"
+	"github.com/RocketryLabs/padle/job"
 )
 
 var cmdStart = &cobra.Command{
@@ -30,19 +30,19 @@ for units in the current working directory or matching names of previously
 submitted units.
 
 For units which are not global, start operations are performed synchronously,
-which means flockctl will block until it detects that the unit(s) have
+which means padlectl will block until it detects that the unit(s) have
 transitioned to a started state. This behaviour can be configured with the
 respective --block-attempts and --no-block options. Start operations on global
 units are always non-blocking.
 
 Start a single unit:
-flockctl start foo.service
+padlectl start foo.service
 
 Start an entire directory of units with glob matching:
-flockctl start myservice/*
+padlectl start myservice/*
 
 You may filter suitable hosts based on metadata provided by the machine.
-Machine metadata is located in the flock configuration file.`,
+Machine metadata is located in the padle configuration file.`,
 	Run: runWrapper(runStartUnit),
 }
 
