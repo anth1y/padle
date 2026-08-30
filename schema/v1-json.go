@@ -1,4 +1,4 @@
-// Copyright 2016 The flock Authors
+// Copyright 2016 The padle Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -22,22 +22,22 @@ package schema
 const DiscoveryJSON = `{
   "kind": "discovery#restDescription",
   "discoveryVersion": "v1",
-  "id": "flock:v1",
+  "id": "padle:v1",
   "name": "schema",
   "version": "v1",
-  "title": "flock API",
+  "title": "padle API",
   "description": "",
-  "documentationLink": "http://github.com/RocketryLabs/flock",
+  "documentationLink": "http://github.com/RocketryLabs/padle",
   "protocol": "rest",
   "icons": {
     "x16": "",
     "x32": ""
   },
   "labels": [],
-  "baseUrl": "$ENDPOINT/flock/v1/",
-  "basePath": "/flock/v1/",
+  "baseUrl": "$ENDPOINT/padle/v1/",
+  "basePath": "/padle/v1/",
   "rootUrl": "$ENDPOINT/",
-  "servicePath": "flock/v1/",
+  "servicePath": "padle/v1/",
   "batchPath": "batch",
   "parameters": {},
   "auth": {},
@@ -185,7 +185,7 @@ const DiscoveryJSON = `{
     "Machines": {
       "methods": {
         "List": {
-          "id": "flock.Machine.List",
+          "id": "padle.Machine.List",
           "description": "Retrieve a page of Machine objects.",
           "httpMethod": "GET",
           "path": "machines",
@@ -204,7 +204,7 @@ const DiscoveryJSON = `{
     "Units": {
       "methods": {
         "List": {
-          "id": "flock.Unit.List",
+          "id": "padle.Unit.List",
           "description": "Retrieve a page of Unit objects.",
           "httpMethod": "GET",
           "path": "units",
@@ -219,7 +219,7 @@ const DiscoveryJSON = `{
           }
         },
         "Get": {
-          "id": "flock.Unit.Get",
+          "id": "padle.Unit.Get",
           "description": "Retrieve a single Unit object.",
           "httpMethod": "GET",
           "path": "units/{unitName}",
@@ -238,7 +238,7 @@ const DiscoveryJSON = `{
           }
         },
         "Delete": {
-          "id": "flock.Unit.Delete",
+          "id": "padle.Unit.Delete",
           "description": "Delete the referenced Unit object.",
           "httpMethod": "DELETE",
           "path": "units/{unitName}",
@@ -254,7 +254,7 @@ const DiscoveryJSON = `{
           ]
         },
         "Set": {
-          "id": "flock.Unit.Set",
+          "id": "padle.Unit.Set",
           "description": "Create or update a Unit.",
           "httpMethod": "PUT",
           "path": "units/{unitName}",
@@ -277,7 +277,7 @@ const DiscoveryJSON = `{
     "UnitState": {
       "methods": {
         "Get": {
-          "id": "flock.UnitState.Get",
+          "id": "padle.UnitState.Get",
           "description": "Retrieve a page of a single UnitState object.",
           "httpMethod": "GET",
           "path": "state/{unitName}",
@@ -296,7 +296,7 @@ const DiscoveryJSON = `{
           }
         },
         "List": {
-          "id": "flock.UnitState.List",
+          "id": "padle.UnitState.List",
           "description": "Retrieve a page of UnitState objects.",
           "httpMethod": "GET",
           "path": "state",
