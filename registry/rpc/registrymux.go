@@ -136,10 +136,10 @@ func (r *RegistryMux) rpcDialerNoEngine(_ string, timeout time.Duration) (net.Co
 				check = time.After(timeout)
 			}
 		case <-ticker:
-			addr := fmt.Sprintf("%s:%d", r.currentEngine.PublicIP, rpcServerPort)
+			addr := net.JoinHostPort(r.currentEngine.PublicIP, fmt.Sprintf("%d", rpcServerPort))
 			conn, err := net.Dial("tcp", addr)
 			if err == nil {
-				log.Infof("Connected to engine on %s\n", r.currentEngine.PublicIP)
+				log.Infof("Connected to engine on %s\n", addr)
 				return conn, nil
 			}
 			log.Errorf("Retry to connect to new engine: %+v", err)
@@ -157,10 +157,10 @@ func (r *RegistryMux) rpcDialer(_ string, timeout time.Duration) (net.Conn, erro
 			log.Errorf("Unable to connect to engine %s\n", r.currentEngine.PublicIP)
 			return nil, errors.New("Unable to connect to new engine, the client connection is closing")
 		case <-ticker:
-			addr := fmt.Sprintf("%s:%d", r.currentEngine.PublicIP, rpcServerPort)
+			addr := net.JoinHostPort(r.currentEngine.PublicIP, fmt.Sprintf("%d", rpcServerPort))
 			conn, err := net.Dial("tcp", addr)
 			if err == nil {
-				log.Infof("Connected to engine on %s\n", r.currentEngine.PublicIP)
+				log.Infof("Connected to engine on %s\n", addr)
 				return conn, nil
 			}
 			log.Errorf("Retry to connect to new engine: %+v", err)
