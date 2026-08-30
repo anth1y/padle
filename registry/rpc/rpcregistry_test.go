@@ -19,7 +19,7 @@ import (
 	"testing"
 	"time"
 
-	pb "github.com/RocketryLabs/flock/protobuf"
+	pb "github.com/RocketryLabs/padle/protobuf"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
 )

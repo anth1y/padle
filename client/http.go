@@ -21,8 +21,8 @@ import (
 
 	"google.golang.org/api/googleapi"
 
-	"github.com/RocketryLabs/flock/machine"
-	"github.com/RocketryLabs/flock/schema"
+	"github.com/RocketryLabs/padle/machine"
+	"github.com/RocketryLabs/padle/schema"
 )
 
 func NewHTTPClient(c *http.Client, ep url.URL) (API, error) {

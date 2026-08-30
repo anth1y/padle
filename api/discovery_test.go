@@ -19,7 +19,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/RocketryLabs/flock/schema"
+	"github.com/RocketryLabs/padle/schema"
 )
 
 func TestDiscoveryJson(t *testing.T) {

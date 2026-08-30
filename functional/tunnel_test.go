@@ -22,7 +22,7 @@ import (
 	"syscall"
 	"testing"
 
-	"github.com/RocketryLabs/flock/functional/platform"
+	"github.com/RocketryLabs/padle/functional/platform"
 )
 
 // Start three units using ssh tunnel

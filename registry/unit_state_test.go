@@ -24,8 +24,8 @@ import (
 	etcd "go.etcd.io/etcd/client/v2"
 	"golang.org/x/net/context"
 
-	"github.com/RocketryLabs/flock/machine"
-	"github.com/RocketryLabs/flock/unit"
+	"github.com/RocketryLabs/padle/machine"
+	"github.com/RocketryLabs/padle/unit"
 )
 
 type action struct {

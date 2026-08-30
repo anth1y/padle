@@ -22,9 +22,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/RocketryLabs/flock/client"
-	"github.com/RocketryLabs/flock/machine"
-	"github.com/RocketryLabs/flock/registry"
+	"github.com/RocketryLabs/padle/client"
+	"github.com/RocketryLabs/padle/machine"
+	"github.com/RocketryLabs/padle/registry"
 )
 
 func fakeMachinesSetup() (*machinesResource, *httptest.ResponseRecorder) {

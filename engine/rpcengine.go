@@ -20,10 +20,10 @@ import (
 
 	etcdErr "go.etcd.io/etcd/server/v3/etcdserver/api/v2error"
 
-	"github.com/RocketryLabs/flock/log"
-	"github.com/RocketryLabs/flock/machine"
-	"github.com/RocketryLabs/flock/pkg/lease"
-	"github.com/RocketryLabs/flock/registry"
+	"github.com/RocketryLabs/padle/log"
+	"github.com/RocketryLabs/padle/machine"
+	"github.com/RocketryLabs/padle/pkg/lease"
+	"github.com/RocketryLabs/padle/registry"
 )
 
 // IsGrpcLeader checks if the current leader has gRPC capabilities enabled or error

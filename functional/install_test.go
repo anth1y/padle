@@ -19,8 +19,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/RocketryLabs/flock/functional/platform"
-	"github.com/RocketryLabs/flock/functional/util"
+	"github.com/RocketryLabs/padle/functional/platform"
+	"github.com/RocketryLabs/padle/functional/util"
 )
 
 // Load service and discovery units and test whether discovery unit adds itself as a dependency for the service.

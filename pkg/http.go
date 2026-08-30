@@ -17,7 +17,7 @@ package pkg
 import (
 	"net/http"
 
-	"github.com/RocketryLabs/flock/log"
+	"github.com/RocketryLabs/padle/log"
 )
 
 type LoggingHTTPTransport struct {

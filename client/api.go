@@ -15,8 +15,8 @@
 package client
 
 import (
-	"github.com/RocketryLabs/flock/machine"
-	"github.com/RocketryLabs/flock/schema"
+	"github.com/RocketryLabs/padle/machine"
+	"github.com/RocketryLabs/padle/schema"
 )
 
 type API interface {

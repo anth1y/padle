@@ -24,12 +24,12 @@ import (
 	"golang.org/x/net/context"
 	"google.golang.org/grpc"
 
-	"github.com/RocketryLabs/flock/debug"
-	"github.com/RocketryLabs/flock/job"
-	"github.com/RocketryLabs/flock/log"
-	"github.com/RocketryLabs/flock/machine"
-	pb "github.com/RocketryLabs/flock/protobuf"
-	"github.com/RocketryLabs/flock/unit"
+	"github.com/RocketryLabs/padle/debug"
+	"github.com/RocketryLabs/padle/job"
+	"github.com/RocketryLabs/padle/log"
+	"github.com/RocketryLabs/padle/machine"
+	pb "github.com/RocketryLabs/padle/protobuf"
+	"github.com/RocketryLabs/padle/unit"
 )
 
 var DebugRPCRegistry bool = false

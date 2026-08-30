@@ -18,7 +18,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/RocketryLabs/flock/functional/platform"
+	"github.com/RocketryLabs/padle/functional/platform"
 )
 
 // Check clean shutdown of flockd under normal circumstances

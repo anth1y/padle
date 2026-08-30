@@ -18,7 +18,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/RocketryLabs/flock/registry"
+	"github.com/RocketryLabs/padle/registry"
 )
 
 func TestEnsureEngineVersionMatch(t *testing.T) {

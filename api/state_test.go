@@ -22,10 +22,10 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/RocketryLabs/flock/client"
-	"github.com/RocketryLabs/flock/registry"
-	"github.com/RocketryLabs/flock/schema"
-	"github.com/RocketryLabs/flock/unit"
+	"github.com/RocketryLabs/padle/client"
+	"github.com/RocketryLabs/padle/registry"
+	"github.com/RocketryLabs/padle/schema"
+	"github.com/RocketryLabs/padle/unit"
 )
 
 func TestUnitStateList(t *testing.T) {

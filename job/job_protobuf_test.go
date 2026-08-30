@@ -18,7 +18,7 @@ import (
 	"reflect"
 	"testing"
 
-	pb "github.com/RocketryLabs/flock/protobuf"
+	pb "github.com/RocketryLabs/padle/protobuf"
 )
 
 func TestScheduleUnitToPbScheduleUnit(t *testing.T) {

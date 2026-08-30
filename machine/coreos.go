@@ -25,8 +25,8 @@ import (
 
 	"github.com/vishvananda/netlink"
 
-	"github.com/RocketryLabs/flock/log"
-	"github.com/RocketryLabs/flock/unit"
+	"github.com/RocketryLabs/padle/log"
+	"github.com/RocketryLabs/padle/unit"
 )
 
 const (

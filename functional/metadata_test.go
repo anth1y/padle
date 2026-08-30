@@ -20,8 +20,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/RocketryLabs/flock/functional/platform"
-	"github.com/RocketryLabs/flock/functional/util"
+	"github.com/RocketryLabs/padle/functional/platform"
+	"github.com/RocketryLabs/padle/functional/util"
 )
 
 // Start three machines and test template units based on machines Metadata

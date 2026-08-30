@@ -18,7 +18,7 @@ import (
 	"path"
 	"strings"
 
-	"github.com/RocketryLabs/flock/log"
+	"github.com/RocketryLabs/padle/log"
 )
 
 func isCollectionPath(base, p string) bool {

@@ -15,7 +15,7 @@
 package job
 
 import (
-	pb "github.com/RocketryLabs/flock/protobuf"
+	pb "github.com/RocketryLabs/padle/protobuf"
 )
 
 func (u *Unit) ToPB() pb.Unit {

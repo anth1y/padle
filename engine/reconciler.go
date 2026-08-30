@@ -18,9 +18,9 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/RocketryLabs/flock/job"
-	"github.com/RocketryLabs/flock/log"
-	"github.com/RocketryLabs/flock/metrics"
+	"github.com/RocketryLabs/padle/job"
+	"github.com/RocketryLabs/padle/log"
+	"github.com/RocketryLabs/padle/metrics"
 )
 
 const (

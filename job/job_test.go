@@ -19,8 +19,8 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/RocketryLabs/flock/pkg"
-	"github.com/RocketryLabs/flock/unit"
+	"github.com/RocketryLabs/padle/pkg"
+	"github.com/RocketryLabs/padle/unit"
 )
 
 func newUnit(t *testing.T, str string) *unit.UnitFile {

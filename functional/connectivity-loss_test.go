@@ -21,8 +21,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/RocketryLabs/flock/functional/platform"
-	"github.com/RocketryLabs/flock/functional/util"
+	"github.com/RocketryLabs/padle/functional/platform"
+	"github.com/RocketryLabs/padle/functional/util"
 )
 
 // Check that units states do not change on loss of connectivity to etcd.

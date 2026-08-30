@@ -19,9 +19,9 @@ import (
 	"net/http"
 	"path"
 
-	"github.com/RocketryLabs/flock/client"
-	"github.com/RocketryLabs/flock/log"
-	"github.com/RocketryLabs/flock/schema"
+	"github.com/RocketryLabs/padle/client"
+	"github.com/RocketryLabs/padle/log"
+	"github.com/RocketryLabs/padle/schema"
 )
 
 func wireUpStateResource(mux *http.ServeMux, prefix string, tokenLimit int, cAPI client.API) {
