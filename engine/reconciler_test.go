@@ -18,8 +18,8 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/RocketryLabs/flock/job"
-	"github.com/RocketryLabs/flock/machine"
+	"github.com/RocketryLabs/padle/job"
+	"github.com/RocketryLabs/padle/machine"
 )
 
 func TestCalculateClusterTasks(t *testing.T) {

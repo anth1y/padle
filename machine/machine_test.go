@@ -17,7 +17,7 @@ package machine
 import (
 	"testing"
 
-	"github.com/RocketryLabs/flock/pkg"
+	"github.com/RocketryLabs/padle/pkg"
 )
 
 func TestHasMetadata(t *testing.T) {

@@ -20,8 +20,8 @@ import (
 	etcd "go.etcd.io/etcd/client/v2"
 	"golang.org/x/net/context"
 
-	"github.com/RocketryLabs/flock/job"
-	"github.com/RocketryLabs/flock/unit"
+	"github.com/RocketryLabs/padle/job"
+	"github.com/RocketryLabs/padle/unit"
 )
 
 // determineJobState decides what the State field of a Job object should

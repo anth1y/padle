@@ -21,10 +21,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/RocketryLabs/flock/job"
-	"github.com/RocketryLabs/flock/machine"
-	"github.com/RocketryLabs/flock/pkg/lease"
-	"github.com/RocketryLabs/flock/unit"
+	"github.com/RocketryLabs/padle/job"
+	"github.com/RocketryLabs/padle/machine"
+	"github.com/RocketryLabs/padle/pkg/lease"
+	"github.com/RocketryLabs/padle/unit"
 	"github.com/coreos/go-semver/semver"
 )
 

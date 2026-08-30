@@ -18,8 +18,8 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/RocketryLabs/flock/job"
-	"github.com/RocketryLabs/flock/unit"
+	"github.com/RocketryLabs/padle/job"
+	"github.com/RocketryLabs/padle/unit"
 )
 
 func TestFakeRegistryUnitLifecycle(t *testing.T) {

@@ -21,10 +21,10 @@ import (
 	"path"
 	"regexp"
 
-	"github.com/RocketryLabs/flock/client"
-	"github.com/RocketryLabs/flock/log"
-	"github.com/RocketryLabs/flock/machine"
-	"github.com/RocketryLabs/flock/schema"
+	"github.com/RocketryLabs/padle/client"
+	"github.com/RocketryLabs/padle/log"
+	"github.com/RocketryLabs/padle/machine"
+	"github.com/RocketryLabs/padle/schema"
 )
 
 var (

@@ -19,8 +19,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/RocketryLabs/flock/functional/util"
-	"github.com/RocketryLabs/flock/version"
+	"github.com/RocketryLabs/padle/functional/util"
+	"github.com/RocketryLabs/padle/version"
 )
 
 func TestClientVersionFlag(t *testing.T) {

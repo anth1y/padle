@@ -17,7 +17,7 @@ package platform
 import (
 	"testing"
 
-	"github.com/RocketryLabs/flock/functional/util"
+	"github.com/RocketryLabs/padle/functional/util"
 )
 
 type Member interface {

@@ -18,8 +18,8 @@ import (
 	"fmt"
 	"sort"
 
-	"github.com/RocketryLabs/flock/agent"
-	"github.com/RocketryLabs/flock/job"
+	"github.com/RocketryLabs/padle/agent"
+	"github.com/RocketryLabs/padle/job"
 )
 
 type decision struct {

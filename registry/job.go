@@ -23,9 +23,9 @@ import (
 	etcd "go.etcd.io/etcd/client/v2"
 	"golang.org/x/net/context"
 
-	"github.com/RocketryLabs/flock/job"
-	"github.com/RocketryLabs/flock/log"
-	"github.com/RocketryLabs/flock/unit"
+	"github.com/RocketryLabs/padle/job"
+	"github.com/RocketryLabs/padle/log"
+	"github.com/RocketryLabs/padle/unit"
 )
 
 const (

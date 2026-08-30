@@ -20,7 +20,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/RocketryLabs/flock/log"
+	"github.com/RocketryLabs/padle/log"
 )
 
 // ParseFilepath expands ~ and ~user constructions.

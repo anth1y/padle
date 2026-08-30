@@ -20,7 +20,7 @@ import (
 
 	etcd "go.etcd.io/etcd/client/v2"
 
-	"github.com/RocketryLabs/flock/pkg"
+	"github.com/RocketryLabs/padle/pkg"
 )
 
 func TestFilterEtcdEvents(t *testing.T) {

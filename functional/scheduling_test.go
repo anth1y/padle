@@ -23,8 +23,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/RocketryLabs/flock/functional/platform"
-	"github.com/RocketryLabs/flock/functional/util"
+	"github.com/RocketryLabs/padle/functional/platform"
+	"github.com/RocketryLabs/padle/functional/util"
 )
 
 // Start three pairs of services, asserting each pair land on the same

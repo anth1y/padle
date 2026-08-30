@@ -22,12 +22,12 @@ import (
 	"path"
 	"strings"
 
-	"github.com/RocketryLabs/flock/client"
-	"github.com/RocketryLabs/flock/job"
-	"github.com/RocketryLabs/flock/log"
-	"github.com/RocketryLabs/flock/pkg"
-	"github.com/RocketryLabs/flock/schema"
-	"github.com/RocketryLabs/flock/unit"
+	"github.com/RocketryLabs/padle/client"
+	"github.com/RocketryLabs/padle/job"
+	"github.com/RocketryLabs/padle/log"
+	"github.com/RocketryLabs/padle/pkg"
+	"github.com/RocketryLabs/padle/schema"
+	"github.com/RocketryLabs/padle/unit"
 
 	gsunit "github.com/coreos/go-systemd/v22/unit"
 )

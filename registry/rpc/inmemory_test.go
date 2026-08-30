@@ -18,8 +18,8 @@ import (
 	"testing"
 	"time"
 
-	pb "github.com/RocketryLabs/flock/protobuf"
-	"github.com/RocketryLabs/flock/unit"
+	pb "github.com/RocketryLabs/padle/protobuf"
+	"github.com/RocketryLabs/padle/unit"
 )
 
 func TestInMemoryScheduleUnit(t *testing.T) {

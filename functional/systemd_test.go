@@ -23,9 +23,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/RocketryLabs/flock/job"
-	"github.com/RocketryLabs/flock/systemd"
-	"github.com/RocketryLabs/flock/unit"
+	"github.com/RocketryLabs/padle/job"
+	"github.com/RocketryLabs/padle/systemd"
+	"github.com/RocketryLabs/padle/unit"
 )
 
 func TestSystemdUnitFlow(t *testing.T) {

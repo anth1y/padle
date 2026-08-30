@@ -18,12 +18,12 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/RocketryLabs/flock/log"
-	"github.com/RocketryLabs/flock/machine"
-	"github.com/RocketryLabs/flock/metrics"
-	"github.com/RocketryLabs/flock/pkg"
-	"github.com/RocketryLabs/flock/pkg/lease"
-	"github.com/RocketryLabs/flock/registry"
+	"github.com/RocketryLabs/padle/log"
+	"github.com/RocketryLabs/padle/machine"
+	"github.com/RocketryLabs/padle/metrics"
+	"github.com/RocketryLabs/padle/pkg"
+	"github.com/RocketryLabs/padle/pkg/lease"
+	"github.com/RocketryLabs/padle/registry"
 )
 
 const (

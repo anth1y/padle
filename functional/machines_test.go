@@ -23,7 +23,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/RocketryLabs/flock/functional/platform"
+	"github.com/RocketryLabs/padle/functional/platform"
 )
 
 // schemaMachines structures should match with those of

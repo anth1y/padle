@@ -15,8 +15,8 @@
 package machine
 
 import (
-	"github.com/RocketryLabs/flock/log"
-	"github.com/RocketryLabs/flock/pkg"
+	"github.com/RocketryLabs/padle/log"
+	"github.com/RocketryLabs/padle/pkg"
 )
 
 type Machine interface {

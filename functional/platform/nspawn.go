@@ -31,7 +31,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/RocketryLabs/flock/functional/util"
+	"github.com/RocketryLabs/padle/functional/util"
 	"github.com/coreos/go-systemd/dbus"
 )
 

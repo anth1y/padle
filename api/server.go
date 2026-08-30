@@ -19,7 +19,7 @@ import (
 	"net"
 	"net/http"
 
-	"github.com/RocketryLabs/flock/log"
+	"github.com/RocketryLabs/padle/log"
 )
 
 var unavailable = &unavailableHdlr{}

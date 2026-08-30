@@ -19,8 +19,8 @@ import (
 	"net/http"
 	"path"
 
-	"github.com/RocketryLabs/flock/log"
-	"github.com/RocketryLabs/flock/schema"
+	"github.com/RocketryLabs/padle/log"
+	"github.com/RocketryLabs/padle/schema"
 )
 
 func wireUpDiscoveryResource(mux *http.ServeMux, prefix string) {

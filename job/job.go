@@ -18,8 +18,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/RocketryLabs/flock/pkg"
-	"github.com/RocketryLabs/flock/unit"
+	"github.com/RocketryLabs/padle/pkg"
+	"github.com/RocketryLabs/padle/unit"
 )
 
 type JobState string

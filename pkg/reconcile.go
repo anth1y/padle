@@ -19,7 +19,7 @@ import (
 
 	"github.com/jonboulle/clockwork"
 
-	"github.com/RocketryLabs/flock/log"
+	"github.com/RocketryLabs/padle/log"
 )
 
 type Event string

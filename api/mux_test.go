@@ -20,8 +20,8 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/RocketryLabs/flock/registry"
-	"github.com/RocketryLabs/flock/version"
+	"github.com/RocketryLabs/padle/registry"
+	"github.com/RocketryLabs/padle/version"
 )
 
 const testTokenLimit = 100

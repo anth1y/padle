@@ -17,10 +17,10 @@ package api
 import (
 	"net/http"
 
-	"github.com/RocketryLabs/flock/client"
-	"github.com/RocketryLabs/flock/log"
-	"github.com/RocketryLabs/flock/registry"
-	"github.com/RocketryLabs/flock/version"
+	"github.com/RocketryLabs/padle/client"
+	"github.com/RocketryLabs/padle/log"
+	"github.com/RocketryLabs/padle/registry"
+	"github.com/RocketryLabs/padle/version"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 )
 
