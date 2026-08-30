@@ -1,4 +1,4 @@
-// Copyright 2016 The flock Authors
+// Copyright 2016 The padle Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -17,7 +17,7 @@ package main
 import (
 	"github.com/spf13/cobra"
 
-	"github.com/RocketryLabs/flock/version"
+	"github.com/RocketryLabs/padle/version"
 )
 
 var cmdVersion = &cobra.Command{
@@ -32,6 +32,6 @@ func init() {
 }
 
 func runVersion(cCmd *cobra.Command, args []string) (exit int) {
-	stdout("flockctl version %s", version.Version)
+	stdout("padlectl version %s", version.Version)
 	return 0
 }

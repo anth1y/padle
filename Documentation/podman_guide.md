@@ -1,48 +1,48 @@
-# Running flockd under podman
+# Running padled under podman
 
 
-The following guide will show you how to run flockd under podman.
+The following guide will show you how to run padled under podman.
 
-## Building flock ACI
+## Building padle ACI
 
 Just run the [build-aci][build-aci] script.
 
-## Running flock ACI
+## Running padle ACI
 
-You'll need a `/run/flock/units` directory in the host since this is where flock stores systemd units and it will be mounted as a volume inside the container.
+You'll need a `/run/padle/units` directory in the host since this is where padle stores systemd units and it will be mounted as a volume inside the container.
 
-Then you can run flock under podman:
+Then you can run padle under podman:
 
 ```
 # podman --insecure-options=image run --inherit-env \
-  --volume etc-flock,kind=host,source=/etc/flock \
+  --volume etc-padle,kind=host,source=/etc/padle \
   --volume machine-id,kind=host,source=/etc/machine-id \
   --volume dbus-socket,kind=host,source=/run/dbus/system_bus_socket \
-  --volume flock-units,kind=host,source=/run/flock/units \
-  --mount volume=etc-flock,target=/etc/flock \
+  --volume padle-units,kind=host,source=/run/padle/units \
+  --mount volume=etc-padle,target=/etc/padle \
   --mount volume=machine-id,target=/etc/machine-id \
   --mount volume=dbus-socket,target=/run/dbus/system_bus_socket \
-  --mount volume=flock-units,target=/run/flock/units \
-  flockd-0.13.0.aci
+  --mount volume=padle-units,target=/run/padle/units \
+  padled-0.13.0.aci
 ```
 
-You can configure it modifying the file `/etc/flock/flock.conf` in your host and with enviroment variables as described in [deployment-and-configuration.md][deployment-and-configuration].
+You can configure it modifying the file `/etc/padle/padle.conf` in your host and with enviroment variables as described in [deployment-and-configuration.md][deployment-and-configuration].
 
 ## Example systemd unit file
 
 ```
 [Unit]
-Description=flock daemon (podman flavor)
+Description=padle daemon (podman flavor)
 
 Wants=etcd.service
 After=etcd.service
 
-Wants=flock.socket
-After=flock.socket
+Wants=padle.socket
+After=padle.socket
 
 [Service]
-ExecStartPre=/usr/bin/mkdir -p /run/flock/units
-ExecStart=/usr/bin/podman --insecure-options=image run --inherit-env --volume etc-flock,kind=host,source=/etc/flock --volume machine-id,kind=host,source=/etc/machine-id --volume dbus-socket,kind=host,source=/run/dbus/system_bus_socket --volume flock-units,kind=host,source=/run/flock/units --mount volume=etc-flock,target=/etc/flock --mount volume=machine-id,target=/etc/machine-id --mount volume=dbus-socket,target=/run/dbus/system_bus_socket --mount volume=flock-units,target=/run/flock/units /usr/images/flockd-0.13.0.aci
+ExecStartPre=/usr/bin/mkdir -p /run/padle/units
+ExecStart=/usr/bin/podman --insecure-options=image run --inherit-env --volume etc-padle,kind=host,source=/etc/padle --volume machine-id,kind=host,source=/etc/machine-id --volume dbus-socket,kind=host,source=/run/dbus/system_bus_socket --volume padle-units,kind=host,source=/run/padle/units --mount volume=etc-padle,target=/etc/padle --mount volume=machine-id,target=/etc/machine-id --mount volume=dbus-socket,target=/run/dbus/system_bus_socket --mount volume=padle-units,target=/run/padle/units /usr/images/padled-0.13.0.aci
 Restart=always
 RestartSec=10s
 ```

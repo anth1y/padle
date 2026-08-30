@@ -2,29 +2,29 @@
 
 **NOTE: The metrics feature is considered experimental. We may add/change/remove metrics without warning in future releases.**
 
-flock uses [Prometheus][prometheus] for metrics reporting in the server. The metrics can be used for real-time monitoring and debugging.
+padle uses [Prometheus][prometheus] for metrics reporting in the server. The metrics can be used for real-time monitoring and debugging.
 
 See the [etcd metrics.md][etcd-metrics] for more information about metrics used in etcd and Prometheus.
 
-The naming of metrics follows the suggested best practice of Prometheus.  A metric name has an flock prefix as its namespace and a subsystem prefix (for example engine and registry).
+The naming of metrics follows the suggested best practice of Prometheus.  A metric name has an padle prefix as its namespace and a subsystem prefix (for example engine and registry).
 
-To get metrics data you have to request data from flockd Unix domain socket:
+To get metrics data you have to request data from padled Unix domain socket:
 
 ```sh
-curl --unix-socket /var/run/flock.sock http:/metrics
+curl --unix-socket /var/run/padle.sock http:/metrics
 ```
 
-If you've configured flockd to [listen TCP socket][tcp-api], please use this command:
+If you've configured padled to [listen TCP socket][tcp-api], please use this command:
 
 ```sh
 curl http://127.0.0.1:49153/metrics
 ```
 
-flockd exposes the following metrics:
+padled exposes the following metrics:
 
 | Name                                    | Description                                      | Type      |
 |-----------------------------------------|--------------------------------------------------|-----------|
-| engine_leader_start_time                | Timestamp when this flockd became leader         | Gauge     |
+| engine_leader_start_time                | Timestamp when this padled became leader         | Gauge     |
 | engine_task_count_total                 | The total number of executed tasks               | Counter   |
 | engine_task_failure_count_total         | The total number of failed tasks                 | Counter   |
 | engine_reconcile_count_total            | The total number of reconcile rounds             | Counter   |

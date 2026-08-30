@@ -1,4 +1,4 @@
-// Copyright 2014-21 The flock Authors
+// Copyright 2014-21 The padle Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-package flockd
+package padled
 
 import (
 	"encoding/json"
@@ -25,22 +25,22 @@ import (
 
 	"github.com/rakyll/globalconf"
 
-	"github.com/RocketryLabs/flock/agent"
-	"github.com/RocketryLabs/flock/config"
-	"github.com/RocketryLabs/flock/log"
-	"github.com/RocketryLabs/flock/pkg"
-	"github.com/RocketryLabs/flock/registry"
-	"github.com/RocketryLabs/flock/server"
-	"github.com/RocketryLabs/flock/version"
+	"github.com/RocketryLabs/padle/agent"
+	"github.com/RocketryLabs/padle/config"
+	"github.com/RocketryLabs/padle/log"
+	"github.com/RocketryLabs/padle/pkg"
+	"github.com/RocketryLabs/padle/registry"
+	"github.com/RocketryLabs/padle/server"
+	"github.com/RocketryLabs/padle/version"
 )
 
 const (
-	DefaultConfigFile = "/etc/flock/flock.conf"
-	FlockdDescription = "flockd is the server component of flock, a simple orchestration system for scheduling systemd units in a cluster."
+	DefaultConfigFile = "/etc/padle/padle.conf"
+	FlockdDescription = "padled is the server component of padle, a simple orchestration system for scheduling systemd units in a cluster."
 )
 
 func Main() {
-	userset := flag.NewFlagSet("flock", flag.ExitOnError)
+	userset := flag.NewFlagSet("padle", flag.ExitOnError)
 	printVersion := userset.Bool("version", false, "Print the version and exit")
 	cfgPath := userset.String("config", "", fmt.Sprintf("Path to config file. Flock will look for a config at %s by default.", DefaultConfigFile))
 
@@ -57,24 +57,24 @@ func Main() {
 
 	args := userset.Args()
 	if len(args) > 0 {
-		// support `flockd version` the same as `flockd --version`
+		// support `padled version` the same as `padled --version`
 		if args[0] == "version" {
 			*printVersion = true
 		} else {
-			fmt.Fprintf(os.Stderr, "%s takes no arguments. Did you mean to invoke flockctl instead?\n", os.Args[0])
+			fmt.Fprintf(os.Stderr, "%s takes no arguments. Did you mean to invoke padlectl instead?\n", os.Args[0])
 			userset.Usage()
 			os.Exit(1)
 		}
 	}
 
 	if *printVersion {
-		fmt.Println("flockd version", version.Version)
+		fmt.Println("padled version", version.Version)
 		os.Exit(0)
 	}
 
-	log.Infof("Starting flockd version %v", version.Version)
+	log.Infof("Starting padled version %v", version.Version)
 
-	cfgset := flag.NewFlagSet("flock", flag.ExitOnError)
+	cfgset := flag.NewFlagSet("padle", flag.ExitOnError)
 	cfgset.Int("verbosity", 0, "Logging level")
 	cfgset.Var(&pkg.StringSlice{"http://127.0.0.1:2379", "http://127.0.0.1:2380"}, "etcd_servers", "List of etcd endpoints")
 	cfgset.String("etcd_username", "", "username for secure etcd communication")
@@ -82,13 +82,13 @@ func Main() {
 	cfgset.String("etcd_keyfile", "", "SSL key file used to secure etcd communication")
 	cfgset.String("etcd_certfile", "", "SSL certification file used to secure etcd communication")
 	cfgset.String("etcd_cafile", "", "SSL Certificate Authority file used to secure etcd communication")
-	cfgset.String("etcd_key_prefix", registry.DefaultKeyPrefix, "Keyspace for flock data in etcd")
+	cfgset.String("etcd_key_prefix", registry.DefaultKeyPrefix, "Keyspace for padle data in etcd")
 	cfgset.Float64("etcd_request_timeout", 1.0, "Amount of time in seconds to allow a single etcd request before considering it failed.")
 	cfgset.Float64("engine_reconcile_interval", 2.0, "Interval at which the engine should reconcile the cluster schedule in etcd.")
-	cfgset.String("public_ip", "", "IP address that flock machine should publish")
-	cfgset.String("metadata", "", "List of key-value metadata to assign to the flock machine")
-	cfgset.String("agent_ttl", agent.DefaultTTL, "TTL in seconds of flock machine state in etcd")
-	cfgset.String("units_directory", "/run/flock/units/", "Path to the flock units directory")
+	cfgset.String("public_ip", "", "IP address that padle machine should publish")
+	cfgset.String("metadata", "", "List of key-value metadata to assign to the padle machine")
+	cfgset.String("agent_ttl", agent.DefaultTTL, "TTL in seconds of padle machine state in etcd")
+	cfgset.String("units_directory", "/run/padle/units/", "Path to the padle units directory")
 	cfgset.Bool("systemd_user", false, "When true use systemd --user)")
 	cfgset.Int("token_limit", 100, "Maximum number of entries per page returned from API requests")
 	cfgset.Bool("enable_grpc", false, "When possible, uses grpc to communicate between engine and agent")

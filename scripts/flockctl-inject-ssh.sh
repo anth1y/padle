@@ -10,6 +10,6 @@ shift 1
 
 pubkey=$(cat)
 
-for machine in $(flockctl $@ list-machines --no-legend --full | awk '{ print $1;}'); do
-	flockctl $@ ssh $machine "echo '${pubkey}' | update-ssh-keys -a $name -n"
+for machine in $(padlectl $@ list-machines --no-legend --full | awk '{ print $1;}'); do
+	padlectl $@ ssh $machine "echo '${pubkey}' | update-ssh-keys -a $name -n"
 done

@@ -1,4 +1,4 @@
-// Copyright 2014-21 The flock Authors
+// Copyright 2014-21 The padle Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -19,8 +19,8 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/RocketryLabs/flock/job"
-	"github.com/RocketryLabs/flock/log"
+	"github.com/RocketryLabs/padle/job"
+	"github.com/RocketryLabs/padle/log"
 )
 
 var cmdStop = &cobra.Command{
@@ -34,16 +34,16 @@ completely for any custom stop directives (i.e. ExecStop option in the unit
 file).
 
 For units which are not global, stop operations are performed synchronously,
-which means flockctl will block until it detects that the unit(s) have
+which means padlectl will block until it detects that the unit(s) have
 transitioned to a stopped state. This behaviour can be configured with the
 respective --block-attempts and --no-block options. Stop operations on global
 units are always non-blocking.
 
 Stop a single unit:
-flockctl stop foo.service
+padlectl stop foo.service
 
 Stop an entire directory of units with glob matching, without waiting:
-flockctl --no-block stop myservice/*`,
+padlectl --no-block stop myservice/*`,
 	Run: runWrapper(runStopUnit),
 }
 

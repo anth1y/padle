@@ -1,4 +1,4 @@
-// Copyright 2014-21 The flock Authors
+// Copyright 2014-21 The padle Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -27,7 +27,7 @@ type (
 )
 
 const (
-	Namespace = "flock"
+	Namespace = "padle"
 
 	MachineAway     engineFailure = "machine_away"
 	RunFailure      engineFailure = "run"

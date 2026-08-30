@@ -1,24 +1,24 @@
 #!/bin/bash
-# Wrapper for launching flock via rkt-fly.
+# Wrapper for launching padle via rkt-fly.
 #
 # Users could set FLOCK_IMAGE_TAG to an image tag published here:
-# https://quay.io/repository/RocketryLabs/flock?tab=tags Alternatively,
+# https://quay.io/repository/RocketryLabs/padle?tab=tags Alternatively,
 # override FLOCK_IMAGE to a custom image.
 
 RKT_GLOBAL_ARGS="--insecure-options=image"
 
-FLOCK_IMAGE_URL="${FLOCK_IMAGE_URL:-quay.io/RocketryLabs/flock}"
+FLOCK_IMAGE_URL="${FLOCK_IMAGE_URL:-quay.io/RocketryLabs/padle}"
 FLOCK_IMAGE_TAG="${FLOCK_IMAGE_TAG:-v0.1.0}"
 FLOCK_IMAGE="${FLOCK_IMAGE:-${FLOCK_IMAGE_URL}:${FLOCK_IMAGE_TAG}}"
-FLOCK_USER="${FLOCK_USER:-flock}"
+FLOCK_USER="${FLOCK_USER:-padle}"
 
 if [[ "${FLOCK_IMAGE%%/*}" == "quay.io" ]]; then
 	RKT_RUN_ARGS="${RKT_RUN_ARGS} --trust-keys-from-https"
 fi
 
-mkdir --parents /etc/flock
+mkdir --parents /etc/padle
 mkdir --parents /run/dbus
-mkdir --parents /run/flock
+mkdir --parents /run/padle
 
 RKT="${RKT:-/usr/bin/rkt}"
 RKT_STAGE1_ARG="${RKT_STAGE1_ARG:---stage1-path=/usr/lib/rkt/stage1-images/stage1-fly.aci}"
@@ -26,10 +26,10 @@ set -x
 exec ${RKT} ${RKT_GLOBAL_ARGS} \
 	${RKT_STAGE1_ARG} \
 	run ${RKT_RUN_ARGS} \
-	--volume etc-flock,kind=host,source=/etc/flock,readOnly=true \
+	--volume etc-padle,kind=host,source=/etc/padle,readOnly=true \
 	--volume machine-id,kind=host,source=/etc/machine-id,readOnly=true \
 	--volume run,kind=host,source=/run,readOnly=false \
-	--mount volume=etc-flock,target=/etc/flock \
+	--mount volume=etc-padle,target=/etc/padle \
 	--mount volume=machine-id,target=/etc/machine-id \
 	--mount volume=run,target=/run \
 	--inherit-env \
