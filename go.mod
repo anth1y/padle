@@ -1,4 +1,4 @@
-module github.com/RocketryLabs/flock
+module github.com/RocketryLabs/padle
 
 go 1.19
 
