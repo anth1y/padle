@@ -1,4 +1,4 @@
-// Copyright 2014-21 The flock Authors
+// Copyright 2014-21 The padle Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -19,12 +19,12 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/RocketryLabs/flock/job"
-	"github.com/RocketryLabs/flock/log"
-	"github.com/RocketryLabs/flock/machine"
-	"github.com/RocketryLabs/flock/pkg"
-	"github.com/RocketryLabs/flock/registry"
-	"github.com/RocketryLabs/flock/unit"
+	"github.com/RocketryLabs/padle/job"
+	"github.com/RocketryLabs/padle/log"
+	"github.com/RocketryLabs/padle/machine"
+	"github.com/RocketryLabs/padle/pkg"
+	"github.com/RocketryLabs/padle/registry"
+	"github.com/RocketryLabs/padle/unit"
 )
 
 const (
@@ -115,8 +115,8 @@ func (a *Agent) unloadUnit(unitName string) error {
 
 	// unit should be unloaded and unit file should be removed, only if the unit
 	// could be successfully stopped. Otherwise the unit could get into a state
-	// where the unit cannot be stopped via flock, because the unit file was
-	// already removed. See also https://github.com/RocketryLabs/flock/issues/1216.
+	// where the unit cannot be stopped via padle, because the unit file was
+	// already removed. See also https://github.com/RocketryLabs/padle/issues/1216.
 	var errUnload error
 	if errStop == nil {
 		errUnload = a.um.Unload(unitName)

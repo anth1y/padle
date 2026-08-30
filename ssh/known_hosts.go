@@ -1,4 +1,4 @@
-// Copyright 2014-21 The flock Authors
+// Copyright 2014-21 The padle Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -28,12 +28,12 @@ import (
 
 	gossh "golang.org/x/crypto/ssh"
 
-	"github.com/RocketryLabs/flock/log"
-	"github.com/RocketryLabs/flock/pkg"
+	"github.com/RocketryLabs/padle/log"
+	"github.com/RocketryLabs/padle/pkg"
 )
 
 const (
-	DefaultKnownHostsFile = "~/.flockctl/known_hosts"
+	DefaultKnownHostsFile = "~/.padlectl/known_hosts"
 
 	sshDefaultPort = 22  // ssh.h
 	sshHashDelim   = "|" // hostfile.h

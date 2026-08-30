@@ -1,4 +1,4 @@
-// Copyright 2014-21 The flock Authors
+// Copyright 2014-21 The padle Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -25,20 +25,20 @@ import (
 	"github.com/coreos/go-systemd/v22/activation"
 	etcd "go.etcd.io/etcd/client/v2"
 
-	"github.com/RocketryLabs/flock/agent"
-	"github.com/RocketryLabs/flock/api"
-	"github.com/RocketryLabs/flock/config"
-	"github.com/RocketryLabs/flock/engine"
-	"github.com/RocketryLabs/flock/heart"
-	"github.com/RocketryLabs/flock/log"
-	"github.com/RocketryLabs/flock/machine"
-	"github.com/RocketryLabs/flock/pkg"
-	"github.com/RocketryLabs/flock/pkg/lease"
-	"github.com/RocketryLabs/flock/registry"
-	"github.com/RocketryLabs/flock/registry/rpc"
-	"github.com/RocketryLabs/flock/systemd"
-	"github.com/RocketryLabs/flock/unit"
-	"github.com/RocketryLabs/flock/version"
+	"github.com/RocketryLabs/padle/agent"
+	"github.com/RocketryLabs/padle/api"
+	"github.com/RocketryLabs/padle/config"
+	"github.com/RocketryLabs/padle/engine"
+	"github.com/RocketryLabs/padle/heart"
+	"github.com/RocketryLabs/padle/log"
+	"github.com/RocketryLabs/padle/machine"
+	"github.com/RocketryLabs/padle/pkg"
+	"github.com/RocketryLabs/padle/pkg/lease"
+	"github.com/RocketryLabs/padle/registry"
+	"github.com/RocketryLabs/padle/registry/rpc"
+	"github.com/RocketryLabs/padle/systemd"
+	"github.com/RocketryLabs/padle/unit"
+	"github.com/RocketryLabs/padle/version"
 )
 
 const (

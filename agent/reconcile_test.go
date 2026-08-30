@@ -1,4 +1,4 @@
-// Copyright 2014-21 The flock Authors
+// Copyright 2014-21 The padle Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -18,10 +18,10 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/RocketryLabs/flock/job"
-	"github.com/RocketryLabs/flock/machine"
-	"github.com/RocketryLabs/flock/registry"
-	"github.com/RocketryLabs/flock/unit"
+	"github.com/RocketryLabs/padle/job"
+	"github.com/RocketryLabs/padle/machine"
+	"github.com/RocketryLabs/padle/registry"
+	"github.com/RocketryLabs/padle/unit"
 )
 
 // Represents the hash of e.g. an empty unit
