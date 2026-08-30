@@ -16,10 +16,10 @@ If your etcd cluster has [TLS authentication][etcd-security] enabled, you will n
 
 ```ini
 [Service]
-Environment="FLOCK_ETCD_CAFILE=/etc/ssl/etcd/ca.pem"
-Environment="FLOCK_ETCD_CERTFILE=/etc/ssl/etcd/client.pem"
-Environment="FLOCK_ETCD_KEYFILE=/etc/ssl/etcd/client-key.pem"
-Environment="FLOCK_ETCD_SERVERS=https://192.0.2.12:2379"
+Environment="PADLE_ETCD_CAFILE=/etc/ssl/etcd/ca.pem"
+Environment="PADLE_ETCD_CERTFILE=/etc/ssl/etcd/client.pem"
+Environment="PADLE_ETCD_KEYFILE=/etc/ssl/etcd/client-key.pem"
+Environment="PADLE_ETCD_SERVERS=https://192.0.2.12:2379"
 ```
 
 #### Using padle configuration file
@@ -40,9 +40,9 @@ The examples below show how to achieve this:
 
 ```ini
 [Service]
-Environment="FLOCK_ETCD_SERVERS=https://192.0.2.12:2379"
-Environment="FLOCK_ETCD_USERNAME=root"
-Environment="FLOCK_ETCD_PASSWORD=RocketryLabs"
+Environment="PADLE_ETCD_SERVERS=https://192.0.2.12:2379"
+Environment="PADLE_ETCD_USERNAME=root"
+Environment="PADLE_ETCD_PASSWORD=RocketryLabs"
 ```
 
 #### Using padle configuration file
@@ -99,10 +99,10 @@ The `padled` daemon uses two sources for configuration parameters:
 
 padle will look at `/etc/padle/padle.conf` for this config file by default. The `--config` flag may be passed to the `padled` binary to use a custom config file location. The options that may be set are defined below. Note that each of the options should be defined at the global level, outside of any INI sections.
 
-Environment variables may also provide configuration options. Options provided in an environment variable will override the corresponding option provided in a config file. To use an environment variable, simply prefix the name of a given option with `FLOCK_`, while uppercasing the rest of the name. For example, to set the `etcd_servers` option to 'http://192.0.2.12:2379' when running the padled binary:
+Environment variables may also provide configuration options. Options provided in an environment variable will override the corresponding option provided in a config file. To use an environment variable, simply prefix the name of a given option with `PADLE_`, while uppercasing the rest of the name. For example, to set the `etcd_servers` option to 'http://192.0.2.12:2379' when running the padled binary:
 
 ```sh
-$ FLOCK_ETCD_SERVERS=http://192.0.2.12:2379 /usr/bin/padled
+$ PADLE_ETCD_SERVERS=http://192.0.2.12:2379 /usr/bin/padled
 ```
 
 ## General Options

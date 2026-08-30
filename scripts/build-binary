@@ -3,7 +3,7 @@
 set -e
 
 VER=$1
-PROJ="flock"
+PROJ="padle"
 
 if [ -z "$1" ]; then
 	echo "Usage: ${0} VERSION" >> /dev/stderr
@@ -38,11 +38,11 @@ function package {
 		srcdir=${ccdir}
 	fi
 	local ext=""
-	for bin in flockd flockctl; do
+	for bin in padled padlectl; do
 		cp ${srcdir}/${bin} ${target}/${bin}${ext}
 	done
 
-	cp flock/README.md ${target}/README.md
+	cp padle/README.md ${target}/README.md
 }
 
 function main {
@@ -54,11 +54,11 @@ function main {
 		export GOOS=${os}
 		export GOARCH="amd64"
 
-		pushd flock >/dev/null
+		pushd padle >/dev/null
 			GO_LDFLAGS="-s" ./build
 		popd >/dev/null
 
-		TARGET="flock-${VER}-${GOOS}-${GOARCH}"
+		TARGET="padle-${VER}-${GOOS}-${GOARCH}"
 		mkdir -p ${TARGET}
 		package ${TARGET} ${PROJ}
 

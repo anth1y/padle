@@ -186,7 +186,7 @@ func Main() {
 }
 
 func getConfig(flagset *flag.FlagSet, userCfgFile string) (*config.Config, error) {
-	opts := globalconf.Options{EnvPrefix: "FLOCK_"}
+	opts := globalconf.Options{EnvPrefix: "PADLE_"}
 
 	if userCfgFile != "" {
 		// Fail hard if a user-provided config is not usable
