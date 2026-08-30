@@ -23,7 +23,7 @@ import (
 	"os"
 	"time"
 
-	"github.com/RocketryLabs/padle/flockstor/protobuf/protobuf"
+	"github.com/RocketryLabs/padle/padlestor/protobuf/protobuf"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
 )
