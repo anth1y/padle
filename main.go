@@ -15,10 +15,11 @@
 // Package main is a simple wrapper of the real padle entrypoint package
 // (located at github.com/RocketryLabs/padle/paddle) to ensure that padle is still
 // "go getable"; e.g. `go get github.com/RocketryLabs/padle` works as expected and
-// builds a binary in $GOBIN/paddled
+// builds a binary in $GOBIN/padled
 //
 // This package should NOT be extended or modified in any way; to modify the
-// paddled binary, work in the `github.com/RocketryLabs/padle/paddle` package.
+// paddled binary, work in the `github.com/RocketryLabs/padle/padle` package.
+package main
 
 import "github.com/RocketryLabs/padle/padle"
 
