@@ -1,5 +1,5 @@
 ## padle - a distributed init system
-PLEASE NOTE That this is a fork in progress of updating padle with systemd's newer features. 
+PLEASE NOTE That this is a fork of CoreOS/Fleet. We are in progress of updating padle with systemd's newer features. 
 
 padle ties together [systemd][coreos-systemd] and [etcd][etcd] into a simple distributed init system. Think of it as an extension of systemd that operates at the cluster level instead of the machine level.
 
